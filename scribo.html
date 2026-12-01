@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Scribo 1.3 — handwritten AI whiteboard</title>
+<title>Scribo 1.4 — handwritten AI whiteboard</title>
 <!--
   Scribo — version history
+  1.4.0  Go back and forth: Ask AI, voice and Together follow where you're working (last place you
+         wrote, or what's on screen) and write right under it, pushing later content down by whole
+         ruled rows when needed. Setting: "AI writes where I'm working".
   1.3.0  ✍ Together mode: the AI holds a second pen — continues your work, marks mistakes on your
          rows, or gives hints, when you pause or press "Your turn". Tidy layout: AI text is placed on
          the ruled lines (fixed sizes, wrapping, figures in their own space); Ask-AI replies snap to
@@ -20,7 +23,7 @@
   1.0.0  Original release (handwritten board, multi-provider AI, pages, PDF, verify, cite, export).
   Project file format (.scribo) is unchanged at version 1 — old projects open as before.
 -->
-<script>window.SCRIBO_VERSION='1.3.0';</script>
+<script>window.SCRIBO_VERSION='1.4.0';</script>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <script>
@@ -706,6 +709,10 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
         <input type="checkbox" id="showmargin" checked style="width:15px;height:15px;accent-color:#1a3e7a;cursor:pointer">
         Show red margin line
       </label>
+      <label class="flabel" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;margin:6px 0 0">
+        <input type="checkbox" id="followfocus" checked style="width:15px;height:15px;accent-color:#1a3e7a;cursor:pointer">
+        AI writes where I'm working (not always at the end)
+      </label>
     </div>
 
     <label class="flabel" style="margin-bottom:9px">AI provider</label>
@@ -911,7 +918,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
   <div class="mbox" id="aboutbox">
     <h2>ⓘ About</h2>
     <p style="font-family:'Caveat',cursive;font-size:22px;color:#2a1a0a;margin-bottom:6px;line-height:1.4">
-      <b>Scribo</b> <span style="font-family:'Patrick Hand',cursive;font-size:14px;color:#7a2a5a;background:#f3e4ee;border:1px solid #dcc0d2;border-radius:6px;padding:1px 7px;vertical-align:middle">v1.3 · 🎙 Voice · ✍ Together</span>
+      <b>Scribo</b> <span style="font-family:'Patrick Hand',cursive;font-size:14px;color:#7a2a5a;background:#f3e4ee;border:1px solid #dcc0d2;border-radius:6px;padding:1px 7px;vertical-align:middle">v1.4 · 🎙 Voice · ✍ Together</span>
     </p>
     <p style="font-family:'Patrick Hand',cursive;font-size:15px;color:#5a4030;margin-bottom:4px;line-height:1.5">
       A handwritten conversation with and made with AI — draw, ask,
@@ -966,6 +973,9 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
 
       <p class="hsec">✍ Write together</p>
       <p>Click <b>✍ Together</b> (or say <i>"let's write together"</i> in voice mode). Write as usual; when you pause, the AI picks up a second pen: it writes the next step below your work in blue, marks mistakes on your lines (✗ with a short note), or waits if you're mid-thought. Choose its role in the green bar — <b>Work with me</b>, <b>Check my work</b> or <b>Hints only</b> — and when it joins in: after a short pause, or <b>only when I ask</b> (press <b>Your turn ↵</b> or Enter). Each turn is one API call, so "only when I ask" is cheapest. 🔊 lets it say short comments out loud.</p>
+
+      <p class="hsec">↕ Going back to earlier work</p>
+      <p>Scroll up to anything earlier and keep working there — the AI follows you. Ask AI, voice answers and Together turns look at the part you're working on (where you last wrote, or what's on screen) and write right under it instead of at the end. If there isn't room, everything below is pushed down by whole ruled lines, like inserting lines in a notebook. When the end of the board is on screen, replies go at the end as before. You can switch this off in ⚙ Settings → "AI writes where I'm working".</p>
 
       <p class="hsec">🗣 Voice commands</p>
       <p>In voice mode you can say: <i>"close voice mode"</i>, <i>"that's all, thanks"</i> or <i>"goodbye"</i> to close it · <i>"let's write together"</i> to start writing together · <i>"check my work"</i> or <i>"just give me hints"</i> for those roles · <i>"stop together"</i> to end it.</p>
@@ -3552,8 +3562,10 @@ document.getElementById('askbtn').addEventListener('click', async ()=>{
   } else {
     // ── IMAGE MODE (default): windowed image + prior transcript as context ──
     toast(aiName()+' is reading…');
-    const winY0 = Math.max(frontier, Math.max(0, bottom - WINDOW_H));
-    const crop = cropRegionImage(winY0, bottom + 4);
+    const fyA = window.scriboPlace ? window.scriboPlace.focusY() : null;
+    const regA = fyA!=null ? window.scriboPlace.regionAround(fyA, WINDOW_H) : null;
+    const winY0 = regA ? regA.y0 : Math.max(frontier, Math.max(0, bottom - WINDOW_H));
+    const crop = cropRegionImage(winY0, regA ? regA.y1 : bottom + 4);
     const priorText = transcript.trim();
     if(crop) parts.push({type:'image',source:{type:'base64',media_type:'image/png',data:crop.b64}});
     let promptText;
@@ -3562,6 +3574,7 @@ document.getElementById('askbtn').addEventListener('click', async ()=>{
     } else {
       promptText = 'I have added more to the board (shown in the image is the most recent region). Continue our conversation.';
     }
+    if(regA) promptText += '\n\n(I scrolled back: the image shows the part of the board I am working on right now, which is not the end of the board.)';
     if(priorText){
       promptText += '\n\nFor context, here is the transcription of earlier parts of the board that are no longer shown in the image:\n"""\n'+priorText+'\n"""';
     }
@@ -3674,16 +3687,26 @@ function placeBoardReply(text, opts){
   // Anchor the reply just below whatever is currently on the board,
   // never overlapping the user's latest handwriting or prior replies.
   const GAP_ABOVE_LABEL = 34;   // room for the label
-  const startY = Math.max(boardNextY, contentBottom() + 48 + GAP_ABOVE_LABEL);
   // v1.3 tidy: start on a ruled line, and give each text line exactly one ruled row
   const RG = (typeof lineGap==='number' && lineGap>=20) ? lineGap : 40;
-  boardNextY = Math.ceil(startY/RG)*RG + Math.round(RG*0.06);
+  // v1.4: if you're working somewhere earlier on the board, write right there
+  // (just under that block) instead of at the very end.
+  const SP = window.scriboPlace;
+  const fy = (SP && !opts.atEnd) ? SP.focusY() : null;
+  const slot = fy!=null ? SP.slotAfter(fy) : null;
+  let topY;
+  if(slot){ topY = (slot.endRow+3)*RG + Math.round(RG*0.06); }
+  else {
+    const startY = Math.max(boardNextY, contentBottom() + 48 + GAP_ABOVE_LABEL);
+    topY = Math.ceil(startY/RG)*RG + Math.round(RG*0.06);
+    boardNextY = topY;
+  }
 
   // 1. Create the text overlay first (so we can measure its real height).
   //    Keep it invisible until LaTeX is typeset, to avoid a flash of raw $$…$$.
   const block=document.createElement('div');
   block.className='claude-block';
-  block.style.top=boardNextY+'px';
+  block.style.top=topY+'px';
   block.style.visibility='hidden';
   const td=document.createElement('div');
   td.className='claude-text';
@@ -3700,8 +3723,13 @@ function placeBoardReply(text, opts){
     const finalize = ()=>{
       const PAD_TOP = 26, PAD_BOTTOM = 22;
       const h = block.offsetHeight;                 // true rendered height
-      const boxTop = boardNextY - PAD_TOP;
+      const boxTop = topY - PAD_TOP;
       const boxH   = h + PAD_TOP + PAD_BOTTOM;
+      // mid-board: push whatever is below down by whole ruled rows if it doesn't fit
+      if(slot && isFinite(slot.limit)){
+        const needRow = Math.ceil((boxTop + boxH + RG*0.5)/RG) + 1;
+        if(needRow > slot.limit) SP.makeRoom(slot.limit, needRow - slot.limit, block);
+      }
 
       const need = boxTop + boxH + 80;
       if(need > canvas.height){
@@ -3725,8 +3753,9 @@ function placeBoardReply(text, opts){
       ctx.restore();
 
       block.style.visibility='visible';   // reveal only now that it's laid out
-      boardNextY = boxTop + boxH + 40;
-      maxY = Math.max(maxY, boardNextY);
+      if(slot){ maxY = Math.max(maxY, boxTop+boxH+40); }
+      else { boardNextY = boxTop + boxH + 40; maxY = Math.max(maxY, boardNextY); }
+      if(SP) SP.setFocus(slot ? boxTop+boxH : null);   // a verification goes right under it
       scroll.scrollTo({top:block.offsetTop-40, behavior:'smooth'});
       scheduleAutosave();
       resolve();
@@ -4756,7 +4785,13 @@ function wrapPlain(text,px,width){
   ctx.restore();
   return {lines:out,widths};
 }
-function newFlow(row,x0){ return {row:Math.max(1,row), x0:Math.max(70,x0), maxX:canvas.width-28, lines:[]}; }
+function newFlow(row,x0,limit){ return {row:Math.max(1,row), x0:Math.max(70,x0), maxX:canvas.width-28, lines:[], limit:limit==null?Infinity:limit}; }
+// Make sure rows F.row … F.row+rows (+1 blank) are free; if content below is in the way,
+// push it down by whole ruled rows (like inserting lines in a notebook).
+function reserve(F,rows){
+  ensureRows(F.row+rows+1);
+  if(isFinite(F.limit)){ const need=F.row+rows+1; if(need>F.limit){ const k=need-F.limit; makeRoom(F.limit,k); F.limit+=k; } }
+}
 
 // One written line → layout now, jobs to animate. Returns {jobs, box} or null.
 async function flowWrite(F,item){
@@ -4782,7 +4817,7 @@ async function flowWrite(F,item){
     jobs.push(textJob(lines.map((ln,k)=>({text:ln,x,y:rowTop(F.row+k)+base})),px,color));
     box={x,y:rowTop(F.row),w:Math.max(...widths,10),h:lines.length*g,rows:lines.length};
   }
-  ensureRows(F.row+box.rows+1);
+  reserve(F,box.rows+(style==='result'?1:0));
   if(style==='title'){ const uy=box.y+box.h-g*0.06; jobs.push(makeStroke([[[x,uy],[x+box.w,uy]]],color,2.2,{amp:0.6})); }
   if(style==='result'){
     const p=g*0.22, y0=box.y+g*0.1, y1=box.y+box.h+g*0.22;
@@ -4802,7 +4837,7 @@ function flowFigure(F,fig){
   const h=clamp(Math.max(num(fig.h,0),...items.map(cmdBottom))+10,40,900);
   const rows=Math.ceil((h*S+g*0.3)/g);
   const x0=F.x0+(fig.align==='center'?(avail-w*S)/2:0), y0=rowTop(F.row)+g*0.3;
-  ensureRows(F.row+rows+2);
+  reserve(F,rows+1);
   const jobs=buildJobs(items,{x0,y0,S});
   F.row+=rows+1;
   return jobs;
@@ -4844,6 +4879,97 @@ function inkBox(r0,r1){
   if(maxx<0) return null;
   return {x:x0+minx,y:r0*g,w:Math.max(4,maxx-minx),h:(r1-r0+1)*g,rows:r1-r0+1,inkTop:y0+miny,inkBot:y0+maxy};
 }
+
+// ═════════ WHERE TO WRITE (v1.4): follow the place you're working ═════════
+const FOCUS={y:null};
+const followOn=()=>localStorage.getItem('wb_followfocus')!=='0';
+// null = classic behaviour (append at the end of the board)
+function focusY(){
+  if(!followOn()) return null;
+  const vt=scroll.scrollTop, vh=scroll.clientHeight, bottom=contentBottom();
+  if(bottom<=vt+vh-30) return null;                                          // the end is on screen
+  if(FOCUS.y!=null && FOCUS.y>=vt-30 && FOCUS.y<=vt+vh+30) return FOCUS.y;   // where you last wrote
+  return vt+vh*0.45;                                                         // where you're looking
+}
+function setFocus(y){ FOCUS.y=y; }
+// Which ruled rows r0..r1 hold something (ink in the lower 70% of the row, or an overlay)
+function rowOcc(r0,r1){
+  const g=G(), n=Math.max(0,r1-r0+1), occ=new Array(n).fill(false);
+  const y0=r0*g, y1=Math.min(canvas.height,(r1+1)*g);
+  if(y1>y0){
+    const x0=66, w=canvas.width-x0; let d=null;
+    try{ d=ctx.getImageData(x0,y0,w,y1-y0).data; }catch(e){}
+    if(d){ const H=y1-y0;
+      for(let k=0;k<n;k++){ const a=Math.floor(k*g+g*0.3), b=Math.min(H,Math.floor((k+1)*g)-1);
+        scan: for(let y=a;y<b;y++){ const ro=y*w*4; for(let x=0;x<w;x+=2){ if(d[ro+x*4+3]>40){ occ[k]=true; break scan; } } } } }
+  }
+  document.querySelectorAll('.claude-block,.text-block,.img-block').forEach(el=>{
+    const t=parseFloat(el.style.top)||0, h=el.offsetHeight||0; if(h<=0) return;
+    for(let r=Math.floor(t/g); r<=Math.floor((t+h-1)/g); r++) if(r>=r0&&r<=r1) occ[r-r0]=true;
+  });
+  return occ;
+}
+// The block of work around y: its last row, and the first row of the next content below (limit)
+function slotAfter(y){
+  const g=G(), r=Math.max(0,Math.floor(y/g)), r0=Math.max(0,r-1), r1=Math.min(Math.ceil(canvas.height/g),r+320);
+  const occ=rowOcc(r0,r1), at=k=>occ[k-r0]===true;
+  let end=r-1;
+  if(at(r)){ end=r; for(let k=r;k<r1;k++){ if(at(k)){ end=k; continue; } if(at(k+1)) continue; break; } }
+  let j=end+1; while(j<=r1 && !at(j)) j++;
+  return {endRow:end, limit: j>r1?Infinity:j};
+}
+// Pixel range of the block around y (for the image sent to the AI)
+function regionAround(y,maxH){
+  const g=G(), r=Math.max(0,Math.floor(y/g)), r0=Math.max(0,r-60), r1=Math.min(Math.ceil(canvas.height/g),r+60);
+  const occ=rowOcc(r0,r1), at=k=>occ[k-r0]===true;
+  let top=r; for(let k=r;k>r0;k--){ if(at(k)){ top=k; continue; } if(at(k-1)) continue; break; }
+  let end=r; for(let k=r;k<r1;k++){ if(at(k)){ end=k; continue; } if(at(k+1)) continue; break; }
+  let y0=Math.max(0,(top-1)*g), y1=Math.min(canvas.height,(end+1)*g+Math.round(g*0.3));
+  if(y1-y0>maxH){ y0=Math.max(y0,Math.min(y1,(r+3)*g)-maxH); y1=Math.min(y1,y0+maxH); }
+  return {y0,y1,top,end};
+}
+// Insert k empty ruled rows at row atRow: everything below moves down.
+function makeRoom(atRow,k,skipEl){
+  if(!(k>0)) return;
+  const g=G(), y=atRow*g, dy=k*g, oldH=canvas.height;
+  let img=null; if(oldH-y>0){ try{ img=ctx.getImageData(0,y,canvas.width,oldH-y); }catch(e){} }
+  grow(oldH+dy);
+  if(img){ ctx.clearRect(0,y,canvas.width,canvas.height-y); ctx.putImageData(img,0,y+dy); }
+  document.querySelectorAll('.claude-block,.text-block,.img-block').forEach(el=>{ if(el===skipEl) return; const t=parseFloat(el.style.top)||0; if(t>=y-1) el.style.top=(t+dy)+'px'; });
+  if(boardNextY>=y) boardNextY+=dy;
+  maxY+=dy;
+  if(typeof frontier==='number' && frontier>y) frontier+=dy;
+  if(FOCUS.y!=null && FOCUS.y>=y) FOCUS.y+=dy;
+  if(typeof TG!=='undefined'){ if(TG.d0!=null&&TG.d0>=atRow) TG.d0+=k; if(TG.d1!=null&&TG.d1>=atRow) TG.d1+=k; if(TG.lastRow!=null&&TG.lastRow>=atRow) TG.lastRow+=k; }
+}
+window.scriboPlace={focusY,setFocus,slotAfter,regionAround,makeRoom};
+
+// remember where you write (bottom of your latest stroke)
+let sY0=null,sY1=null;
+function evY(e){ const r=canvas.getBoundingClientRect(); const t=(e.touches&&e.touches[0])||(e.changedTouches&&e.changedTouches[0])||e;
+  return (t.clientY-r.top)*(canvas.height/(r.height||1)); }
+function strokeStart(e){ sY0=sY1=evY(e); if(typeof TG!=='undefined'&&TG.on) TG.lastInk=Date.now(); }
+function strokeMove(e){ if(sY0==null) return; if(e.type==='mousemove' && !(e.buttons&1)) return; const y=evY(e); sY0=Math.min(sY0,y); sY1=Math.max(sY1,y); }
+function strokeEnd(e){
+  if(sY0==null) return;
+  const y=evY(e); if(isFinite(y)){ sY0=Math.min(sY0,y); sY1=Math.max(sY1,y); }
+  if(['pen','eraser','shape','text'].includes(tool)){
+    FOCUS.y=sY1;
+    if(typeof TG!=='undefined' && TG.on){
+      const g=G(), a=Math.max(0,Math.floor(sY0/g)), b=Math.max(a,Math.floor((sY1-g*0.3)/g));
+      if(TG.initRegion||TG.d0==null){ TG.d0=a; TG.d1=b; TG.initRegion=false; }   // first real stroke replaces the starting guess
+      else { TG.d0=Math.min(TG.d0,a); TG.d1=Math.max(TG.d1,b); }
+      TG.lastRow=b;
+      TG.dirty=true; TG.lastInk=Date.now();
+    }
+  }
+  sY0=sY1=null;
+}
+canvas.addEventListener('mousedown',strokeStart); canvas.addEventListener('touchstart',strokeStart,{passive:true});
+canvas.addEventListener('mousemove',strokeMove); canvas.addEventListener('touchmove',strokeMove,{passive:true});
+canvas.addEventListener('mouseup',strokeEnd); canvas.addEventListener('touchend',strokeEnd);
+{ const cb=document.getElementById('followfocus');
+  if(cb){ cb.checked=followOn(); cb.addEventListener('change',()=>localStorage.setItem('wb_followfocus',cb.checked?'1':'0')); } }
 
 // ═════════ Voice commands ═════════
 // Short utterances that are commands rather than questions.
@@ -4983,7 +5109,9 @@ async function ask(q){
   appendChatMsg('user','🎙 '+q);
   const content=[], bottom=contentBottom();
   if(bottom>20 && !(provider==='deepseek' && model==='deepseek-v4-pro')){
-    const crop=cropRegionImage(Math.max(frontier,Math.max(0,bottom-WINDOW_H)),bottom+4);
+    const fyv=focusY(), regv=fyv!=null?regionAround(fyv,WINDOW_H):null;
+    const crop=regv?cropRegionImage(regv.y0,regv.y1):cropRegionImage(Math.max(frontier,Math.max(0,bottom-WINDOW_H)),bottom+4);
+    if(regv) content.push({type:'text',text:'(The student scrolled back: the image shows the part of the board they are working on now, and your answer will be written right under it.)'});
     if(crop) content.push({type:'image',source:{type:'base64',media_type:'image/png',data:crop.b64}});
   }
   let t='The student said out loud: "'+q+'"';
@@ -5022,9 +5150,11 @@ async function perform(lesson,tok){
   if(tok.dead) return;
   hideWelcomeHint(); pushUndo();
   const g=G();
-  const startY=Math.max(boardNextY,contentBottom()+g*0.8);
-  const F=newFlow(Math.ceil(startY/g)+1,80);
-  ensureRows(F.row+4);
+  const fy=focusY(), slot=fy!=null?slotAfter(fy):null;
+  let F;
+  if(slot) F=newFlow(slot.endRow+3,80,slot.limit);
+  else { const startY=Math.max(boardNextY,contentBottom()+g*0.8); F=newFlow(Math.ceil(startY/g)+1,80); }
+  reserve(F,3);
   ctx.save(); ctx.font='bold 14px "Patrick Hand",cursive'; ctx.fillStyle='#7a2a5a';
   ctx.fillText('🎙 ✦ '+aiLabel()+'  ·  voice',80,rowTop(F.row)-g*0.22); ctx.restore();
   scroll.scrollTo({top:Math.max(0,rowTop(F.row)-120),behavior:'smooth'});
@@ -5046,7 +5176,8 @@ async function perform(lesson,tok){
     })();
     await Promise.all([speak(say,tok),hand]);
   }
-  boardNextY=Math.max(boardNextY,rowTop(F.row+1)); maxY=Math.max(maxY,boardNextY);
+  if(slot){ maxY=Math.max(maxY,rowTop(F.row+1)); setFocus(rowTop(F.row)-G()*0.5); }
+  else { boardNextY=Math.max(boardNextY,rowTop(F.row+1)); maxY=Math.max(maxY,boardNextY); setFocus(null); }
   scheduleAutosave();
   finish(tok);
 }
@@ -5091,7 +5222,7 @@ const tgbar=document.getElementById('tgbar'), tgstat=document.getElementById('tg
 const tgrole=document.getElementById('tgrole'), tgauto=document.getElementById('tgauto'), tgspeak=document.getElementById('tgspeak');
 const togetherbtn=document.getElementById('togetherbtn');
 const TG={
-  on:false, busy:false, dirty:false, lastInk:0, sinceRow:null, hist:[], page:-1, tok:DEAD,
+  on:false, busy:false, dirty:false, lastInk:0, d0:null, d1:null, lastRow:null, initRegion:false, hist:[], page:-1, tok:DEAD,
   role:localStorage.getItem('wb_tgrole')||'collab',
   delay:parseInt(localStorage.getItem('wb_tgauto')||'4000',10),
   speak:localStorage.getItem('wb_tgspeak')==='1',
@@ -5101,7 +5232,9 @@ const TG={
     if(on && provider!=='local' && !activeKey(provider)){ requireKey(); return; }
     this.on=on; this.tok.dead=true; this.tok=DEAD; this.busy=false; this.dirty=false;
     tgbar.classList.toggle('show',on); togetherbtn.classList.toggle('on',on);
-    if(on){ this.sinceRow=null; this.hist=[]; this.page=currentPage; tgStatus('watching'); if(lowestInkY()>0){ this.dirty=true; this.lastInk=Date.now(); } }
+    if(on){ this.d0=this.d1=this.lastRow=null; this.initRegion=false; this.hist=[]; this.page=currentPage; tgStatus('watching');
+      if(lowestInkY()>0){ const fy=focusY(), y=fy!=null?fy:lowestInkY(), rg=regionAround(y,G()*12);
+        this.d0=rg.top; this.d1=Math.max(rg.top,rg.end); this.lastRow=this.d1; this.initRegion=true; this.dirty=true; this.lastInk=Date.now(); } }
   }
 };
 tgrole.value=TG.role; tgauto.value=String(TG.delay); tgspeak.textContent=TG.speak?'🔊':'🔇';
@@ -5110,10 +5243,6 @@ function tgStatus(s,msg){
   tgstat.textContent = msg || ({watching: TG.delay>0?'watching — I’ll join when you pause':'your turn — press “Your turn” when ready',
     thinking:'reading your writing…', writing:'writing…', waiting:'… waiting for you to continue'}[s]||s);
 }
-function markActivity(){ if(TG.on) TG.lastInk=Date.now(); }
-function markInk(){ if(TG.on && ['pen','eraser','shape','text'].includes(tool)){ TG.dirty=true; TG.lastInk=Date.now(); } }
-canvas.addEventListener('mousedown',markActivity); canvas.addEventListener('touchstart',markActivity,{passive:true});
-canvas.addEventListener('mouseup',markInk); canvas.addEventListener('touchend',markInk);
 setInterval(()=>{
   if(!TG.on||!TG.dirty||TG.busy||TG.delay<=0||drawing) return;
   if(document.getElementById('fmt').classList.contains('show')) return;
@@ -5155,21 +5284,27 @@ function tgCrop(r0,r1){
 async function tgTrigger(manual){
   if(!TG.on||TG.busy) return;
   if(provider!=='local' && !activeKey(provider)){ TG.dirty=false; tgStatus('error','add an API key in ⚙ Settings'); return; }
-  if(TG.page!==currentPage){ TG.page=currentPage; TG.hist=[]; TG.sinceRow=null; }
-  const g=G(), bottom=lowestInkY();
-  if(bottom<=0){ TG.dirty=false; if(manual) tgStatus('watching','write something first'); return; }
-  const lastRow=Math.floor((bottom-g*0.3)/g);
-  let from=TG.sinceRow==null?Math.max(0,lastRow-11):TG.sinceRow;
-  if(lastRow<from){ if(!manual){ TG.dirty=false; return; } from=Math.max(0,lastRow-5); }
-  const r1=lastRow, r0=Math.max(0,Math.max(from-6,r1-30));
+  if(TG.page!==currentPage){ TG.page=currentPage; TG.hist=[]; TG.d0=TG.d1=null; }
+  const g=G();
+  if(lowestInkY()<=0){ TG.dirty=false; if(manual) tgStatus('watching','write something first'); return; }
+  // the rows you just wrote in — anywhere on the board, not only at the end
+  let d0=TG.d0, d1=TG.d1;
+  if(d0==null){
+    if(!manual){ TG.dirty=false; return; }
+    const fy=focusY(), y=fy!=null?fy:lowestInkY(), rg=regionAround(y,g*14);
+    d0=rg.top; d1=Math.max(rg.top,rg.end);
+  }
+  const lastRow=TG.lastRow!=null?clamp(TG.lastRow,d0,d1):d1;       // the block of your latest stroke
+  const blk=slotAfter(rowTop(lastRow)+g*0.6);
+  const r1=Math.min(Math.max(d1,blk.endRow),Math.max(d1,lastRow+10)), r0=Math.max(0,Math.max(d0-6,r1-30));
   const b64=tgCrop(r0,r1); if(!b64){ TG.dirty=false; return; }
-  const newBox=inkBox(from,lastRow);
+  const newBox=inkBox(d0,d1);
   const xLeft=clamp(newBox?newBox.x:80,72,canvas.width*0.6);
-  // typed / AI text overlays in these rows (not part of the ink image)
   const extra=[];
   document.querySelectorAll('.text-block,.claude-block').forEach(el=>{ const top=parseFloat(el.style.top)||0;
     if(top>=r0*g-2 && top<(r1+1)*g){ const s=el.dataset.src||el.textContent.trim(); if(s) extra.push('row '+(Math.floor(top/g)-r0+1)+': '+s); } });
-  let txt='Rows '+(from-r0+1)+'–'+(r1-r0+1)+' are new since your last turn.';
+  let txt='Rows '+(d0-r0+1)+'–'+(d1-r0+1)+' are where the student just wrote.';
+  if(blk.endRow>r1) txt+=' (Their work continues below the image.)';
   if(extra.length) txt+='\nTyped text / your LaTeX in these rows (not visible as ink):\n'+extra.join('\n');
   if(manual) txt+='\nThe student pressed "your turn": please contribute now (do not wait).';
   TG.busy=true; TG.dirty=false; const tok=newTok(); TG.tok=tok; tgStatus('thinking');
@@ -5192,16 +5327,17 @@ async function tgTrigger(manual){
   if(j.action==='wait' || (!marks.length && !lines.length && !fig)){
     TG.hist.push({role:'assistant',content:'{"action":"wait"}'});
     TG.busy=false; tgStatus('waiting'); setTimeout(()=>{ if(TG.on&&!TG.busy) tgStatus('watching'); },2500);
-    return;
+    return;   // keep the dirty rows: next time the AI sees them again plus what's new
   }
-  while(drawing && !tok.dead) await new Promise(r=>setTimeout(r,150));   // never write while the student's pen is down
+  while(drawing && !tok.dead) await new Promise(r=>setTimeout(r,150));
   if(tok.dead){ TG.busy=false; return; }
   tgStatus('writing');
   try{ await document.fonts.load('32px Caveat'); }catch(e){}
   hideWelcomeHint(); pushUndo();
+  // rows may have moved if the student wrote meanwhile → marks use the snapshot rows (r0 is stable above the edit)
   const say=TG.speak?speakable(j.say||''):'';
   const sp=say?speak(say,tok):Promise.resolve();
-  const summary=[]; const deferredNotes=[];
+  const summary=[], deferredNotes=[];
   for(const m of marks){
     if(tok.dead) break;
     const r=r0+Math.round(num(m.row,0))-1; if(r<r0||r>r1) continue;
@@ -5211,10 +5347,10 @@ async function tgTrigger(manual){
     if(deferred) deferredNotes.push('row '+(r-r0+1)+': '+deferred);
     summary.push('mark row '+(r-r0+1)+' '+(m.how||'')+(m.note?' "'+m.note+'"':''));
   }
-  let endRow=lastRow+1;
   if((lines.length||fig||deferredNotes.length) && !tok.dead){
-    const g2=G(), bot=Math.max(lowestInkY(),contentBottom());
-    const F=newFlow(Math.floor((bot-g2*0.3)/g2)+1,xLeft);
+    // right under the block you're working on; content further down is pushed down if needed
+    const s2=slotAfter(rowTop(TG.lastRow!=null?TG.lastRow:lastRow)+g*0.6);
+    const F=newFlow(s2.endRow+1,xLeft,s2.limit);
     for(const n of deferredNotes){ const r=await flowWrite(F,{text:'↑ '+n,style:'note'}); if(r) await animateJobs(r.jobs,500,tok); }
     for(const ln of lines.slice(0,4)){
       if(tok.dead) break;
@@ -5223,13 +5359,13 @@ async function tgTrigger(manual){
       await animateJobs(r.jobs,Math.max(600,String(tx||'').length*70),tok);
     }
     if(fig && !tok.dead){ await animateJobs(flowFigure(F,fig),1500,tok); summary.push('drew a figure'); }
-    endRow=F.row;
-    boardNextY=Math.max(boardNextY,rowTop(F.row+1));
+    setFocus(rowTop(F.row)-g*0.5);
+    if(!isFinite(s2.limit)) boardNextY=Math.max(boardNextY,rowTop(F.row+1));
   }
   await sp;
   TG.hist.push({role:'assistant',content:JSON.stringify({action:j.action||'both',marks,write:lines}).slice(0,1500)});
   if(summary.length) appendChatMsg('claude','✍ '+summary.join(' · ')+(j.say?'\n'+j.say:''));
-  TG.sinceRow=Math.max(endRow,lastRow+1);
+  TG.d0=TG.d1=TG.lastRow=null; TG.initRegion=false;
   TG.busy=false; scheduleAutosave();
   if(!tok.dead) tgStatus('watching');
 }
