@@ -3,16 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Scribo 1.1 — handwritten AI whiteboard</title>
+<title>Scribo 1.3 — handwritten AI whiteboard</title>
 <!--
   Scribo — version history
+  1.3.0  ✍ Together mode: the AI holds a second pen — continues your work, marks mistakes on your
+         rows, or gives hints, when you pause or press "Your turn". Tidy layout: AI text is placed on
+         the ruled lines (fixed sizes, wrapping, figures in their own space); Ask-AI replies snap to
+         the ruled lines too. Voice commands: close voice mode, start/stop writing together.
+  1.2.0  Model lists updated (Dec 2026): Claude Sonnet/Haiku/Opus 5.5 + Fable 5.2; Gemini 3.8 Flash,
+         Gemini 4 Argon, 3.1 Flash-Lite; DeepSeek Flash (V4.1, reads images) + V4 Pro; Ollama Qwen3-VL 4B,
+         Qwen 3.8 27B. Retired/dropped model IDs are moved to their newest replacement automatically.
+         Voice mode now sends the board image to DeepSeek Flash too.
   1.1.0  Voice teacher mode (🎙 Voice): speak a question, the AI answers out loud
          while drawing on the board (text, LaTeX, arrows, circles, plots, highlights).
          Fix: AUTOSAVE_KEY was never defined, so autosave/restore silently failed.
   1.0.0  Original release (handwritten board, multi-provider AI, pages, PDF, verify, cite, export).
   Project file format (.scribo) is unchanged at version 1 — old projects open as before.
 -->
-<script>window.SCRIBO_VERSION='1.1.0';</script>
+<script>window.SCRIBO_VERSION='1.3.0';</script>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <script>
@@ -439,6 +447,26 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
 
 /* ── Voice teacher ── */
 #voicebtn{background:#7a2a5a;color:#fff}
+#togetherbtn{background:#2a6a3a;color:#fff}
+#togetherbtn:hover{background:#1f5530}
+#togetherbtn.on{background:#c46a10}
+#tgbar{position:absolute;top:10px;right:18px;z-index:40;display:none;flex-wrap:wrap;gap:6px;align-items:center;
+  max-width:calc(100% - 36px);background:#f2faf3;border:2px solid #9ccba6;border-radius:12px;padding:5px 8px;
+  box-shadow:0 4px 14px rgba(20,60,30,.15);font-family:'Patrick Hand',cursive;font-size:13px;color:#2a5a34}
+#tgbar.show{display:flex}
+#tgdot{width:10px;height:10px;border-radius:50%;background:#3a9a50;flex-shrink:0}
+#tgdot[data-s=thinking]{background:#d09020;animation:tgp 1s infinite}
+#tgdot[data-s=writing]{background:#1a3e7a}
+#tgdot[data-s=waiting]{background:#9ab0a0}
+#tgdot[data-s=error]{background:#c0392b}
+@keyframes tgp{50%{opacity:.3}}
+@media (prefers-reduced-motion: reduce){#tgdot[data-s=thinking]{animation:none}}
+#tgstat{min-width:0;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tgbar select{font-family:'Patrick Hand',cursive;font-size:13px;border:1.5px solid #b8d8be;border-radius:7px;padding:2px 5px;background:#fff;color:#2a5a34}
+#tgbar button{border:1.5px solid #b8d8be;background:#fff;border-radius:7px;padding:2px 9px;font-family:'Caveat',cursive;font-size:16px;cursor:pointer;color:#2a5a34}
+#tgbar #tgturn{background:#2a6a3a;color:#fff;border-color:#2a6a3a}
+#tgbar button:hover{filter:brightness(.95)}
+.aiflow mjx-container{font-size:74%}
 #voicebtn:hover{background:#5e1f45}
 #voicebtn.on{background:#c0392b}
 #vbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:160;display:none;
@@ -536,6 +564,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
     <button class="abtn" id="panelbtn">💬 chat</button>
     <button class="abtn" id="clrbtn">🗑</button>
     <button class="abtn" id="savebtn">💾 save / open</button>
+    <button class="abtn" id="togetherbtn" title="Write together: the AI holds a second pen and joins in when you pause (Enter = your turn)">✍ Together</button>
     <button class="abtn" id="voicebtn" title="Voice teacher: talk, and the AI explains out loud while drawing on the board (Space = talk)">🎙 Voice</button>
     <button class="abtn" id="askbtn">✉ Ask AI</button>
   </div>
@@ -584,6 +613,23 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
 
   <!-- Canvas -->
   <div id="canvaswrap">
+    <div id="tgbar" role="region" aria-label="Write together">
+      <span id="tgdot" data-s="watching"></span><span id="tgstat">watching</span>
+      <select id="tgrole" title="How should the AI join in?">
+        <option value="collab">Work with me</option>
+        <option value="check">Check my work</option>
+        <option value="hint">Hints only</option>
+      </select>
+      <select id="tgauto" title="When the AI joins in (each turn is one API call)">
+        <option value="0">only when I ask</option>
+        <option value="2500">after a 2 s pause</option>
+        <option value="4000">after a 4 s pause</option>
+        <option value="8000">after an 8 s pause</option>
+      </select>
+      <button id="tgturn" title="Your turn (Enter)">Your turn ↵</button>
+      <button id="tgspeak" title="Also say short comments out loud">🔇</button>
+      <button id="tgclose" title="Stop writing together">✕</button>
+    </div>
     <div id="scroll">
       <div id="paper">
         <canvas id="board"></canvas>
@@ -716,91 +762,91 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
 
     <label class="flabel" style="margin-bottom:9px">Model</label>
     <div class="mgrid" id="claudemodels">
-      <button class="mbtn on" data-m="claude-sonnet-5">
-        Sonnet 5 ✦
-        <span class="mtag">Recommended · vision + LaTeX · 1M ctx</span>
+      <button class="mbtn on" data-m="claude-sonnet-5-5">
+        Sonnet 5.5 ✦
+        <span class="mtag">Recommended · fast + smart · vision + LaTeX</span>
       </button>
-      <button class="mbtn" data-m="claude-haiku-4-5-20251001">
-        Haiku 4.5
-        <span class="mtag">Fast · cheapest</span>
+      <button class="mbtn" data-m="claude-haiku-5-5">
+        Haiku 5.5
+        <span class="mtag">Fastest · cheapest</span>
+      </button>
+      <button class="mbtn" data-m="claude-opus-5-5">
+        Opus 5.5
+        <span class="mtag">Deep reasoning · hard problems</span>
+      </button>
+      <button class="mbtn" data-m="claude-fable-5-2">
+        Fable 5.2
+        <span class="mtag">Frontier · most capable · priciest</span>
+      </button>
+      <button class="mbtn" data-m="claude-sonnet-5">
+        Sonnet 5
+        <span class="mtag">Previous gen · still active</span>
       </button>
       <button class="mbtn" data-m="claude-opus-5">
         Opus 5
-        <span class="mtag">Deepest reasoning</span>
-      </button>
-      <button class="mbtn" data-m="claude-fable-5-1">
-        Fable 5.1
-        <span class="mtag">Frontier · some asks route to Opus 5</span>
-      </button>
-      <button class="mbtn" data-m="claude-sonnet-4-6">
-        Sonnet 4.6
-        <span class="mtag">Previous gen · still active</span>
-      </button>
-      <button class="mbtn" data-m="claude-opus-4-8">
-        Opus 4.8
         <span class="mtag">Previous-gen Opus</span>
       </button>
     </div>
     <div class="mgrid" id="geminimodels" style="display:none">
-      <button class="gmbtn on" data-m="gemini-3-flash-preview">
-        Gemini 3 Flash ✦
-        <span class="mtag">Free tier · vision · recommended</span>
+      <button class="gmbtn on" data-m="gemini-3.8-flash">
+        Gemini 3.8 Flash ✦
+        <span class="mtag">Newest Flash · vision · recommended</span>
       </button>
-      <button class="gmbtn" data-m="gemini-3.8-flash">
-        Gemini 3.8 Flash
-        <span class="mtag">Newest · smartest Flash</span>
-      </button>
-      <button class="gmbtn" data-m="gemini-3.6-flash">
-        Gemini 3.6 Flash
-        <span class="mtag">Balanced speed + multimodal</span>
+      <button class="gmbtn" data-m="gemini-4-argon">
+        Gemini 4 Argon
+        <span class="mtag">Newest generation · stable</span>
       </button>
       <button class="gmbtn" data-m="gemini-3.1-pro-preview">
         Gemini 3.1 Pro
-        <span class="mtag">Most capable · preview</span>
+        <span class="mtag">Strong reasoning · preview</span>
+      </button>
+      <button class="gmbtn" data-m="gemini-3.6-flash">
+        Gemini 3.6 Flash
+        <span class="mtag">Previous Flash · balanced</span>
       </button>
       <button class="gmbtn" data-m="gemini-3.5-flash-lite">
         Gemini 3.5 Flash-Lite
-        <span class="mtag">Cheapest · high volume</span>
+        <span class="mtag">Cheapest · fastest</span>
       </button>
-      <button class="gmbtn" data-m="gemini-2.5-flash">
-        Gemini 2.5 Flash
-        <span class="mtag">Legacy · still active</span>
+      <button class="gmbtn" data-m="gemini-3.1-flash-lite">
+        Gemini 3.1 Flash-Lite
+        <span class="mtag">Low cost · stable</span>
       </button>
     </div>
     <div class="mgrid" id="deepseekmodels" style="display:none">
-      <button class="dsbtn on" data-m="deepseek-v4-flash-vision-exp">
-        V4 Flash Vision ✦
-        <span class="mtag">Reads the board · experimental</span>
-      </button>
-      <button class="dsbtn" data-m="deepseek-v4-flash">
-        DeepSeek V4 Flash
-        <span class="mtag">Cheap · fast · 1M ctx · text</span>
+      <button class="dsbtn on" data-m="deepseek-flash">
+        DeepSeek Flash ✦
+        <span class="mtag">V4.1 · reads the board · cheap · 1M ctx</span>
       </button>
       <button class="dsbtn" data-m="deepseek-v4-pro">
         DeepSeek V4 Pro
-        <span class="mtag">Stronger reasoning · text</span>
+        <span class="mtag">Stronger reasoning · text only</span>
       </button>
     </div>
     <div class="mgrid" id="localmodels" style="display:none">
       <button class="lmbtn on" data-m="qwen3-vl:8b">
         Qwen3-VL 8B ✦
-        <span class="mtag">Sees + reasons · fits 8 GB</span>
+        <span class="mtag">Best all-rounder · ~12 GB GPU</span>
       </button>
-      <button class="lmbtn" data-m="qwen3-vl:32b">
-        Qwen3-VL 32B
-        <span class="mtag">Stronger · needs big GPU</span>
+      <button class="lmbtn" data-m="qwen3-vl:4b">
+        Qwen3-VL 4B
+        <span class="mtag">Lighter · fits 8 GB</span>
+      </button>
+      <button class="lmbtn" data-m="qwen3.8:27b">
+        Qwen 3.8 27B
+        <span class="mtag">Newest · strongest · 24 GB GPU</span>
       </button>
       <button class="lmbtn" data-m="gemma4:12b">
         Gemma 4 12B
         <span class="mtag">Good on documents + OCR</span>
       </button>
+      <button class="lmbtn" data-m="qwen3-vl:32b">
+        Qwen3-VL 32B
+        <span class="mtag">Stronger · needs big GPU</span>
+      </button>
       <button class="lmbtn" data-m="deepseek-ocr">
         DeepSeek-OCR
         <span class="mtag">Transcribes only · no reasoning</span>
-      </button>
-      <button class="lmbtn" data-m="qwen2.5vl:7b">
-        Qwen2.5-VL 7B
-        <span class="mtag">Older · already pulled?</span>
       </button>
     </div>
 
@@ -865,7 +911,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
   <div class="mbox" id="aboutbox">
     <h2>ⓘ About</h2>
     <p style="font-family:'Caveat',cursive;font-size:22px;color:#2a1a0a;margin-bottom:6px;line-height:1.4">
-      <b>Scribo</b> <span style="font-family:'Patrick Hand',cursive;font-size:14px;color:#7a2a5a;background:#f3e4ee;border:1px solid #dcc0d2;border-radius:6px;padding:1px 7px;vertical-align:middle">v1.1 · 🎙 Voice</span>
+      <b>Scribo</b> <span style="font-family:'Patrick Hand',cursive;font-size:14px;color:#7a2a5a;background:#f3e4ee;border:1px solid #dcc0d2;border-radius:6px;padding:1px 7px;vertical-align:middle">v1.3 · 🎙 Voice · ✍ Together</span>
     </p>
     <p style="font-family:'Patrick Hand',cursive;font-size:15px;color:#5a4030;margin-bottom:4px;line-height:1.5">
       A handwritten conversation with and made with AI — draw, ask,
@@ -917,6 +963,12 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
 
       <p class="hsec">🎙 Voice teacher</p>
       <p>Click <b>🎙 Voice</b> and just talk. The AI answers <b>out loud</b>, one sentence at a time, and while it speaks each sentence it writes, draws arrows, circles things, plots functions and highlights on the board below your work — like a teacher at a blackboard. It sees the recent part of your board, so you can draw something and ask "what's wrong here?". Tap the mic (or press <b>Space</b>) to interrupt it with a follow-up. If voice input isn't available in your browser/window, type in the bar instead — answers are still spoken. <b>⚙</b> in the bar sets language, voice, speed and hands-free mode. Everything it draws is normal board content: undo, select, save and export all work.</p>
+
+      <p class="hsec">✍ Write together</p>
+      <p>Click <b>✍ Together</b> (or say <i>"let's write together"</i> in voice mode). Write as usual; when you pause, the AI picks up a second pen: it writes the next step below your work in blue, marks mistakes on your lines (✗ with a short note), or waits if you're mid-thought. Choose its role in the green bar — <b>Work with me</b>, <b>Check my work</b> or <b>Hints only</b> — and when it joins in: after a short pause, or <b>only when I ask</b> (press <b>Your turn ↵</b> or Enter). Each turn is one API call, so "only when I ask" is cheapest. 🔊 lets it say short comments out loud.</p>
+
+      <p class="hsec">🗣 Voice commands</p>
+      <p>In voice mode you can say: <i>"close voice mode"</i>, <i>"that's all, thanks"</i> or <i>"goodbye"</i> to close it · <i>"let's write together"</i> to start writing together · <i>"check my work"</i> or <i>"just give me hints"</i> for those roles · <i>"stop together"</i> to end it.</p>
 
       <p class="hsec">📑 PDF annotation</p>
       <p><b>📑 PDF</b> loads a PDF onto the board (all pages stacked) to draw on and export. <b>📖 read PDF</b> opens the <b>paged reader</b> instead: a large document opens page-by-page in a pane beside your board, so even huge files stay light. Use <b>‹ ›</b> or the page box to navigate, <b>＋ −</b> to zoom, draw right on the page (annotations are kept per page as you flip), <b>🔲 select</b> a region and <b>✉ Ask</b> the AI about it, and <b>⬇ page</b> to save the current page with your annotations as an image.</p>
@@ -1080,23 +1132,35 @@ function saveKeyPool(prov){
 // replacements — a saved choice from an older Scribo session gets rewritten
 // on load instead of failing with "model not found".
 const RETIRED_MODELS = {
-  // Anthropic
-  'claude-opus-4-7'          : 'claude-opus-5',
-  'claude-opus-4-1'          : 'claude-opus-5',
-  'claude-opus-4-1-20250805' : 'claude-opus-5',
-  'claude-sonnet-4-5'        : 'claude-sonnet-5',
-  'claude-sonnet-4-5-20250929':'claude-sonnet-5',
-  // Google — 3 Pro preview and the 2.0 Flash line are shut down
+  // Anthropic — retired or deprecated
+  'claude-opus-4-1'          : 'claude-opus-5-5',
+  'claude-opus-4-1-20250805' : 'claude-opus-5-5',
+  'claude-opus-4-5'          : 'claude-opus-5-5',
+  'claude-opus-4-5-20251101' : 'claude-opus-5-5',   // deprecated, retires 2027-01-22
+  'claude-sonnet-4-5'        : 'claude-sonnet-5-5',
+  'claude-sonnet-4-5-20250929':'claude-sonnet-5-5',
+  // Anthropic — still active but dropped from the list (v1.2) → newest of the same tier
+  'claude-opus-4-7'          : 'claude-opus-5-5',
+  'claude-opus-4-8'          : 'claude-opus-5-5',
+  'claude-sonnet-4-6'        : 'claude-sonnet-5-5',
+  'claude-haiku-4-5-20251001': 'claude-haiku-5-5',
+  'claude-fable-5-1'         : 'claude-fable-5-2',
+  // Google — shut down, legacy, or dropped from the list
   'gemini-3-pro'             : 'gemini-3.1-pro-preview',
   'gemini-3-pro-preview'     : 'gemini-3.1-pro-preview',
   'gemini-3.5-flash'         : 'gemini-3.6-flash',
-  'gemini-3.1-flash-lite-preview':'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite-preview':'gemini-3.1-flash-lite',
   'gemini-2.0-flash'         : 'gemini-3.5-flash-lite',
   'gemini-2.0-flash-lite'    : 'gemini-3.5-flash-lite',
   'gemini-2.5-pro'           : 'gemini-3.1-pro-preview',
-  // DeepSeek — legacy aliases retired 2026-07-24
-  'deepseek-chat'            : 'deepseek-v4-flash',
-  'deepseek-reasoner'        : 'deepseek-v4-pro'
+  'gemini-2.5-flash'         : 'gemini-3.8-flash',
+  'gemini-2.5-flash-lite'    : 'gemini-3.5-flash-lite',
+  'gemini-3-flash-preview'   : 'gemini-3.8-flash',
+  // DeepSeek — line-up renamed to deepseek-flash / deepseek-v4-pro
+  'deepseek-chat'            : 'deepseek-flash',
+  'deepseek-reasoner'        : 'deepseek-v4-pro',
+  'deepseek-v4-flash'        : 'deepseek-flash',
+  'deepseek-v4-flash-vision-exp':'deepseek-flash'
 };
 function liveModel(id, fallback){
   if(!id) return fallback;
@@ -1104,9 +1168,9 @@ function liveModel(id, fallback){
 }
 
 let models = {
-  claude:   liveModel(localStorage.getItem('wb_model_claude'),   'claude-sonnet-5'),
-  gemini:   liveModel(localStorage.getItem('wb_model_gemini'),   'gemini-3-flash-preview'),
-  deepseek: liveModel(localStorage.getItem('wb_model_deepseek'), 'deepseek-v4-flash-vision-exp'),
+  claude:   liveModel(localStorage.getItem('wb_model_claude'),   'claude-sonnet-5-5'),
+  gemini:   liveModel(localStorage.getItem('wb_model_gemini'),   'gemini-3.8-flash'),
+  deepseek: liveModel(localStorage.getItem('wb_model_deepseek'), 'deepseek-flash'),
   local:    localStorage.getItem('wb_model_local') || 'qwen3-vl:8b'
 };
 // persist any rewrite so the migration only happens once
@@ -1132,7 +1196,7 @@ if(checker.includes('|')){
 // Ensure the checker always has a sensible default (a model different from the solver).
 function ensureChecker(){
   if(checker) return;
-  checker = provider==='claude' ? 'gemini|gemini-3-flash-preview' : 'claude|claude-sonnet-5';
+  checker = provider==='claude' ? 'gemini|gemini-3.8-flash' : 'claude|claude-sonnet-5-5';
 }
 ensureChecker();
 // Show/hide the toolbar "🔍 verify" badge to reflect verify mode.
@@ -1196,6 +1260,7 @@ function aiName(){
     const m=(models.local||'');
     if(m.startsWith('deepseek')) return 'DeepSeek';
     if(m.startsWith('gemma'))    return 'Gemma';
+    if(m.startsWith('qwen3.8'))  return 'Qwen';
     return 'Qwen';
   }
   return 'Claude';
@@ -1335,32 +1400,32 @@ function applyProviderUI(){
 // Short labels for the compact picker, grouped by provider.
 const MODEL_CATALOG = {
   claude: { name:'Claude', items:[
+    ['claude-sonnet-5-5','Sonnet 5.5'],
+    ['claude-haiku-5-5','Haiku 5.5'],
+    ['claude-opus-5-5','Opus 5.5'],
+    ['claude-fable-5-2','Fable 5.2'],
     ['claude-sonnet-5','Sonnet 5'],
-    ['claude-haiku-4-5-20251001','Haiku 4.5'],
     ['claude-opus-5','Opus 5'],
-    ['claude-fable-5-1','Fable 5.1'],
-    ['claude-sonnet-4-6','Sonnet 4.6'],
-    ['claude-opus-4-8','Opus 4.8'],
   ]},
   gemini: { name:'Gemini', items:[
-    ['gemini-3-flash-preview','Gemini 3 Flash'],
     ['gemini-3.8-flash','Gemini 3.8 Flash'],
-    ['gemini-3.6-flash','Gemini 3.6 Flash'],
+    ['gemini-4-argon','Gemini 4 Argon'],
     ['gemini-3.1-pro-preview','Gemini 3.1 Pro'],
+    ['gemini-3.6-flash','Gemini 3.6 Flash'],
     ['gemini-3.5-flash-lite','Gemini 3.5 Flash-Lite'],
-    ['gemini-2.5-flash','Gemini 2.5 Flash'],
+    ['gemini-3.1-flash-lite','Gemini 3.1 Flash-Lite'],
   ]},
   deepseek: { name:'DeepSeek', items:[
-    ['deepseek-v4-flash-vision-exp','DeepSeek V4 Flash Vision'],
-    ['deepseek-v4-flash','DeepSeek V4 Flash'],
+    ['deepseek-flash','DeepSeek Flash (V4.1)'],
     ['deepseek-v4-pro','DeepSeek V4 Pro'],
   ]},
   local: { name:'Local (Ollama)', items:[
     ['qwen3-vl:8b','Qwen3-VL 8B'],
-    ['qwen3-vl:32b','Qwen3-VL 32B'],
+    ['qwen3-vl:4b','Qwen3-VL 4B'],
+    ['qwen3.8:27b','Qwen 3.8 27B'],
     ['gemma4:12b','Gemma 4 12B'],
+    ['qwen3-vl:32b','Qwen3-VL 32B'],
     ['deepseek-ocr','DeepSeek-OCR (transcribe)'],
-    ['qwen2.5vl:7b','Qwen2.5-VL 7B'],
   ]},
 };
 
@@ -1386,6 +1451,13 @@ function buildModelPick(){
       o.textContent = lbl + (avail?'':' — needs key');
       og.appendChild(o);
     });
+    // a saved model that's no longer in the list stays selectable instead of showing blank
+    const cur=models[prov];
+    if(cur && !MODEL_CATALOG[prov].items.some(([id])=>id===cur)){
+      const o=document.createElement('option');
+      o.value=prov+'|'+cur; o.textContent=cur+' (your model)';
+      og.appendChild(o);
+    }
     modelpick.appendChild(og);
   });
   // Explicitly show the *active* provider+model (never a disabled one).
@@ -1410,7 +1482,7 @@ function buildCheckerPick(){
   });
   // default the checker to a different provider than the solver if unset
   if(!checker){
-    const other = provider==='claude' ? 'gemini|gemini-3-flash-preview' : 'claude|claude-sonnet-5';
+    const other = provider==='claude' ? 'gemini|gemini-3.8-flash' : 'claude|claude-sonnet-5-5';
     checker = other;
   }
   sel.value = checker;
@@ -3603,7 +3675,9 @@ function placeBoardReply(text, opts){
   // never overlapping the user's latest handwriting or prior replies.
   const GAP_ABOVE_LABEL = 34;   // room for the label
   const startY = Math.max(boardNextY, contentBottom() + 48 + GAP_ABOVE_LABEL);
-  boardNextY = startY;
+  // v1.3 tidy: start on a ruled line, and give each text line exactly one ruled row
+  const RG = (typeof lineGap==='number' && lineGap>=20) ? lineGap : 40;
+  boardNextY = Math.ceil(startY/RG)*RG + Math.round(RG*0.06);
 
   // 1. Create the text overlay first (so we can measure its real height).
   //    Keep it invisible until LaTeX is typeset, to avoid a flash of raw $$…$$.
@@ -3614,6 +3688,7 @@ function placeBoardReply(text, opts){
   const td=document.createElement('div');
   td.className='claude-text';
   if(opts.checkStyle) td.style.color='#2a6a3a';
+  td.style.lineHeight = RG+'px';
   td.innerHTML=segsToHtml(text);
   block.dataset.src = text;          // keep raw source for clean PDF re-render
   block.appendChild(td);
@@ -4312,12 +4387,14 @@ document.getElementById('verify-badge').addEventListener('click', openSettings);
 
 <script>
 // ════════════════════════════════════════
-// 🎙 VOICE TEACHER — talk; the AI answers out loud while drawing on the board.
-// Speech in:  Web Speech API (SpeechRecognition) — typing fallback in the bar.
-// Speech out: speechSynthesis, one sentence ("step") at a time.
-// Drawing:    the model returns a small JSON "lesson script"; each step's
-//             strokes are animated onto the real board canvas while that
-//             step is being spoken, so undo/select/save/export all just work.
+// 🎙 VOICE TEACHER + ✍ TOGETHER MODE  (Scribo 1.3)
+// One shared engine:
+//  • speech in/out (Web Speech API), with spoken commands
+//    ("close voice mode", "let's write together", "check my work", …)
+//  • TIDY layout: the AI never places text itself — every line it writes is
+//    put on the ruled lines by Scribo, wrapped at the edge, in fixed sizes.
+//    Diagrams get their own reserved space below the text.
+//  • animated "hand" that writes/draws onto the real board (undo/save work).
 // ════════════════════════════════════════
 (function(){
 const SR    = window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -4330,35 +4407,11 @@ const VOICE = {
   auto:  localStorage.getItem('wb_vauto') === '1'
 };
 
-const vbar=document.getElementById('vbar'), vorb=document.getElementById('vorb');
-const vcap=document.getElementById('vcap'), vtext=document.getElementById('vtext');
-const vset=document.getElementById('vset'), voicebtn=document.getElementById('voicebtn');
+// Cancellation tokens: anything running checks tok.dead and stops.
+const DEAD={dead:true};
+const newTok=()=>({dead:false});
 
-let vstate='idle', rec=null, heard='', runId=0;
-
-// ── UI helpers ──
-function setState(s){
-  vstate=s; vorb.dataset.s=s;
-  vorb.textContent = s==='listening'?'●' : s==='thinking'?'…' : s==='speaking'?'🔊' : '🎙';
-  vorb.setAttribute('aria-label', s==='listening'?'Stop listening':'Talk');
-}
-function caption(text, who, interim){
-  vcap.className = who==='teacher' ? 'teacher' : '';
-  vcap.textContent = text || '';
-  if(interim){ const s=document.createElement('span'); s.className='interim'; s.textContent=(text?' ':'')+interim; vcap.appendChild(s); }
-}
-function openBar(){
-  vbar.classList.add('show'); voicebtn.classList.add('on');
-  fillVoices();
-  if(SR) startListening();
-  else { caption('Voice input isn’t available in this browser/window — type below and I’ll still answer out loud.'); vtext.focus(); }
-}
-function closeBar(){
-  stopAll(); vbar.classList.remove('show'); vset.classList.remove('show'); voicebtn.classList.remove('on');
-}
-
-// ── Speech out ──
-const LANGS=['en-US','en-GB','fr-FR','de-DE','es-ES','it-IT','pt-BR','nl-NL','sv-SE','pl-PL','tr-TR','ru-RU','ar-SA','hi-IN','ja-JP','ko-KR','zh-CN'];
+// ═════════ Speech out ═════════
 function voicesFor(lang){
   if(!synth) return [];
   const p=lang.slice(0,2).toLowerCase();
@@ -4368,9 +4421,8 @@ function pickVoice(){
   if(!synth) return null;
   const all=synth.getVoices();
   if(VOICE.voice){ const v=all.find(v=>v.name===VOICE.voice); if(v) return v; }
-  const cands=voicesFor(VOICE.lang);
-  return cands.find(v=>/natural|neural|premium|enhanced|google/i.test(v.name))
-      || cands.find(v=>v.lang===VOICE.lang) || cands[0] || null;
+  const c=voicesFor(VOICE.lang);
+  return c.find(v=>/natural|neural|premium|enhanced|google/i.test(v.name)) || c.find(v=>v.lang===VOICE.lang) || c[0] || null;
 }
 function estimateMs(text){
   const words=(text||'').trim().split(/\s+/).filter(Boolean).length;
@@ -4379,145 +4431,53 @@ function estimateMs(text){
 function speakable(t){
   return String(t||'').replace(/\$+/g,'').replace(/\\[a-zA-Z]+/g,' ').replace(/[{}^_]/g,' ').replace(/\s+/g,' ').trim();
 }
-function speak(text, id){
+function speak(text, tok){
   return new Promise(res=>{
-    if(!synth || !text || id!==runId) return res();
+    if(!synth || !text || tok.dead) return res();
     const u=new SpeechSynthesisUtterance(text);
     const v=pickVoice(); if(v) u.voice=v;
     u.lang = v ? v.lang : VOICE.lang; u.rate = VOICE.rate;
     let done=false;
     const fin=()=>{ if(!done){ done=true; clearTimeout(t); res(); } };
     u.onend=fin; u.onerror=fin;
-    const t=setTimeout(fin, estimateMs(text)*1.8+3000);   // some engines never fire onend
+    const t=setTimeout(fin, estimateMs(text)*1.8+3000);
     try{ synth.cancel(); synth.speak(u); }catch(e){ fin(); }
   });
 }
 
-// ── Speech in ──
-function startListening(){
-  stopAll();
-  if(!SR){ caption('Voice input isn’t available here — type your question below.'); vtext.focus(); return; }
-  heard='';
-  const r=new SR(); rec=r;
-  r.lang=VOICE.lang; r.interimResults=true; r.continuous=false; r.maxAlternatives=1;
-  r.onresult=e=>{
-    let interim='';
-    for(let i=e.resultIndex;i<e.results.length;i++){
-      const res=e.results[i];
-      if(res.isFinal) heard+=res[0].transcript; else interim+=res[0].transcript;
-    }
-    caption(heard,'you',interim);
-  };
-  r.onerror=e=>{
-    if(e.error==='not-allowed'||e.error==='service-not-allowed') caption('Microphone is blocked — allow mic access, or type below.');
-    else if(e.error==='no-speech') caption('I didn’t hear anything — tap the mic and try again.');
-    else if(e.error!=='aborted') caption('Mic error: '+e.error);
-  };
-  r.onend=()=>{
-    if(rec!==r) return;
-    rec=null;
-    const q=heard.trim();
-    if(vstate==='listening'){ setState('idle'); if(q) ask(q); }
-  };
-  try{ r.start(); setState('listening'); caption('Listening…'); }
-  catch(e){ rec=null; caption('Could not start the mic: '+e.message); }
-}
-function stopListening(){ if(rec){ try{ rec.stop(); }catch(e){} } }   // onend → ask()
-
-// Cancel everything in flight: speech, animation, pending answer, mic.
-function stopAll(){
-  runId++;
-  if(synth){ try{ synth.cancel(); }catch(e){} }
-  if(rec){ const r=rec; rec=null; try{ r.abort(); }catch(e){} }
-  setState('idle');
-}
-
-// ── The teacher prompt ──
-const TEACHER_PROMPT =
-'You are a warm, brilliant teacher standing at a whiteboard, TALKING OUT LOUD while you draw. '+
-'The student speaks to you; their words come from speech recognition, so forgive small transcription errors. '+
-'You may also get an image of the most recent part of the board (their handwriting and your earlier drawings).\n\n'+
-'Reply with ONLY a JSON object, no other text:\n'+
-'{"steps":[{"say":"...","draw":[ ...commands... ]}, ...]}\n\n'+
-'STEPS: 2 to 7 steps. "say" is what you speak in that step: one or two short natural spoken sentences (max ~35 words). '+
-'It is read aloud by a speech engine, so NO LaTeX, symbols or markdown in "say": write "x squared", "pi over two". '+
-'"draw" is what your hand does WHILE saying it. The drawing must match the words of the same step, building the picture up step by step like a real teacher. '+
-'Write keywords, equations and diagrams on the board, never long sentences. Speak in the same language the student used. '+
-'If the student is just chatting, use one step with little or no drawing.\n\n'+
-'BOARD: a fresh area below existing content, 1000 units wide, y grows downward from 0, keep y under 700. '+
-'Normal handwriting size is 32, a title 44, small labels 24. Leave about 50 units between rows and do not let things overlap. '+
-'Text runs left-to-right from its x; keep it inside the 1000 width (about 0.45*size units per character).\n\n'+
-'COMMANDS (color is optional: "blue" default, "red", "green", "black", "orange", "purple"):\n'+
-'{"t":"write","x":60,"y":40,"text":"Newton\'s 2nd law","size":32}  text may include LaTeX in $...$, e.g. "$F = ma$". One line per write command. In JSON you MUST escape backslashes: "$\\\\frac{a}{b}$".\n'+
-'{"t":"line","from":[x,y],"to":[x,y]}\n'+
-'{"t":"arrow","from":[x,y],"to":[x,y]}\n'+
-'{"t":"circle","c":[x,y],"r":40}  also good for circling something you wrote\n'+
-'{"t":"rect","x":0,"y":0,"w":100,"h":60}\n'+
-'{"t":"path","pts":[[x,y],[x,y],...],"close":false}  smooth freehand curve or shape\n'+
-'{"t":"dot","c":[x,y]}\n'+
-'{"t":"highlight","x":0,"y":0,"w":200,"h":40}  yellow marker swipe over something already written\n'+
-'{"t":"axes","x":0,"y":0,"w":300,"h":200,"xlabel":"t","ylabel":"v"}  origin at bottom-left of the box\n'+
-'{"t":"plot","x":500,"y":60,"w":420,"h":260,"fn":"sin(x)","xmin":-6.3,"xmax":6.3,"ymin":-1.5,"ymax":1.5,"axes":true,"xlabel":"x","ylabel":"y"}  '+
-'fn uses variable x with + - * / ^ ( ) and sin cos tan exp log sqrt abs, constants pi and e; write multiplication explicitly (2*x). '+
-'To overlay a second curve, repeat plot with the same box and "axes":false.\n\n'+
-'Example: {"steps":[{"say":"Think of a sine wave as a point going round a circle.","draw":[{"t":"circle","c":[150,170],"r":100},{"t":"dot","c":[250,170]}]},'+
-'{"say":"Its height over time traces out this curve.","draw":[{"t":"plot","x":320,"y":70,"w":600,"h":200,"fn":"sin(x)","xmin":0,"xmax":12.6,"ymin":-1.3,"ymax":1.3}]},'+
-'{"say":"So we write y equals sine of omega t.","draw":[{"t":"write","x":420,"y":310,"text":"$y = \\\\sin(\\\\omega t)$","size":36},{"t":"highlight","x":410,"y":305,"w":220,"h":50}]}]}';
-
-// ── Robust lesson parsing ──
-function parseLesson(reply){
-  let s=String(reply||'').replace(/```(?:json)?/gi,'');
+// ═════════ JSON from the model (robust) ═════════
+function parseJSONObj(reply){
+  const s=String(reply||'').replace(/```(?:json)?/gi,'');
   const a=s.indexOf('{'), b=s.lastIndexOf('}');
-  if(a>=0 && b>a){
-    // LaTeX commands written with a single backslash ("\frac") would be read by
-    // JSON as escapes (\f, \t, \b…) or be invalid; double them. Already-escaped
-    // pairs ("\\") are consumed first so they stay intact.
-    const body=s.slice(a,b+1).replace(/(\\\\)|\\([a-zA-Z]{2,})/g,(m,dbl,cmd)=>dbl?dbl:'\\\\'+cmd);
-    try{
-      const j=JSON.parse(body);
-      const steps=(Array.isArray(j.steps)?j.steps:[]).map(st=>({
-        say: typeof st.say==='string' ? st.say : '',
-        draw: Array.isArray(st.draw) ? st.draw.filter(c=>c&&typeof c==='object') : []
-      })).filter(st=>st.say||st.draw.length);
-      if(steps.length) return {steps};
-    }catch(e){}
-  }
-  return {raw:String(reply||'')};   // not JSON: speak it and write it as a normal reply
+  if(a<0 || b<=a) return null;
+  // single-backslash LaTeX ("\frac") would be eaten by JSON (\f, \t, \b…): double it
+  const body=s.slice(a,b+1).replace(/(\\\\)|\\([a-zA-Z]{2,})/g,(m,dbl,cmd)=>dbl?dbl:'\\\\'+cmd);
+  try{ return JSON.parse(body); }catch(e){ return null; }
 }
+const arr=v=>Array.isArray(v)?v:(v==null?[]:[v]);
 
-// ── Safe math-expression compiler for "plot" (no eval) ──
+// ═════════ Safe math compiler for plots (no eval) ═════════
 function compileExpr(src){
   const s=String(src).toLowerCase().replace(/\s+/g,'').replace(/\*\*/g,'^').replace(/math\./g,'');
   let i=0;
   const FN={sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,
     sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,exp:Math.exp,log:Math.log,ln:Math.log,
     log10:Math.log10,sqrt:Math.sqrt,abs:Math.abs,floor:Math.floor,sign:Math.sign};
+  const NAMES=Object.keys(FN).concat(['pi','x','e']).sort((p,q)=>q.length-p.length);
   const peek=()=>s[i];
-  function expr(){
-    let n=term();
-    while(peek()==='+'||peek()==='-'){ const op=s[i++], l=n, r=term(); n= op==='+' ? x=>l(x)+r(x) : x=>l(x)-r(x); }
-    return n;
-  }
+  function expr(){ let n=term(); while(peek()==='+'||peek()==='-'){ const op=s[i++],l=n,r=term(); n=op==='+'?x=>l(x)+r(x):x=>l(x)-r(x);} return n; }
   function term(){
     let n=unary();
     for(;;){
       const c=peek();
-      if(c==='*'||c==='/'){ i++; const l=n, r=unary(); n= c==='*' ? x=>l(x)*r(x) : x=>l(x)/r(x); }
-      else if(c && /[a-z0-9.(]/.test(c)){ const l=n, r=power(); n=x=>l(x)*r(x); }   // implicit: 2x, 3sin(x)
+      if(c==='*'||c==='/'){ i++; const l=n,r=unary(); n=c==='*'?x=>l(x)*r(x):x=>l(x)/r(x); }
+      else if(c && /[a-z0-9.(]/.test(c)){ const l=n,r=power(); n=x=>l(x)*r(x); }
       else break;
     }
     return n;
   }
-  function unary(){
-    if(peek()==='-'){ i++; const a=unary(); return x=>-a(x); }
-    if(peek()==='+'){ i++; return unary(); }
-    return power();
-  }
-  function power(){
-    const b=atom();
-    if(peek()==='^'){ i++; const e=unary(); return x=>Math.pow(b(x),e(x)); }
-    return b;
-  }
+  function unary(){ if(peek()==='-'){ i++; const a=unary(); return x=>-a(x);} if(peek()==='+'){ i++; return unary(); } return power(); }
+  function power(){ const b=atom(); if(peek()==='^'){ i++; const e=unary(); return x=>Math.pow(b(x),e(x)); } return b; }
   function atom(){
     const c=peek();
     if(c==='('){ i++; const n=expr(); if(s[i++]!==')') throw new Error('missing )'); return n; }
@@ -4525,44 +4485,39 @@ function compileExpr(src){
     if(m){ i+=m[0].length; const v=parseFloat(m[0]); return ()=>v; }
     m=/^[a-z][a-z0-9]*/.exec(s.slice(i));
     if(m){
-      let w=m[0];
-      // longest known name at this position (so "sinx" → sin, x)
-      const names=Object.keys(FN).concat(['pi','x','e']).sort((p,q)=>q.length-p.length);
-      const hit=names.find(n=>w.startsWith(n));
-      if(!hit) throw new Error('unknown "'+w+'"');
+      const hit=NAMES.find(n=>m[0].startsWith(n));
+      if(!hit) throw new Error('unknown "'+m[0]+'"');
       i+=hit.length;
       if(hit==='x') return x=>x;
       if(hit==='pi') return ()=>Math.PI;
       if(hit==='e') return ()=>Math.E;
-      const f=FN[hit], a=power();
-      return x=>f(a(x));
+      const f=FN[hit], a=power(); return x=>f(a(x));
     }
     throw new Error('unexpected "'+(c||'end')+'"');
   }
-  const f=expr();
-  if(i<s.length) throw new Error('unexpected "'+s[i]+'"');
-  return f;
+  const f=expr(); if(i<s.length) throw new Error('unexpected "'+s[i]+'"'); return f;
 }
-window.__compileExpr = compileExpr;   // exposed for testing
+window.__compileExpr=compileExpr;
 
-// ── Geometry helpers ──
+// ═════════ Geometry ═════════
 const COLORS={blue:'#1a3e7a',red:'#b02a2a',green:'#2a6a3a',black:'#1a1208',orange:'#c46a10',purple:'#6a3a9a'};
-function col(c){ if(typeof c==='string'){ if(COLORS[c.toLowerCase()]) return COLORS[c.toLowerCase()]; if(/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c)) return c; } return COLORS.blue; }
+const INK={ai:'#1a3e7a', note:'#b02a2a', ok:'#2a6a3a'};
+function col(c,d){ if(typeof c==='string'){ const k=c.toLowerCase(); if(COLORS[k]) return COLORS[k]; if(/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c)) return c; } return d||INK.ai; }
 const num=(v,d)=>{ const n=Number(v); return isFinite(n)?n:d; };
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pt=(p,d)=>Array.isArray(p)?[num(p[0],d?d[0]:0),num(p[1],d?d[1]:0)]:(d||[0,0]);
-function resample(poly, step){
+function resample(poly,step){
   if(poly.length<2) return poly.slice();
   const out=[poly[0]];
   for(let k=1;k<poly.length;k++){
-    const [x0,y0]=poly[k-1], [x1,y1]=poly[k];
-    const L=Math.hypot(x1-x0,y1-y0), n=Math.max(1,Math.ceil(L/step));
+    const [x0,y0]=poly[k-1],[x1,y1]=poly[k], n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/step));
     for(let j=1;j<=n;j++) out.push([x0+(x1-x0)*j/n, y0+(y1-y0)*j/n]);
   }
   return out;
 }
-function wobble(poly, amp){        // gentle hand tremor, perpendicular to the stroke
+function wobble(poly,amp){
   if(poly.length<3) return poly;
-  const p1=Math.random()*6, p2=Math.random()*6;
+  const p1=Math.random()*6,p2=Math.random()*6;
   return poly.map((p,k)=>{
     const a=poly[Math.max(0,k-1)], b=poly[Math.min(poly.length-1,k+1)];
     let nx=-(b[1]-a[1]), ny=b[0]-a[0]; const L=Math.hypot(nx,ny)||1; nx/=L; ny/=L;
@@ -4570,27 +4525,22 @@ function wobble(poly, amp){        // gentle hand tremor, perpendicular to the s
     return [p[0]+nx*w, p[1]+ny*w];
   });
 }
-function catmull(pts, closed){
+function catmull(pts,closed){
   if(pts.length<3) return pts;
   const P=closed?[pts[pts.length-1],...pts,pts[0],pts[1]]:[pts[0],...pts,pts[pts.length-1]];
   const out=[];
   for(let k=1;k<P.length-2;k++){
     const [p0,p1,p2,p3]=[P[k-1],P[k],P[k+1],P[k+2]];
-    for(let t=0;t<1;t+=0.125){
-      const t2=t*t,t3=t2*t;
+    for(let t=0;t<1;t+=0.125){ const t2=t*t,t3=t2*t;
       out.push([0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
-                0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)]);
-    }
+                0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)]); }
   }
   out.push(closed?pts[0]:pts[pts.length-1]);
   return out;
 }
-
-// Lowest y (board units) a command reaches — sizes the drawing area.
 function cmdBottom(c){
-  const ys=[0];
-  const add=v=>{ const n=Number(v); if(isFinite(n)) ys.push(n); };
-  if(c.y!=null){ add(num(c.y,0)+num(c.h,0)); if(c.t==='write') add(num(c.y,0)+num(c.size,32)*1.6); }
+  const ys=[0]; const add=v=>{ const n=Number(v); if(isFinite(n)) ys.push(n); };
+  if(c.y!=null){ add(num(c.y,0)+num(c.h,0)); if(c.t==='write'||c.t==='label') add(num(c.y,0)+num(c.size,24)*1.4); }
   if(c.from) add(pt(c.from)[1]); if(c.to) add(pt(c.to)[1]);
   if(c.c) add(pt(c.c)[1]+num(c.r,6));
   if(Array.isArray(c.pts)) c.pts.forEach(p=>add(pt(p)[1]));
@@ -4598,317 +4548,525 @@ function cmdBottom(c){
   return Math.max(...ys);
 }
 
-// ── Turn commands into animatable "jobs" (canvas px) ──
-function buildJobs(cmds, F){
-  const X=u=>F.x0+u*F.S, Y=u=>F.y0+u*F.S, D=u=>u*F.S;
-  const jobs=[];
-  const stroke=(polys, color, width, opt)=>{
-    opt=opt||{};
-    const ps=polys.filter(p=>p&&p.length>1).map(p=>opt.raw?p:wobble(resample(p,4),opt.amp==null?0.9:opt.amp));
-    if(!ps.length) return;
-    let len=0; ps.forEach(p=>{ for(let k=1;k<p.length;k++) len+=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]); });
-    jobs.push({kind:'stroke', polys:ps, color, width:width||3, len, y:Math.min(...ps.map(p=>Math.min(...p.map(q=>q[1]))))});
-  };
-  const arrowHead=(a,b,color,width)=>{
-    const ang=Math.atan2(b[1]-a[1],b[0]-a[0]), h=Math.max(12,D(16));
-    stroke([[b,[b[0]-h*Math.cos(ang-0.45),b[1]-h*Math.sin(ang-0.45)]],
-            [b,[b[0]-h*Math.cos(ang+0.45),b[1]-h*Math.sin(ang+0.45)]]], color, width, {amp:0.3});
-  };
-  const label=(text,x,y,size,color)=>{ if(text) jobs.push({kind:'text', text:String(text), x, y, px:Math.max(13,D(size)), color, y0:y}); };
+// ═════════ Jobs (things the hand animates) ═════════
+function makeStroke(polys,color,width,opt){
+  opt=opt||{};
+  const ps=polys.filter(p=>p&&p.length>1).map(p=>opt.raw?p:wobble(resample(p,4),opt.amp==null?0.9:opt.amp));
+  if(!ps.length) return null;
+  let len=0; ps.forEach(p=>{ for(let k=1;k<p.length;k++) len+=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]); });
+  return {kind:'stroke',polys:ps,color,width:width||3,len,y:Math.min(...ps.map(p=>Math.min(...p.map(q=>q[1]))))};
+}
+function arrowHeadJob(a,b,color,width,size){
+  const ang=Math.atan2(b[1]-a[1],b[0]-a[0]), h=size||14;
+  return makeStroke([[b,[b[0]-h*Math.cos(ang-0.45),b[1]-h*Math.sin(ang-0.45)]],
+                     [b,[b[0]-h*Math.cos(ang+0.45),b[1]-h*Math.sin(ang+0.45)]]],color,width,{amp:0.3});
+}
+function textJob(pieces,px,color){   // pieces: [{text,x,y(baseline)}]
+  return {kind:'text',pieces,px,color,y:Math.min(...pieces.map(p=>p.y))-px};
+}
 
-  for(const c of cmds){
-    const color=col(c.color), w=Math.max(2,Math.min(6,num(c.width,3)));
+// Coordinate drawing commands → jobs, inside a figure box F={x0,y0,S}
+function buildJobs(cmds,F){
+  const X=u=>F.x0+u*F.S, Y=u=>F.y0+u*F.S, D=u=>u*F.S;
+  const jobs=[], push=j=>{ if(j) jobs.push(j); };
+  const ink='#3a2a1a';
+  const label=(text,x,y,size,color)=>{ if(text==null||String(text).trim()==='') return;
+    const px=Math.max(13,D(size)); push(textJob([{text:String(text),x,y:y+px*0.8}],px,color)); };
+  for(const c of arr(cmds)){
+    if(!c||typeof c!=='object') continue;
+    const color=col(c.color), w=clamp(num(c.width,3),2,6);
     try{
       switch(c.t){
-        case 'write': {
+        case 'label': case 'write': {
           const text=String(c.text==null?'':c.text); if(!text.trim()) break;
-          const size=Math.max(14,Math.min(90,num(c.size,32)));
-          const x=X(num(c.x,40)), y=Y(num(c.y,0));
-          if(/\$[^$]+\$/.test(text)) jobs.push({kind:'latex', text, x, y, px:Math.max(14,D(size)), color});
-          else text.split('\n').forEach((ln,k)=>label(ln, x, y+k*D(size)*1.25, size, color));
-          break;
-        }
-        case 'line':  stroke([[[X(pt(c.from)[0]),Y(pt(c.from)[1])],[X(pt(c.to)[0]),Y(pt(c.to)[1])]]], color, w); break;
-        case 'arrow': {
-          const a=[X(pt(c.from)[0]),Y(pt(c.from)[1])], b=[X(pt(c.to)[0]),Y(pt(c.to)[1])];
-          stroke([[a,b]], color, w); arrowHead(a,b,color,w); break;
-        }
+          const size=clamp(num(c.size,24),14,60), x=X(num(c.x,0)), y=Y(num(c.y,0));
+          if(/\$[^$]+\$/.test(text)) jobs.push({kind:'latex',text,x,y,px:Math.max(14,D(size)),color});
+          else label(text,x,y,size,color);
+          break; }
+        case 'line': push(makeStroke([[[X(pt(c.from)[0]),Y(pt(c.from)[1])],[X(pt(c.to)[0]),Y(pt(c.to)[1])]]],color,w)); break;
+        case 'arrow': { const a=[X(pt(c.from)[0]),Y(pt(c.from)[1])], b=[X(pt(c.to)[0]),Y(pt(c.to)[1])];
+          push(makeStroke([[a,b]],color,w)); push(arrowHeadJob(a,b,color,w,Math.max(12,D(16)))); break; }
         case 'circle': {
-          const [cx,cy]=pt(c.c,[500,100]), r=D(Math.max(3,num(c.r,40))), rx=c.rx!=null?D(num(c.rx,40)):r, ry=c.ry!=null?D(num(c.ry,40)):r;
-          const a0=-Math.PI*0.6, turn=Math.PI*2*1.06, poly=[];
-          for(let k=0;k<=72;k++){ const a=a0+turn*k/72; poly.push([X(cx)+rx*Math.cos(a), Y(cy)+ry*Math.sin(a)]); }
-          stroke([poly], color, w, {amp:1.2}); break;
-        }
-        case 'rect': {
-          const x=X(num(c.x,0)), y=Y(num(c.y,0)), ww=D(num(c.w,100)), hh=D(num(c.h,60));
-          stroke([[[x,y],[x+ww,y],[x+ww,y+hh],[x,y+hh],[x,y+1.5]]], color, w); break;
-        }
-        case 'path': {
-          const raw=(Array.isArray(c.pts)?c.pts:[]).map(p=>[X(pt(p)[0]),Y(pt(p)[1])]);
-          if(raw.length<2) break;
+          const [cx,cy]=pt(c.c,[100,100]), r=D(Math.max(3,num(c.r,40)));
+          const rx=c.rx!=null?D(num(c.rx,40)):r, ry=c.ry!=null?D(num(c.ry,40)):r, poly=[];
+          for(let k=0;k<=72;k++){ const a=-Math.PI*0.6+Math.PI*2*1.06*k/72; poly.push([X(cx)+rx*Math.cos(a),Y(cy)+ry*Math.sin(a)]); }
+          push(makeStroke([poly],color,w,{amp:1.2})); break; }
+        case 'rect': { const x=X(num(c.x,0)),y=Y(num(c.y,0)),ww=D(num(c.w,100)),hh=D(num(c.h,60));
+          push(makeStroke([[[x,y],[x+ww,y],[x+ww,y+hh],[x,y+hh],[x,y+1.5]]],color,w)); break; }
+        case 'path': { const raw=arr(c.pts).map(p=>[X(pt(p)[0]),Y(pt(p)[1])]); if(raw.length<2) break;
           const sm=c.smooth===false?raw:catmull(raw,!!c.close);
-          stroke([c.close&&c.smooth===false?[...sm,sm[0]]:sm], color, w); break;
-        }
-        case 'dot': { const [cx,cy]=pt(c.c,[0,0]); jobs.push({kind:'dot', x:X(cx), y:Y(cy), r:Math.max(3,D(num(c.r,6))), color}); break; }
-        case 'highlight': {
-          jobs.push({kind:'hl', x:X(num(c.x,0)), y:Y(num(c.y,0)), w:D(num(c.w,200)), h:D(num(c.h,40)), color:c.color?col(c.color):'#ffd84a'});
-          break;
-        }
-        case 'axes':
-        case 'plot': {
-          const bx=X(num(c.x,40)), by=Y(num(c.y,0)), bw=D(num(c.w,400)), bh=D(num(c.h,240));
-          const ink='#3a2a1a';
+          push(makeStroke([c.close&&c.smooth===false?[...sm,sm[0]]:sm],color,w)); break; }
+        case 'dot': { const [cx,cy]=pt(c.c); jobs.push({kind:'dot',x:X(cx),y:Y(cy),r:Math.max(3,D(num(c.r,6))),color}); break; }
+        case 'highlight': jobs.push({kind:'hl',x:X(num(c.x,0)),y:Y(num(c.y,0)),w:D(num(c.w,200)),h:D(num(c.h,40)),color:c.color?col(c.color):'#ffd84a'}); break;
+        case 'axes': case 'plot': {
+          const bx=X(num(c.x,0)),by=Y(num(c.y,0)),bw=D(num(c.w,400)),bh=D(num(c.h,240)), hs=Math.max(10,D(13));
           if(c.t==='axes'){
             const o=[bx,by+bh];
-            stroke([[o,[bx+bw,by+bh]]], ink, 2.2, {amp:0.5}); arrowHead(o,[bx+bw,by+bh],ink,2.2);
-            stroke([[o,[bx,by]]], ink, 2.2, {amp:0.5}); arrowHead(o,[bx,by],ink,2.2);
-            label(c.xlabel, bx+bw-D(10), by+bh+D(8), 24, ink);
-            label(c.ylabel, bx+D(10), by-D(6), 24, ink);
+            push(makeStroke([[o,[bx+bw,by+bh]]],ink,2.2,{amp:0.5})); push(arrowHeadJob(o,[bx+bw,by+bh],ink,2.2,hs));
+            push(makeStroke([[o,[bx,by]]],ink,2.2,{amp:0.5})); push(arrowHeadJob(o,[bx,by],ink,2.2,hs));
+            label(c.xlabel,bx+bw-D(12),by+bh+D(6),22,ink); label(c.ylabel,bx+D(10),by-D(4),22,ink);
             break;
           }
-          let xmin=num(c.xmin,-5), xmax=num(c.xmax,5); if(xmax<=xmin) xmax=xmin+1;
+          let xmin=num(c.xmin,-5),xmax=num(c.xmax,5); if(xmax<=xmin) xmax=xmin+1;
           let f; try{ f=compileExpr(c.fn||'x'); }catch(e){ console.warn('plot fn',c.fn,e.message); break; }
-          let ymin=num(c.ymin,NaN), ymax=num(c.ymax,NaN);
-          const N=240, xs=[], vs=[];
-          for(let k=0;k<=N;k++){ const xv=xmin+(xmax-xmin)*k/N; let v; try{ v=f(xv); }catch(e){ v=NaN; } xs.push(xv); vs.push(v); }
+          let ymin=num(c.ymin,NaN),ymax=num(c.ymax,NaN);
+          const N=240,xs=[],vs=[];
+          for(let k=0;k<=N;k++){ const xv=xmin+(xmax-xmin)*k/N; let v; try{v=f(xv);}catch(e){v=NaN;} xs.push(xv); vs.push(v); }
           if(!(isFinite(ymin)&&isFinite(ymax)&&ymax>ymin)){
-            const ok=vs.filter(isFinite); ymin=Math.min(...ok); ymax=Math.max(...ok);
-            if(!ok.length){ ymin=-1; ymax=1; } if(ymax-ymin<1e-9){ ymin-=1; ymax+=1; }
-            const pad=(ymax-ymin)*0.1; ymin-=pad; ymax+=pad;
+            const ok=vs.filter(isFinite); ymin=ok.length?Math.min(...ok):-1; ymax=ok.length?Math.max(...ok):1;
+            if(ymax-ymin<1e-9){ymin-=1;ymax+=1;} const pad=(ymax-ymin)*0.1; ymin-=pad; ymax+=pad;
           }
-          const PX=xv=>bx+(xv-xmin)/(xmax-xmin)*bw, PY=yv=>by+bh-(yv-ymin)/(ymax-ymin)*bh;
+          const PX=v=>bx+(v-xmin)/(xmax-xmin)*bw, PY=v=>by+bh-(v-ymin)/(ymax-ymin)*bh;
           if(c.axes!==false){
             const ay=(0>=ymin&&0<=ymax)?PY(0):by+bh, ax=(0>=xmin&&0<=xmax)?PX(0):bx;
-            stroke([[[bx,ay],[bx+bw,ay]]], ink, 2, {amp:0.5}); arrowHead([bx,ay],[bx+bw,ay],ink,2);
-            stroke([[[ax,by+bh],[ax,by]]], ink, 2, {amp:0.5}); arrowHead([ax,by+bh],[ax,by],ink,2);
-            label(c.xlabel, bx+bw-D(6), ay+D(6), 22, ink);
-            label(c.ylabel, ax+D(8), by-D(4), 22, ink);
+            push(makeStroke([[[bx,ay],[bx+bw,ay]]],ink,2,{amp:0.5})); push(arrowHeadJob([bx,ay],[bx+bw,ay],ink,2,hs));
+            push(makeStroke([[[ax,by+bh],[ax,by]]],ink,2,{amp:0.5})); push(arrowHeadJob([ax,by+bh],[ax,by],ink,2,hs));
+            label(c.xlabel,bx+bw-D(8),ay+D(4),20,ink); label(c.ylabel,ax+D(8),by-D(6),20,ink);
           }
-          const polys=[]; let cur=[];
-          for(let k=0;k<=N;k++){
-            const v=vs[k];
-            if(isFinite(v) && v>=ymin-(ymax-ymin)*0.02 && v<=ymax+(ymax-ymin)*0.02) cur.push([PX(xs[k]),PY(v)]);
-            else { if(cur.length>1) polys.push(cur); cur=[]; }
-          }
+          const polys=[]; let cur=[]; const tol=(ymax-ymin)*0.02;
+          for(let k=0;k<=N;k++){ const v=vs[k];
+            if(isFinite(v)&&v>=ymin-tol&&v<=ymax+tol) cur.push([PX(xs[k]),PY(v)]); else { if(cur.length>1) polys.push(cur); cur=[]; } }
           if(cur.length>1) polys.push(cur);
-          if(polys.length) jobs.push({kind:'stroke', polys, color, width:w, raw:true,
-            len:polys.reduce((s,p)=>s+p.reduce((t,q,k)=>k?t+Math.hypot(q[0]-p[k-1][0],q[1]-p[k-1][1]):0,0),0), y:by});
-          break;
-        }
+          const j=makeStroke(polys,color,w,{raw:true}); if(j){ j.y=by; push(j); }
+          break; }
       }
-    }catch(e){ console.warn('voice: skipped command', c, e); }
+    }catch(e){ console.warn('skipped drawing command',c,e); }
   }
   return jobs;
 }
 
-// ── Animate one job onto the board ──
+// ═════════ Animation ═════════
 function followY(y){
-  const top=scroll.scrollTop, h=scroll.clientHeight;
-  if(y>top+h-140 || y<top+40) scroll.scrollTo({top:Math.max(0,y-h*0.35), behavior:'smooth'});
+  if(y==null||!isFinite(y)) return;
+  const top=scroll.scrollTop,h=scroll.clientHeight;
+  if(y>top+h-150||y<top+30) scroll.scrollTo({top:Math.max(0,y-h*0.35),behavior:'smooth'});
 }
 function grow(need){
   if(need<=canvas.height) return;
   const tmp=document.createElement('canvas'); tmp.width=canvas.width; tmp.height=canvas.height;
   tmp.getContext('2d').drawImage(canvas,0,0);
-  canvas.height=need; paper.style.minHeight=need+'px';
-  ctx.drawImage(tmp,0,0);
+  canvas.height=need; paper.style.minHeight=need+'px'; ctx.drawImage(tmp,0,0);
   if(typeof fitLasso==='function') fitLasso();
 }
 function jobWeight(j){
   if(j.kind==='stroke') return j.len;
-  if(j.kind==='text') return j.text.length*j.px*0.55;
-  if(j.kind==='latex') return j.text.length*j.px*0.5;
+  if(j.kind==='text') return j.pieces.reduce((s,p)=>s+p.text.length,0)*j.px*0.55;
+  if(j.kind==='latex'||j.kind==='reveal') return (j.len||j.text.length*j.px*0.5);
   if(j.kind==='hl') return j.w*0.6;
   return 30;
 }
-function runJob(j, ms, id){
+function makeOverlay(text,x,y,px,color,extraCss){
+  const block=document.createElement('div');
+  block.className='text-block aiflow';
+  const font="'Caveat', cursive";
+  block.style.cssText=`position:absolute;left:${x}px;top:${y}px;z-index:6;font-family:${font};font-size:${px}px;`+
+    `color:${color};white-space:pre-wrap;word-break:break-word;cursor:pointer;clip-path:inset(0 100% 0 0);`+(extraCss||'line-height:1.4;max-width:calc(100% - '+x+'px - 16px);');
+  block.dataset.src=text; block.dataset.font=font; block.dataset.size=Math.round(px); block.dataset.color=color;
+  block.innerHTML=segsToHtml(text);
+  if(typeof wireTextEdit==='function') wireTextEdit(block);
+  paper.appendChild(block);
+  return block;
+}
+const typeset=el=>(window.MathJax&&MathJax.typesetPromise)?MathJax.typesetPromise([el]).catch(()=>{}):Promise.resolve();
+
+function runJob(j,ms,tok){
   return new Promise(res=>{
-    followY(j.y!=null?j.y:j.y0);
-    let finish=()=>{};
-    let drawFrac;
+    followY(j.y);
+    let finish=()=>{}, drawFrac;
+    const loop=()=>{ const t0=performance.now();
+      const tick=now=>{ if(tok.dead){ finish(); return res(); }
+        const f=Math.min(1,(now-t0)/ms); drawFrac(f);
+        if(f<1) requestAnimationFrame(tick); else { finish(); res(); } };
+      requestAnimationFrame(tick); };
     if(j.kind==='stroke'){
-      // flatten into segments with cumulative length
       const segs=[]; let acc=0;
       j.polys.forEach(p=>{ for(let k=1;k<p.length;k++){ const L=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]); segs.push({a:p[k-1],b:p[k],s:acc,L}); acc+=L; } });
-      let done=0, si=0;
-      drawFrac=f=>{
-        const target=f*acc;
+      let done=0,si=0;
+      drawFrac=f=>{ const target=f*acc;
         ctx.save(); ctx.globalCompositeOperation='source-over'; ctx.strokeStyle=j.color; ctx.lineWidth=j.width;
         ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath();
-        while(si<segs.length && done<target){
-          const sg=segs[si], t0=(done-sg.s)/(sg.L||1), t1=Math.min(1,(target-sg.s)/(sg.L||1));
-          ctx.moveTo(sg.a[0]+(sg.b[0]-sg.a[0])*t0, sg.a[1]+(sg.b[1]-sg.a[1])*t0);
-          ctx.lineTo(sg.a[0]+(sg.b[0]-sg.a[0])*t1, sg.a[1]+(sg.b[1]-sg.a[1])*t1);
-          if(t1>=1){ done=sg.s+sg.L; si++; } else done=target;
-        }
-        ctx.stroke(); ctx.restore();
-      };
-    } else if(j.kind==='text'){
+        while(si<segs.length&&done<target){ const sg=segs[si], t0=(done-sg.s)/(sg.L||1), t1=Math.min(1,(target-sg.s)/(sg.L||1));
+          ctx.moveTo(sg.a[0]+(sg.b[0]-sg.a[0])*t0,sg.a[1]+(sg.b[1]-sg.a[1])*t0);
+          ctx.lineTo(sg.a[0]+(sg.b[0]-sg.a[0])*t1,sg.a[1]+(sg.b[1]-sg.a[1])*t1);
+          if(t1>=1){ done=sg.s+sg.L; si++; } else done=target; }
+        ctx.stroke(); ctx.restore(); };
+      return loop();
+    }
+    if(j.kind==='text'){
       ctx.save(); ctx.font=j.px+'px Caveat, cursive';
-      const offs=[]; for(let k=0;k<=j.text.length;k++) offs.push(ctx.measureText(j.text.slice(0,k)).width);
+      const chars=[]; j.pieces.forEach(p=>{ for(let k=0;k<p.text.length;k++) chars.push({c:p.text[k],x:p.x+ctx.measureText(p.text.slice(0,k)).width,y:p.y}); });
       ctx.restore();
       let n=0;
-      drawFrac=f=>{
-        const upto=Math.round(f*j.text.length);
-        if(upto<=n) return;
-        ctx.save(); ctx.globalCompositeOperation='source-over'; ctx.font=j.px+'px Caveat, cursive';
-        ctx.fillStyle=j.color; ctx.textBaseline='top';
-        for(;n<upto;n++) ctx.fillText(j.text[n], j.x+offs[n], j.y);
-        ctx.restore();
-      };
-    } else if(j.kind==='hl'){
+      drawFrac=f=>{ const upto=Math.round(f*chars.length); if(upto<=n) return;
+        ctx.save(); ctx.globalCompositeOperation='source-over'; ctx.font=j.px+'px Caveat, cursive'; ctx.fillStyle=j.color; ctx.textBaseline='alphabetic';
+        for(;n<upto;n++) ctx.fillText(chars[n].c,chars[n].x,chars[n].y);
+        ctx.restore(); };
+      return loop();
+    }
+    if(j.kind==='hl'){
       let px=0;
-      drawFrac=f=>{
-        const nx=j.w*f; if(nx<=px) return;
+      drawFrac=f=>{ const nx=j.w*f; if(nx<=px) return;
         ctx.save(); ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=0.32; ctx.fillStyle=j.color;
-        ctx.fillRect(j.x+px, j.y, nx-px, j.h); ctx.restore(); px=nx;
-      };
-    } else if(j.kind==='dot'){
-      drawFrac=f=>{ if(f<1) return; ctx.save(); ctx.fillStyle=j.color; ctx.beginPath(); ctx.arc(j.x,j.y,j.r,0,Math.PI*2); ctx.fill(); ctx.restore(); drawFrac=()=>{}; };
-    } else if(j.kind==='latex'){
-      // A real Scribo text-block (editable, saved, exported), revealed left→right.
-      const block=document.createElement('div');
-      block.className='text-block';
-      const font="'Caveat', cursive";
-      block.style.cssText=`position:absolute;left:${j.x}px;top:${j.y}px;z-index:6;`+
-        `max-width:calc(100% - ${j.x}px - 16px);font-family:${font};font-size:${j.px}px;`+
-        `color:${j.color};line-height:1.4;white-space:pre-wrap;word-break:break-word;cursor:pointer;`+
-        `clip-path:inset(0 100% 0 0);`;
-      block.dataset.src=j.text; block.dataset.font=font; block.dataset.size=Math.round(j.px); block.dataset.color=j.color;
-      block.innerHTML=segsToHtml(j.text);
-      if(typeof wireTextEdit==='function') wireTextEdit(block);
-      paper.appendChild(block);
-      finish=()=>{ block.style.clipPath=''; const b=j.y+block.offsetHeight; if(b>maxY){ maxY=b; } };
-      const typeset=(window.MathJax&&MathJax.typesetPromise)?MathJax.typesetPromise([block]).catch(()=>{}):Promise.resolve();
-      typeset.then(()=>{
-        if(id!==runId){ finish(); return res(); }
-        const t0=performance.now();
-        const tick=now=>{
-          if(id!==runId){ finish(); return res(); }
-          const f=Math.min(1,(now-t0)/ms);
-          block.style.clipPath=`inset(-20% ${((1-f)*100).toFixed(2)}% -20% 0)`;
-          if(f<1) requestAnimationFrame(tick); else { finish(); res(); }
-        };
-        requestAnimationFrame(tick);
+        ctx.fillRect(j.x+px,j.y,nx-px,j.h); ctx.restore(); px=nx; };
+      return loop();
+    }
+    if(j.kind==='dot'){
+      let drawn=false;
+      drawFrac=f=>{ if(f<1||drawn) return; drawn=true; ctx.save(); ctx.fillStyle=j.color; ctx.beginPath(); ctx.arc(j.x,j.y,j.r,0,Math.PI*2); ctx.fill(); ctx.restore(); };
+      return loop();
+    }
+    if(j.kind==='latex'||j.kind==='reveal'){
+      const block = j.block || makeOverlay(j.text,j.x,j.y,j.px,j.color);
+      finish=()=>{ block.style.clipPath=''; const b=parseFloat(block.style.top)+block.offsetHeight; if(b>maxY) maxY=b; };
+      const ready = j.block ? Promise.resolve() : typeset(block);
+      ready.then(()=>{
+        if(tok.dead){ finish(); return res(); }
+        drawFrac=f=>{ block.style.clipPath=`inset(-25% ${((1-f)*100).toFixed(2)}% -25% 0)`; };
+        loop();
       });
       return;
     }
-    const t0=performance.now();
-    const tick=now=>{
-      if(id!==runId){ finish(); return res(); }   // interrupted: keep what's drawn
-      const f=Math.min(1,(now-t0)/ms);
-      drawFrac(f);
-      if(f<1) requestAnimationFrame(tick); else { finish(); res(); }
-    };
-    requestAnimationFrame(tick);
+    res();
   });
 }
-async function animateStep(jobs, speechMs, id){
-  if(!jobs.length) return;
+async function animateJobs(jobs,budgetMs,tok){
+  jobs=jobs.filter(Boolean); if(!jobs.length) return;
   const W=jobs.map(jobWeight), total=W.reduce((a,b)=>a+b,0)||1;
-  const budget=speechMs*0.95;
   for(let k=0;k<jobs.length;k++){
-    if(id!==runId) return;
-    // share the spoken time by "ink amount", but never faster than a hand could move
-    const ms=Math.max(220, budget*W[k]/total, W[k]/1.4);
-    await runJob(jobs[k], ms, id);
+    if(tok.dead) return;
+    const ms=Math.max(200, budgetMs*0.95*W[k]/total, W[k]/1.4);   // never faster than a hand
+    await runJob(jobs[k],ms,tok);
   }
 }
 
-// ── Ask + perform ──
+// ═════════ TIDY FLOW LAYOUT — text lives on the ruled lines ═════════
+const G=()=>Math.max(20,(typeof lineGap==='number'&&lineGap)||40);
+const rowTop=r=>r*G();
+const textPx=style=>{ const g=G(); return style==='title'?g*0.98: style==='note'?g*0.66 : g*0.8; };
+function ensureRows(r){ grow((r+5)*G()); maxY=Math.max(maxY,(r+1)*G()); }
+function wrapPlain(text,px,width){
+  ctx.save(); ctx.font=px+'px Caveat, cursive';
+  const out=[]; let line='';
+  for(const w of text.split(/\s+/)){
+    const t=line?line+' '+w:w;
+    if(ctx.measureText(t).width>width && line){ out.push(line); line=w; } else line=t;
+  }
+  if(line) out.push(line);
+  const widths=out.map(l=>ctx.measureText(l).width);
+  ctx.restore();
+  return {lines:out,widths};
+}
+function newFlow(row,x0){ return {row:Math.max(1,row), x0:Math.max(70,x0), maxX:canvas.width-28, lines:[]}; }
+
+// One written line → layout now, jobs to animate. Returns {jobs, box} or null.
+async function flowWrite(F,item){
+  const it = typeof item==='string' ? {text:item} : (item&&typeof item==='object'?item:{});
+  const text=String(it.text==null?'':it.text).trim(); if(!text) return null;
+  const style=['title','note','result','body'].includes(it.style)?it.style:'body';
+  const g=G(), indent=clamp(Math.round(num(it.indent,0)),0,4);
+  const x=F.x0+indent*g*1.1, width=Math.max(140,F.maxX-x);
+  const color=it.color?col(it.color):(style==='note'?INK.note:INK.ai);
+  const px=textPx(style), jobs=[];
+  let box;
+  if(/\$[^$]+\$/.test(text)){
+    // LaTeX line: real text-block, one ruled row per text line
+    const block=makeOverlay(text,x,rowTop(F.row)+Math.round(g*0.04),px,color,
+      `line-height:${g}px;display:inline-block;max-width:${Math.floor(width)}px;`);
+    await typeset(block);
+    const h=block.offsetHeight, rows=Math.max(1,Math.ceil((h-4)/g));
+    box={x,y:rowTop(F.row),w:block.offsetWidth,h:rows*g,rows};
+    jobs.push({kind:'reveal',block,y:box.y,len:text.length*px*0.5});
+  } else {
+    const {lines,widths}=wrapPlain(text,px,width);
+    const base=g*0.8;
+    jobs.push(textJob(lines.map((ln,k)=>({text:ln,x,y:rowTop(F.row+k)+base})),px,color));
+    box={x,y:rowTop(F.row),w:Math.max(...widths,10),h:lines.length*g,rows:lines.length};
+  }
+  ensureRows(F.row+box.rows+1);
+  if(style==='title'){ const uy=box.y+box.h-g*0.06; jobs.push(makeStroke([[[x,uy],[x+box.w,uy]]],color,2.2,{amp:0.6})); }
+  if(style==='result'){
+    const p=g*0.22, y0=box.y+g*0.1, y1=box.y+box.h+g*0.22;
+    jobs.push(makeStroke([[[x-p,y0],[x+box.w+p,y0],[x+box.w+p,y1],[x-p,y1],[x-p,y0+1.5]]],COLORS.red,2.4));
+  }
+  F.lines.push(box);
+  F.row+=box.rows+(style==='result'?1:0);
+  return {jobs,box};
+}
+// Figure: reserved block below the text, its own 0..w × 0..h coordinates
+function flowFigure(F,fig){
+  if(!fig||typeof fig!=='object') return [];
+  const items=arr(fig.items||fig.draw);
+  if(!items.length) return [];
+  const g=G(), avail=F.maxX-F.x0, S=avail/1000;
+  const w=clamp(num(fig.w,600),100,1000);
+  const h=clamp(Math.max(num(fig.h,0),...items.map(cmdBottom))+10,40,900);
+  const rows=Math.ceil((h*S+g*0.3)/g);
+  const x0=F.x0+(fig.align==='center'?(avail-w*S)/2:0), y0=rowTop(F.row)+g*0.3;
+  ensureRows(F.row+rows+2);
+  const jobs=buildJobs(items,{x0,y0,S});
+  F.row+=rows+1;
+  return jobs;
+}
+// Emphasis/marks on a box (a line the AI wrote, or a row of the student's ink)
+function emphJobs(b,how,note){
+  const g=G(), jobs=[], push=j=>{ if(j) jobs.push(j); };
+  const top=b.inkTop!=null?b.inkTop:b.y+g*0.28, bot=b.inkBot!=null?b.inkBot:b.y+b.h-g*0.12;
+  const x1=b.x+b.w, cy=(top+bot)/2; let nx=x1+g*0.45;
+  switch(how){
+    case 'underline': push(makeStroke([[[b.x,bot+g*0.1],[x1,bot+g*0.1]]],INK.note,2.4,{amp:0.6})); break;
+    case 'circle': { const rx=b.w/2+g*0.35, ry=(bot-top)/2+g*0.22, cx=(b.x+x1)/2, poly=[];
+      for(let k=0;k<=72;k++){ const a=-Math.PI*0.6+Math.PI*2*1.06*k/72; poly.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)]); }
+      push(makeStroke([poly],INK.note,2.4,{amp:1.1})); nx=cx+rx+g*0.3; break; }
+    case 'box': { const p=g*0.2; push(makeStroke([[[b.x-p,top-p],[x1+p,top-p],[x1+p,bot+p],[b.x-p,bot+p],[b.x-p,top-p+1.5]]],INK.note,2.4)); nx=x1+p+g*0.3; break; }
+    case 'highlight': jobs.push({kind:'hl',x:b.x-3,y:top-3,w:b.w+6,h:bot-top+6,color:'#ffd84a'}); break;
+    case 'check': push(makeStroke([[[nx,cy],[nx+g*0.18,cy+g*0.22],[nx+g*0.52,cy-g*0.32]]],INK.ok,3,{amp:0.3})); nx+=g*0.8; break;
+    case 'cross': { const s=g*0.22; push(makeStroke([[[nx,cy-s],[nx+2*s,cy+s]],[[nx+2*s,cy-s],[nx,cy+s]]],INK.note,3,{amp:0.3})); nx+=g*0.8; break; }
+  }
+  let deferred=null;
+  if(note && String(note).trim()){
+    const t=String(note).trim(); let px=g*0.62;
+    ctx.save(); ctx.font=px+'px Caveat, cursive'; let tw=ctx.measureText(t).width;
+    const room=canvas.width-24-nx;
+    if(tw>room){ px=Math.max(13,px*room/tw); ctx.font=px+'px Caveat, cursive'; tw=ctx.measureText(t).width; }
+    ctx.restore();
+    if(tw<=room) push(textJob([{text:t,x:nx,y:Math.min(bot,b.y+b.h-g*0.2)}],px,INK.note));
+    else deferred=t;
+  }
+  return {jobs,deferred};
+}
+// Bounding box of the ink on ruled rows r0..r1
+function inkBox(r0,r1){
+  const g=G(), y0=Math.max(0,Math.floor(r0*g+1)), y1=Math.min(canvas.height,Math.ceil((r1+1)*g+g*0.2));
+  const x0=66, w=canvas.width-x0, H=y1-y0; if(H<2||w<2) return null;
+  let d; try{ d=ctx.getImageData(x0,y0,w,H).data; }catch(e){ return null; }
+  let minx=1e9,maxx=-1,miny=1e9,maxy=-1;
+  for(let y=0;y<H;y++){ const ro=y*w*4; for(let x=0;x<w;x++){ if(d[ro+x*4+3]>40){ if(x<minx)minx=x; if(x>maxx)maxx=x; if(y<miny)miny=y; if(y>maxy)maxy=y; } } }
+  if(maxx<0) return null;
+  return {x:x0+minx,y:r0*g,w:Math.max(4,maxx-minx),h:(r1-r0+1)*g,rows:r1-r0+1,inkTop:y0+miny,inkBot:y0+maxy};
+}
+
+// ═════════ Voice commands ═════════
+// Short utterances that are commands rather than questions.
+const CMD=[
+  {act:'close', re:/^(?:ok(?:ay)?\s+)?(?:please\s+)?(?:close|exit|quit|end|stop|turn off|switch off|leave)\s+(?:the\s+)?(?:voice|voice mode|talking|listening|conversation|mic|microphone)(?:\s+mode)?(?:\s+please)?$|^(?:that'?s all|that is all|that'?s it|i'?m done|we'?re done|no more questions|goodbye|good bye|bye(?: bye)?|see you|thanks? (?:you )?(?:that'?s all|bye|goodbye)|stop|stop listening|close|exit)(?:\s+(?:thanks?|thank you|for now|claude|please))*$|^(?:chiudi|chiudi la voce|basta(?: così)?|arrivederci|esci|fermati|au revoir|ferme|arrête|tschüss|beenden|schließen|adiós|cierra|tchau|fechar)(?:\s+(?:grazie|merci|danke|gracias|obrigado))?$/},
+  {act:'together-off', re:/^(?:stop|end|exit|close|turn off|leave|quit)\s+(?:the\s+)?(?:together|writing together|together mode|collaborat\w*)(?:\s+mode)?$|^(?:i'?ll|let me)\s+(?:write|work)\s+(?:alone|on my own|by myself)$/},
+  {act:'together-check', re:/^(?:(?:can you|could you|please)\s+)?(?:check|watch|correct)\s+(?:my|our)\s+(?:work|writing|steps|solution|derivation)(?:\s+(?:as i (?:go|write)|while i write|please))*$/},
+  {act:'together-hint', re:/^(?:(?:can you|could you|please)\s+)?(?:just\s+)?(?:give me|only)\s+hints?(?:\s+(?:only|please|while i write))*$|^hints? only$/},
+  {act:'together-on', re:/^(?:let'?s|let us|can we|could we|i want to|start|turn on|switch to|go (?:in)?to|enter|open)?\s*(?:a\s+)?(?:write|writing|work|working|solve|solving)?\s*(?:it\s+|this\s+)?together(?:\s+mode)?(?:\s+(?:mode|please|now|on the board))*$|^(?:start|turn on|switch to|go (?:in)?to|enter|open)\s+(?:the\s+)?together(?:\s+mode)?$|^(?:scriviamo|lavoriamo)\s+insieme$|^(?:écrivons|travaillons) ensemble$|^lass uns zusammen (?:schreiben|arbeiten)$|^(?:escribamos|trabajemos) juntos$/}
+];
+function parseCommand(q){
+  const t=String(q||'').toLowerCase().replace(/[.,!?;:"'’]+/g,m=>m.includes("'")||m.includes('’')?"'":' ').replace(/\s+/g,' ').trim();
+  if(!t || t.split(' ').length>9) return null;
+  for(const c of CMD) if(c.re.test(t)) return c.act;
+  return null;
+}
+window.__parseCommand=parseCommand;
+
+// ══════════════════════════════════════════════
+// 🎙 VOICE TEACHER
+// ══════════════════════════════════════════════
+const vbar=document.getElementById('vbar'), vorb=document.getElementById('vorb');
+const vcap=document.getElementById('vcap'), vtext=document.getElementById('vtext');
+const vset=document.getElementById('vset'), voicebtn=document.getElementById('voicebtn');
+let vstate='idle', rec=null, heard='', vTok=DEAD;
+
+function setState(s){
+  vstate=s; vorb.dataset.s=s;
+  vorb.textContent = s==='listening'?'●' : s==='thinking'?'…' : s==='speaking'?'🔊' : '🎙';
+  vorb.setAttribute('aria-label', s==='listening'?'Stop listening':'Talk');
+}
+function caption(text,who,interim){
+  vcap.className = who==='teacher'?'teacher':'';
+  vcap.textContent=text||'';
+  if(interim){ const s=document.createElement('span'); s.className='interim'; s.textContent=(text?' ':'')+interim; vcap.appendChild(s); }
+}
+function openBar(){
+  vbar.classList.add('show'); voicebtn.classList.add('on');
+  fillVoices();
+  if(SR) startListening();
+  else { caption('Voice input isn’t available in this browser/window — type below and I’ll still answer out loud.'); vtext.focus(); }
+}
+function closeBar(){ stopAll(); vbar.classList.remove('show'); vset.classList.remove('show'); voicebtn.classList.remove('on'); }
+
+function startListening(){
+  stopAll();
+  if(!SR){ caption('Voice input isn’t available here — type your question below.'); vtext.focus(); return; }
+  heard='';
+  const r=new SR(); rec=r;
+  r.lang=VOICE.lang; r.interimResults=true; r.continuous=false; r.maxAlternatives=1;
+  r.onresult=e=>{ let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){ const x=e.results[i]; if(x.isFinal) heard+=x[0].transcript; else interim+=x[0].transcript; }
+    caption(heard,'you',interim); };
+  r.onerror=e=>{
+    if(e.error==='not-allowed'||e.error==='service-not-allowed') caption('Microphone is blocked — allow mic access, or type below.');
+    else if(e.error==='no-speech') caption('I didn’t hear anything — tap the mic and try again.');
+    else if(e.error!=='aborted') caption('Mic error: '+e.error); };
+  r.onend=()=>{ if(rec!==r) return; rec=null; const q=heard.trim();
+    if(vstate==='listening'){ setState('idle'); if(q) handleUtterance(q); } };
+  try{ r.start(); setState('listening'); caption('Listening…'); }
+  catch(e){ rec=null; caption('Could not start the mic: '+e.message); }
+}
+function stopListening(){ if(rec){ try{ rec.stop(); }catch(e){} } }
+function stopAll(){
+  vTok.dead=true; vTok=DEAD;
+  if(synth){ try{ synth.cancel(); }catch(e){} }
+  if(rec){ const r=rec; rec=null; try{ r.abort(); }catch(e){} }
+  setState('idle');
+}
+
+// Spoken (or typed) input: commands first, otherwise a question.
+async function handleUtterance(q){
+  const act=parseCommand(q);
+  if(!act) return ask(q);
+  const tok=newTok(); vTok=tok;
+  const sayThen=async(msg,after)=>{ caption(msg,'teacher'); setState('speaking'); await speak(msg,tok); if(!tok.dead){ setState('idle'); after&&after(); } };
+  if(act==='close'){ await sayThen('Okay — closing voice mode. Bye!',()=>closeBar()); return; }
+  if(act==='together-off'){ TG.setOn(false); await sayThen('Okay, you have the board to yourself.',()=>finish(tok)); return; }
+  const role = act==='together-check'?'check' : act==='together-hint'?'hint' : 'collab';
+  TG.setOn(true,role);
+  const msg = role==='check' ? 'Got it — I’ll check your work as you write.'
+            : role==='hint'  ? 'Okay — I’ll only give hints.'
+            : 'Let’s write together. Start writing, and I’ll join in when you pause.';
+  await sayThen(msg,()=>finish(tok));
+}
+
+const LAYOUT_RULES =
+'LAYOUT IS AUTOMATIC: never give coordinates for text. Each "write" item is ONE short line (max ~45 characters): a string, or '+
+'{"text":"...","style":"title|body|note|result","indent":0-3}. Lines are placed neatly on the ruled lines, one under the other. '+
+'title = heading (underlined), note = small red side remark, result = boxed final answer, indent = sub-step. Use $...$ for math; '+
+'in JSON you MUST escape backslashes: "$\\\\frac{a}{b}$". Keep equations on one line each.\n'+
+'Optional "figure" for a diagram, placed in its own space below the lines written so far: '+
+'{"w":600,"h":260,"align":"left|center","items":[...]} where items use the figure\'s own coordinates (x 0..w, y 0..h, y down):\n'+
+'{"t":"label","x":10,"y":10,"text":"F","size":24}   (size 18-30; may contain $...$)\n'+
+'{"t":"line","from":[x,y],"to":[x,y]}   {"t":"arrow","from":[x,y],"to":[x,y]}   {"t":"circle","c":[x,y],"r":40}\n'+
+'{"t":"rect","x":0,"y":0,"w":100,"h":60}   {"t":"path","pts":[[x,y],...],"close":false}   {"t":"dot","c":[x,y]}\n'+
+'{"t":"axes","x":0,"y":0,"w":300,"h":200,"xlabel":"t","ylabel":"v"}\n'+
+'{"t":"plot","x":20,"y":10,"w":540,"h":220,"fn":"sin(x)","xmin":-6.3,"xmax":6.3,"ymin":-1.5,"ymax":1.5,"axes":true,"xlabel":"x","ylabel":"y"}\n'+
+'  fn: variable x, + - * / ^ ( ), sin cos tan exp log sqrt abs, pi, e. Repeat plot with "axes":false to overlay a curve.\n'+
+'Colors (optional "color"): blue (default), red, green, black, orange, purple. Leave margins inside figures; labels must not overlap lines.';
+
+const TEACHER_PROMPT =
+'You are a warm, brilliant teacher at a ruled whiteboard, TALKING OUT LOUD while you write. '+
+'The student speaks to you through speech recognition, so forgive small transcription errors. '+
+'You may get an image of the recent part of the board.\n\n'+
+'Reply with ONLY a JSON object:\n'+
+'{"steps":[{"say":"...","write":[...],"figure":{...},"emph":[...]}, ...]}\n\n'+
+'2 to 6 steps. "say" = one or two short spoken sentences (max ~35 words), read by a speech engine: no LaTeX, symbols or markdown '+
+'("x squared", "pi over two"). Within a step the hand does: write lines, then the figure, then emph — matching what is said. '+
+'Write keywords, equations and short phrases, never paragraphs; about 4-10 lines in total, like a tidy blackboard. '+
+'Start with a short "title" line when it helps. Speak in the student\'s language. If they are just chatting, one step, little or no writing.\n'+
+'"emph": [{"line":0,"how":"underline|circle|box|highlight|check|cross","note":"optional 2-5 words"}] where line is the index (0 = first) '+
+'of a line you wrote earlier in THIS answer.\n\n'+LAYOUT_RULES+'\n\n'+
+'Example: {"steps":[{"say":"Here is the idea behind a derivative.","write":[{"text":"The derivative","style":"title"},"slope of the tangent line"]},'+
+'{"say":"Picture a curve and the line just touching it.","figure":{"w":520,"h":240,"items":[{"t":"plot","x":20,"y":10,"w":480,"h":210,"fn":"x^2/4","xmin":-4,"xmax":4,"ymin":-0.5,"ymax":4},'+
+'{"t":"line","from":[290,150],"to":[490,40],"color":"red"},{"t":"label","x":440,"y":60,"text":"tangent","size":22,"color":"red"}]}},'+
+'{"say":"In symbols, it is the limit of the slope over a tiny step h.","write":[{"text":"$f\'(x) = \\\\lim_{h \\\\to 0} \\\\frac{f(x+h)-f(x)}{h}$","style":"result"}],"emph":[{"line":1,"how":"underline"}]}]}';
+
+function parseLesson(reply){
+  const j=parseJSONObj(reply);
+  if(j && Array.isArray(j.steps)){
+    const steps=j.steps.filter(s=>s&&typeof s==='object').map(s=>{
+      let figure=(s.figure&&typeof s.figure==='object')?s.figure:null;
+      if(!figure && Array.isArray(s.draw) && s.draw.length) figure={w:1000,items:s.draw};   // old format
+      return {say:typeof s.say==='string'?s.say:'', write:arr(s.write), figure, emph:arr(s.emph)};
+    }).filter(s=>s.say||s.write.length||s.figure);
+    if(steps.length) return {steps};
+  }
+  return {raw:String(reply||'')};
+}
+
 async function ask(q){
   if(!requireKey()) return;
-  const id=++runId;
+  const tok=newTok(); vTok=tok;
   setState('thinking'); caption(q,'you'); vtext.value='';
   hideWelcomeHint();
   appendChatMsg('user','🎙 '+q);
-
-  const content=[];
-  const bottom=contentBottom();
-  if(bottom>20 && provider!=='deepseek'){
-    const crop=cropRegionImage(Math.max(frontier, Math.max(0,bottom-WINDOW_H)), bottom+4);
+  const content=[], bottom=contentBottom();
+  if(bottom>20 && !(provider==='deepseek' && model==='deepseek-v4-pro')){
+    const crop=cropRegionImage(Math.max(frontier,Math.max(0,bottom-WINDOW_H)),bottom+4);
     if(crop) content.push({type:'image',source:{type:'base64',media_type:'image/png',data:crop.b64}});
   }
   let t='The student said out loud: "'+q+'"';
   if(content.length) t+='\n\n(The image is the most recent part of our whiteboard, for context.)';
-  if(transcript && transcript.trim()) t+='\n\nEarlier parts of the board, transcribed:\n"""\n'+transcript.trim()+'\n"""';
+  if(transcript&&transcript.trim()) t+='\n\nEarlier parts of the board, transcribed:\n"""\n'+transcript.trim()+'\n"""';
   content.push({type:'text',text:t});
-  convHistory.push({role:'user',content});
-  pruneOldImages(convHistory);
-
+  convHistory.push({role:'user',content}); pruneOldImages(convHistory);
   const savedMax=maxTokens; maxTokens=Math.max(maxTokens,3000);
   let reply;
-  try{ reply=await askLLM(convHistory, TEACHER_PROMPT+citeSuffix()); }
-  catch(err){
-    convHistory.pop();
-    if(id===runId){ setState('idle'); caption('Error: '+err.message,'teacher'); }
-    return;
-  }finally{ maxTokens=savedMax; }
-  if(id!==runId){ convHistory.pop(); return; }      // interrupted while thinking
-
+  try{ reply=await askLLM(convHistory,TEACHER_PROMPT+citeSuffix()); }
+  catch(err){ convHistory.pop(); if(!tok.dead){ setState('idle'); caption('Error: '+err.message,'teacher'); } return; }
+  finally{ maxTokens=savedMax; }
+  if(tok.dead){ convHistory.pop(); return; }
   const lesson=parseLesson(reply);
   if(lesson.raw){
-    convHistory.push({role:'assistant',content:lesson.raw});
-    appendChatMsg('claude',lesson.raw);
-    setState('speaking');
-    await placeBoardReply(lesson.raw,{label:'🎙 '+aiLabel()});
-    caption(speakable(lesson.raw).slice(0,160),'teacher');
-    await speak(speakable(lesson.raw),id);
-    return finish(id);
+    convHistory.push({role:'assistant',content:lesson.raw}); appendChatMsg('claude',lesson.raw);
+    setState('speaking'); await placeBoardReply(lesson.raw,{label:'🎙 '+aiLabel()});
+    caption(speakable(lesson.raw).slice(0,160),'teacher'); await speak(speakable(lesson.raw),tok);
+    return finish(tok);
   }
   const spoken=lesson.steps.map(s=>s.say).filter(Boolean).join(' ');
-  const written=[]; lesson.steps.forEach(s=>s.draw.forEach(c=>{ if(c.t==='write'&&c.text) written.push(c.text); if(c.t==='plot'&&c.fn) written.push('plot of '+c.fn); }));
-  convHistory.push({role:'assistant',content: spoken + (written.length?'\n[On the board I wrote/drew: '+written.join(' | ')+']':'')});
-  appendChatMsg('claude', spoken);
-  await perform(lesson,id);
+  const written=[]; lesson.steps.forEach(s=>s.write.forEach(w=>{ const tx=typeof w==='string'?w:(w&&w.text); if(tx) written.push(tx); }));
+  convHistory.push({role:'assistant',content:spoken+(written.length?'\n[On the board I wrote: '+written.join(' | ')+']':'')});
+  appendChatMsg('claude',spoken);
+  await perform(lesson,tok);
 }
 
-async function perform(lesson,id){
+function opWeight(op){
+  if(op.k==='write'){ const tx=typeof op.v==='string'?op.v:(op.v&&op.v.text)||''; return 60+tx.length*12; }
+  if(op.k==='figure') return 500+arr(op.v.items||op.v.draw).length*150;
+  return 150;
+}
+async function perform(lesson,tok){
   setState('speaking');
   try{ await document.fonts.load('32px Caveat'); }catch(e){}
-  if(id!==runId) return;
-  hideWelcomeHint();
-  pushUndo();
-  // Fresh drawing area below everything on the board.
-  const allCmds=lesson.steps.flatMap(s=>s.draw);
-  const hU=Math.min(1400, Math.max(60, ...allCmds.map(cmdBottom))+20);
-  const S=Math.max(0.3,(canvas.width-80-24)/1000);
-  const y0=Math.max(boardNextY, contentBottom()+70);
-  const F={x0:80, y0, S};
-  grow(y0+hU*S+160);
-  ctx.save(); ctx.font='bold 15px "Patrick Hand",cursive'; ctx.fillStyle='#7a2a5a';
-  ctx.fillText('🎙 ✦ '+aiLabel()+'  ·  voice', 80, y0-14); ctx.restore();
-  scroll.scrollTo({top:Math.max(0,y0-90), behavior:'smooth'});
-
+  if(tok.dead) return;
+  hideWelcomeHint(); pushUndo();
+  const g=G();
+  const startY=Math.max(boardNextY,contentBottom()+g*0.8);
+  const F=newFlow(Math.ceil(startY/g)+1,80);
+  ensureRows(F.row+4);
+  ctx.save(); ctx.font='bold 14px "Patrick Hand",cursive'; ctx.fillStyle='#7a2a5a';
+  ctx.fillText('🎙 ✦ '+aiLabel()+'  ·  voice',80,rowTop(F.row)-g*0.22); ctx.restore();
+  scroll.scrollTo({top:Math.max(0,rowTop(F.row)-120),behavior:'smooth'});
   for(const st of lesson.steps){
-    if(id!==runId) break;
-    const say=speakable(st.say);
-    caption(say,'teacher');
-    const jobs=buildJobs(st.draw,F);
-    await Promise.all([ speak(say,id), animateStep(jobs, estimateMs(say), id) ]);
+    if(tok.dead) break;
+    const say=speakable(st.say); caption(say,'teacher');
+    const ops=[...st.write.map(v=>({k:'write',v})), ...(st.figure?[{k:'figure',v:st.figure}]:[]), ...st.emph.map(v=>({k:'emph',v}))];
+    const speechMs=estimateMs(say), total=ops.reduce((s,o)=>s+opWeight(o),0)||1;
+    const hand=(async()=>{
+      for(const op of ops){
+        if(tok.dead) return;
+        const ms=speechMs*opWeight(op)/total;
+        if(op.k==='write'){ const r=await flowWrite(F,op.v); if(r) await animateJobs(r.jobs,ms,tok); }
+        else if(op.k==='figure'){ await animateJobs(flowFigure(F,op.v),ms,tok); }
+        else { const e=op.v||{}, b=F.lines[num(e.line,-1)]; if(!b) continue;
+          const {jobs,deferred}=emphJobs(b,e.how,e.note); await animateJobs(jobs,ms,tok);
+          if(deferred){ const r=await flowWrite(F,{text:'↑ '+deferred,style:'note'}); if(r) await animateJobs(r.jobs,400,tok); } }
+      }
+    })();
+    await Promise.all([speak(say,tok),hand]);
   }
-  boardNextY=Math.max(boardNextY, y0+hU*S+50);
-  maxY=Math.max(maxY, boardNextY);
+  boardNextY=Math.max(boardNextY,rowTop(F.row+1)); maxY=Math.max(maxY,boardNextY);
   scheduleAutosave();
-  finish(id);
+  finish(tok);
 }
-function finish(id){
-  if(id!==runId) return;
+function finish(tok){
+  if(tok.dead) return;
   setState('idle');
-  if(VOICE.auto && SR && vbar.classList.contains('show')){
-    setTimeout(()=>{ if(id===runId && vstate==='idle') startListening(); }, 450);
-  }
+  if(VOICE.auto && SR && vbar.classList.contains('show'))
+    setTimeout(()=>{ if(!tok.dead && vstate==='idle' && vTok===tok) startListening(); },450);
 }
 
-// ── Settings popover ──
+// settings popover
+const LANGS=['en-US','en-GB','fr-FR','de-DE','es-ES','it-IT','pt-BR','nl-NL','sv-SE','pl-PL','tr-TR','ru-RU','ar-SA','hi-IN','ja-JP','ko-KR','zh-CN'];
 function fillVoices(){
   const ls=document.getElementById('vlang'), vs=document.getElementById('vvoice');
   const langs=LANGS.includes(VOICE.lang)?LANGS:[VOICE.lang,...LANGS];
   ls.innerHTML=''; langs.forEach(l=>{ const o=document.createElement('option'); o.value=l; o.textContent=l; ls.appendChild(o); });
   ls.value=VOICE.lang;
-  vs.innerHTML=''; const auto=document.createElement('option'); auto.value=''; auto.textContent='Auto (best for language)'; vs.appendChild(auto);
+  vs.innerHTML=''; const a=document.createElement('option'); a.value=''; a.textContent='Auto (best for language)'; vs.appendChild(a);
   voicesFor(VOICE.lang).forEach(v=>{ const o=document.createElement('option'); o.value=v.name; o.textContent=v.name+' ('+v.lang+')'; vs.appendChild(o); });
-  vs.value=VOICE.voice && voicesFor(VOICE.lang).some(v=>v.name===VOICE.voice) ? VOICE.voice : '';
+  vs.value=VOICE.voice&&voicesFor(VOICE.lang).some(v=>v.name===VOICE.voice)?VOICE.voice:'';
   document.getElementById('vrate').value=VOICE.rate;
   document.getElementById('vrateval').textContent=VOICE.rate.toFixed(2)+'×';
   document.getElementById('vauto').checked=VOICE.auto;
@@ -4919,21 +5077,178 @@ document.getElementById('vvoice').addEventListener('change',e=>{ VOICE.voice=e.t
 document.getElementById('vrate').addEventListener('input',e=>{ VOICE.rate=parseFloat(e.target.value)||1; localStorage.setItem('wb_vrate',VOICE.rate); document.getElementById('vrateval').textContent=VOICE.rate.toFixed(2)+'×'; });
 document.getElementById('vauto').addEventListener('change',e=>{ VOICE.auto=e.target.checked; localStorage.setItem('wb_vauto',VOICE.auto?'1':'0'); });
 
-// ── Wiring ──
-voicebtn.addEventListener('click',()=>{ vbar.classList.contains('show') ? closeBar() : openBar(); });
-vorb.addEventListener('click',()=>{ vstate==='listening' ? stopListening() : startListening(); });
+voicebtn.addEventListener('click',()=>{ vbar.classList.contains('show')?closeBar():openBar(); });
+vorb.addEventListener('click',()=>{ vstate==='listening'?stopListening():startListening(); });
 document.getElementById('vstop').addEventListener('click',()=>{ stopAll(); caption('Stopped. Tap the mic to ask something else.'); });
 document.getElementById('vclose').addEventListener('click',closeBar);
 document.getElementById('vsetbtn').addEventListener('click',()=>{ fillVoices(); vset.classList.toggle('show'); });
-vtext.addEventListener('keydown',e=>{
-  if(e.key==='Enter'){ e.preventDefault(); const q=vtext.value.trim(); if(q){ stopAll(); ask(q); } }
-});
+vtext.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const q=vtext.value.trim(); if(q){ stopAll(); vtext.value=''; handleUtterance(q); } } });
+
+// ══════════════════════════════════════════════
+// ✍ TOGETHER MODE — the AI holds a second pen
+// ══════════════════════════════════════════════
+const tgbar=document.getElementById('tgbar'), tgstat=document.getElementById('tgstat'), tgdot=document.getElementById('tgdot');
+const tgrole=document.getElementById('tgrole'), tgauto=document.getElementById('tgauto'), tgspeak=document.getElementById('tgspeak');
+const togetherbtn=document.getElementById('togetherbtn');
+const TG={
+  on:false, busy:false, dirty:false, lastInk:0, sinceRow:null, hist:[], page:-1, tok:DEAD,
+  role:localStorage.getItem('wb_tgrole')||'collab',
+  delay:parseInt(localStorage.getItem('wb_tgauto')||'4000',10),
+  speak:localStorage.getItem('wb_tgspeak')==='1',
+  setOn(on,role){
+    if(role){ this.role=role; tgrole.value=role; localStorage.setItem('wb_tgrole',role); }
+    if(on===this.on){ if(on) tgStatus('watching'); return; }
+    if(on && provider!=='local' && !activeKey(provider)){ requireKey(); return; }
+    this.on=on; this.tok.dead=true; this.tok=DEAD; this.busy=false; this.dirty=false;
+    tgbar.classList.toggle('show',on); togetherbtn.classList.toggle('on',on);
+    if(on){ this.sinceRow=null; this.hist=[]; this.page=currentPage; tgStatus('watching'); if(lowestInkY()>0){ this.dirty=true; this.lastInk=Date.now(); } }
+  }
+};
+tgrole.value=TG.role; tgauto.value=String(TG.delay); tgspeak.textContent=TG.speak?'🔊':'🔇';
+function tgStatus(s,msg){
+  tgdot.dataset.s=s;
+  tgstat.textContent = msg || ({watching: TG.delay>0?'watching — I’ll join when you pause':'your turn — press “Your turn” when ready',
+    thinking:'reading your writing…', writing:'writing…', waiting:'… waiting for you to continue'}[s]||s);
+}
+function markActivity(){ if(TG.on) TG.lastInk=Date.now(); }
+function markInk(){ if(TG.on && ['pen','eraser','shape','text'].includes(tool)){ TG.dirty=true; TG.lastInk=Date.now(); } }
+canvas.addEventListener('mousedown',markActivity); canvas.addEventListener('touchstart',markActivity,{passive:true});
+canvas.addEventListener('mouseup',markInk); canvas.addEventListener('touchend',markInk);
+setInterval(()=>{
+  if(!TG.on||!TG.dirty||TG.busy||TG.delay<=0||drawing) return;
+  if(document.getElementById('fmt').classList.contains('show')) return;
+  if(Date.now()-TG.lastInk>TG.delay) tgTrigger(false);
+},300);
+
+const TG_ROLES={
+  collab:'Act as a COLLABORATOR: when the student has finished a step or an idea, write the natural next step (usually 1-3 lines) so you build it together, then leave room for them. If you see a mistake, mark it instead of continuing from it.',
+  check: 'Act as a careful CHECKER: do NOT solve ahead and do not write new steps. Mark mistakes (cross + a short note); now and then put a check on a correct key result. Usually reply "mark" or "wait".',
+  hint:  'Act as a TUTOR: never give the answer or the next full step. Offer at most one short hint or guiding question as a "note" line, and mark mistakes gently.'
+};
+function tgPrompt(role){
+  return 'You are writing TOGETHER with a student on a shared ruled whiteboard, like a study partner holding a second pen. '+
+  'You see an image of the recent part of the board; ruled rows are numbered in red in the left margin (row 1 = top of the image). '+
+  'The student writes in dark ink; your own earlier contributions are in blue.\n'+TG_ROLES[role]+'\n\n'+
+  'Reply with ONLY a JSON object: {"action":"write|mark|both|wait","say":"","marks":[...],"write":[...],"figure":{...}}\n'+
+  '"wait" (and nothing else) when the student is clearly in the middle of a step, or there is nothing useful to add. Never repeat what is already written.\n'+
+  '"marks" point at the student\'s rows: {"row":3,"how":"cross|check|underline|circle|box|highlight","note":"max 6 words"}.\n'+
+  '"write" = lines YOU add below everything, in order, at most 3 per turn. '+LAYOUT_RULES+'\n'+
+  'Use the student\'s notation and language. "say" = optional one short sentence to say out loud, or "".';
+}
+function tgCrop(r0,r1){
+  const g=G(), y0=r0*g, y1=Math.min(canvas.height,(r1+1)*g), w=canvas.width, h=y1-y0;
+  if(h<4) return null;
+  const sc=Math.min(1,MAX_IMG_EDGE/Math.max(w,h)), ow=Math.round(w*sc), oh=Math.round(h*sc);
+  const out=document.createElement('canvas'); out.width=ow; out.height=oh;
+  const o=out.getContext('2d');
+  o.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#f8f4ec'; o.fillRect(0,0,ow,oh);
+  o.strokeStyle='#ddd4be'; o.lineWidth=1;
+  for(let k=1;k<=r1-r0+1;k++){ const y=Math.round(k*g*sc)-0.5; o.beginPath(); o.moveTo(0,y); o.lineTo(ow,y); o.stroke(); }
+  o.drawImage(canvas,0,y0,w,h,0,0,ow,oh);
+  document.querySelectorAll('.img-block').forEach(bk=>{ const im=bk.querySelector('img'); if(!im) return;
+    const bx=parseFloat(bk.style.left)||0,by=parseFloat(bk.style.top)||0,bw=parseFloat(bk.style.width)||0,bh=parseFloat(bk.style.height)||0;
+    if(by<y1&&by+bh>y0){ try{ o.drawImage(im,bx*sc,(by-y0)*sc,bw*sc,bh*sc); }catch(e){} } });
+  o.fillStyle='#c03a3a'; o.font='bold '+Math.max(10,Math.round(g*0.38*sc))+'px Arial,sans-serif'; o.textBaseline='middle';
+  for(let k=0;k<=r1-r0;k++) o.fillText(String(k+1),4,(k+0.55)*g*sc);
+  return out.toDataURL('image/png').split(',')[1];
+}
+async function tgTrigger(manual){
+  if(!TG.on||TG.busy) return;
+  if(provider!=='local' && !activeKey(provider)){ TG.dirty=false; tgStatus('error','add an API key in ⚙ Settings'); return; }
+  if(TG.page!==currentPage){ TG.page=currentPage; TG.hist=[]; TG.sinceRow=null; }
+  const g=G(), bottom=lowestInkY();
+  if(bottom<=0){ TG.dirty=false; if(manual) tgStatus('watching','write something first'); return; }
+  const lastRow=Math.floor((bottom-g*0.3)/g);
+  let from=TG.sinceRow==null?Math.max(0,lastRow-11):TG.sinceRow;
+  if(lastRow<from){ if(!manual){ TG.dirty=false; return; } from=Math.max(0,lastRow-5); }
+  const r1=lastRow, r0=Math.max(0,Math.max(from-6,r1-30));
+  const b64=tgCrop(r0,r1); if(!b64){ TG.dirty=false; return; }
+  const newBox=inkBox(from,lastRow);
+  const xLeft=clamp(newBox?newBox.x:80,72,canvas.width*0.6);
+  // typed / AI text overlays in these rows (not part of the ink image)
+  const extra=[];
+  document.querySelectorAll('.text-block,.claude-block').forEach(el=>{ const top=parseFloat(el.style.top)||0;
+    if(top>=r0*g-2 && top<(r1+1)*g){ const s=el.dataset.src||el.textContent.trim(); if(s) extra.push('row '+(Math.floor(top/g)-r0+1)+': '+s); } });
+  let txt='Rows '+(from-r0+1)+'–'+(r1-r0+1)+' are new since your last turn.';
+  if(extra.length) txt+='\nTyped text / your LaTeX in these rows (not visible as ink):\n'+extra.join('\n');
+  if(manual) txt+='\nThe student pressed "your turn": please contribute now (do not wait).';
+  TG.busy=true; TG.dirty=false; const tok=newTok(); TG.tok=tok; tgStatus('thinking');
+  const content=[];
+  if(!(provider==='deepseek' && model==='deepseek-v4-pro')) content.push({type:'image',source:{type:'base64',media_type:'image/png',data:b64}});
+  else txt+='\n(This model cannot see images.)';
+  content.push({type:'text',text:txt});
+  TG.hist.push({role:'user',content}); pruneOldImages(TG.hist);
+  while(TG.hist.length>12) TG.hist.splice(0,2);
+  const savedMax=maxTokens; maxTokens=Math.max(1200,Math.min(maxTokens,2500));
+  let reply;
+  try{ reply=await askLLM(TG.hist,tgPrompt(TG.role)+citeSuffix()); }
+  catch(err){ TG.hist.pop(); TG.busy=false; if(!tok.dead) tgStatus('error','error: '+err.message.slice(0,80)); return; }
+  finally{ maxTokens=savedMax; }
+  if(tok.dead){ TG.hist.pop(); TG.busy=false; return; }
+  const j=parseJSONObj(reply)||{};
+  const marks=arr(j.marks).filter(m=>m&&typeof m==='object');
+  const lines=arr(j.write);
+  const fig=(j.figure&&typeof j.figure==='object'&&arr(j.figure.items).length)?j.figure:null;
+  if(j.action==='wait' || (!marks.length && !lines.length && !fig)){
+    TG.hist.push({role:'assistant',content:'{"action":"wait"}'});
+    TG.busy=false; tgStatus('waiting'); setTimeout(()=>{ if(TG.on&&!TG.busy) tgStatus('watching'); },2500);
+    return;
+  }
+  while(drawing && !tok.dead) await new Promise(r=>setTimeout(r,150));   // never write while the student's pen is down
+  if(tok.dead){ TG.busy=false; return; }
+  tgStatus('writing');
+  try{ await document.fonts.load('32px Caveat'); }catch(e){}
+  hideWelcomeHint(); pushUndo();
+  const say=TG.speak?speakable(j.say||''):'';
+  const sp=say?speak(say,tok):Promise.resolve();
+  const summary=[]; const deferredNotes=[];
+  for(const m of marks){
+    if(tok.dead) break;
+    const r=r0+Math.round(num(m.row,0))-1; if(r<r0||r>r1) continue;
+    const b=inkBox(r,r); if(!b) continue;
+    const {jobs,deferred}=emphJobs(b,['underline','circle','box','highlight','check','cross'].includes(m.how)?m.how:'underline',m.note);
+    await animateJobs(jobs,700,tok);
+    if(deferred) deferredNotes.push('row '+(r-r0+1)+': '+deferred);
+    summary.push('mark row '+(r-r0+1)+' '+(m.how||'')+(m.note?' "'+m.note+'"':''));
+  }
+  let endRow=lastRow+1;
+  if((lines.length||fig||deferredNotes.length) && !tok.dead){
+    const g2=G(), bot=Math.max(lowestInkY(),contentBottom());
+    const F=newFlow(Math.floor((bot-g2*0.3)/g2)+1,xLeft);
+    for(const n of deferredNotes){ const r=await flowWrite(F,{text:'↑ '+n,style:'note'}); if(r) await animateJobs(r.jobs,500,tok); }
+    for(const ln of lines.slice(0,4)){
+      if(tok.dead) break;
+      const r=await flowWrite(F,ln); if(!r) continue;
+      const tx=typeof ln==='string'?ln:ln.text; summary.push('wrote: '+tx);
+      await animateJobs(r.jobs,Math.max(600,String(tx||'').length*70),tok);
+    }
+    if(fig && !tok.dead){ await animateJobs(flowFigure(F,fig),1500,tok); summary.push('drew a figure'); }
+    endRow=F.row;
+    boardNextY=Math.max(boardNextY,rowTop(F.row+1));
+  }
+  await sp;
+  TG.hist.push({role:'assistant',content:JSON.stringify({action:j.action||'both',marks,write:lines}).slice(0,1500)});
+  if(summary.length) appendChatMsg('claude','✍ '+summary.join(' · ')+(j.say?'\n'+j.say:''));
+  TG.sinceRow=Math.max(endRow,lastRow+1);
+  TG.busy=false; scheduleAutosave();
+  if(!tok.dead) tgStatus('watching');
+}
+togetherbtn.addEventListener('click',()=>TG.setOn(!TG.on));
+document.getElementById('tgclose').addEventListener('click',()=>TG.setOn(false));
+document.getElementById('tgturn').addEventListener('click',()=>tgTrigger(true));
+tgrole.addEventListener('change',()=>{ TG.role=tgrole.value; localStorage.setItem('wb_tgrole',TG.role); });
+tgauto.addEventListener('change',()=>{ TG.delay=parseInt(tgauto.value,10)||0; localStorage.setItem('wb_tgauto',String(TG.delay)); if(TG.on&&!TG.busy) tgStatus('watching'); });
+tgspeak.addEventListener('click',()=>{ TG.speak=!TG.speak; localStorage.setItem('wb_tgspeak',TG.speak?'1':'0'); tgspeak.textContent=TG.speak?'🔊':'🔇'; });
+
+// keyboard: Space = talk (voice bar open) · Enter = "your turn" (together on)
 document.addEventListener('keydown',e=>{
-  if(e.code!=='Space' || !vbar.classList.contains('show') || e.repeat) return;
-  const t=e.target; if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)) return;
-  e.preventDefault(); vorb.click();
+  const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)) return;
+  if(e.code==='Space' && vbar.classList.contains('show') && !e.repeat){ e.preventDefault(); vorb.click(); }
+  else if(e.key==='Enter' && TG.on && !e.repeat){ e.preventDefault(); tgTrigger(true); }
 });
-window.__voice={parseLesson, buildJobs, perform:(lesson)=>{ const id=++runId; return perform(lesson,id); }};  // for testing
+
+window.__voice={parseLesson,parseCommand,perform:(lesson)=>{ const tok=newTok(); vTok=tok; return perform(lesson,tok); },
+  together:TG, tgApplyTest:null};
 })();
 </script>
 </body>
