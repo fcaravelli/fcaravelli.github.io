@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Scribo 1.6.1 — handwritten AI whiteboard</title>
+<title>Scribo 1.7.0 — handwritten AI whiteboard</title>
 <!--
   Scribo — version history
+  1.7.0  The AI can move around the PDF: it gets an index of every page, can read other pages and search
+         the whole document before answering, can turn the reader to a page, and can mark any page.
+         Older turns drop their copies of page text to keep requests small.
   1.6.1  Projects (.scribo) now include the open PDF — the file, page, zoom and your annotations/AI marks —
          and opening the project reopens the reader. Older projects open as before.
   1.6.0  The AI can mark the PDF in the reader: it highlights, underlines, boxes or circles the passages it
@@ -42,7 +45,7 @@
   1.0.0  Original release (handwritten board, multi-provider AI, pages, PDF, verify, cite, export).
   Project file format (.scribo) is unchanged at version 1 — old projects open as before.
 -->
-<script>window.SCRIBO_VERSION='1.6.1';</script>
+<script>window.SCRIBO_VERSION='1.7.0';</script>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <script>
@@ -936,7 +939,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
   <div class="mbox" id="aboutbox">
     <h2>ⓘ About</h2>
     <p style="font-family:'Caveat',cursive;font-size:22px;color:#2a1a0a;margin-bottom:6px;line-height:1.4">
-      <b>Scribo</b> <span style="font-family:'Patrick Hand',cursive;font-size:14px;color:#7a2a5a;background:#f3e4ee;border:1px solid #dcc0d2;border-radius:6px;padding:1px 7px;vertical-align:middle">v1.6.1 · 🎙 Voice · ✍ Together</span>
+      <b>Scribo</b> <span style="font-family:'Patrick Hand',cursive;font-size:14px;color:#7a2a5a;background:#f3e4ee;border:1px solid #dcc0d2;border-radius:6px;padding:1px 7px;vertical-align:middle">v1.7 · 🎙 Voice · ✍ Together</span>
     </p>
     <p style="font-family:'Patrick Hand',cursive;font-size:15px;color:#5a4030;margin-bottom:4px;line-height:1.5">
       A handwritten conversation with and made with AI — draw, ask,
@@ -999,7 +1002,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
       <p>In voice mode you can say: <i>"close voice mode"</i>, <i>"that's all, thanks"</i> or <i>"goodbye"</i> to close it · <i>"let's write together"</i> to start writing together · <i>"check my work"</i> or <i>"just give me hints"</i> for those roles · <i>"stop together"</i> to end it.</p>
 
       <p class="hsec">📑 PDF annotation</p>
-      <p><b>📑 PDF</b> loads a PDF onto the board (all pages stacked) to draw on and export. <b>📖 read PDF</b> opens the <b>paged reader</b> instead: a large document opens page-by-page in a pane beside your board, so even huge files stay light. Use <b>‹ ›</b> or the page box to navigate, <b>＋ −</b> to zoom, draw right on the page (annotations are kept per page as you flip), <b>🔲 select</b> a region and <b>✉ Ask</b> the AI about it, and <b>⬇ page</b> to save the current page with your annotations as an image. The AI can also <b>mark the PDF</b>: when it talks about a passage it highlights, underlines, boxes or circles it right on the page (sometimes with a short red note) — just ask, e.g. “highlight the main assumptions”. Marks are part of your annotations (the eraser removes them), and <b>↶ marks</b> takes away the AI’s last set. <b>💾 Save → project</b> also saves the open PDF with your annotations, so the .scribo file brings back the board <i>and</i> the PDF anywhere (the file gets bigger by about the PDF’s size). If you reload or reopen Scribo, the reader comes back with the same PDF, page and annotations; <b>✕ close</b> forgets it. While the reader is open, <b>✉ Ask AI</b>, the <b>💬 chat</b> and <b>🎙 Voice</b> also send the page you're on (with your annotations and its text), so you can just ask “explain this paragraph” or “check my derivation against eq. 3”.</p>
+      <p><b>📑 PDF</b> loads a PDF onto the board (all pages stacked) to draw on and export. <b>📖 read PDF</b> opens the <b>paged reader</b> instead: a large document opens page-by-page in a pane beside your board, so even huge files stay light. Use <b>‹ ›</b> or the page box to navigate, <b>＋ −</b> to zoom, draw right on the page (annotations are kept per page as you flip), <b>🔲 select</b> a region and <b>✉ Ask</b> the AI about it, and <b>⬇ page</b> to save the current page with your annotations as an image. The AI isn’t limited to the page you’re on: it can <b>read other pages, search the whole PDF, and turn the reader</b> to a page — ask “go to the results section”, “where do they define the order parameter?” or “compare this with eq. 7 on page 4”. You’ll see “📖 looking at page …” while it reads. The AI can also <b>mark the PDF</b> (any page): when it talks about a passage it highlights, underlines, boxes or circles it right on the page (sometimes with a short red note) — just ask, e.g. “highlight the main assumptions”. Marks are part of your annotations (the eraser removes them), and <b>↶ marks</b> takes away the AI’s last set. <b>💾 Save → project</b> also saves the open PDF with your annotations, so the .scribo file brings back the board <i>and</i> the PDF anywhere (the file gets bigger by about the PDF’s size). If you reload or reopen Scribo, the reader comes back with the same PDF, page and annotations; <b>✕ close</b> forgets it. While the reader is open, <b>✉ Ask AI</b>, the <b>💬 chat</b> and <b>🎙 Voice</b> also send the page you're on (with your annotations and its text), so you can just ask “explain this paragraph” or “check my derivation against eq. 3”.</p>
 
       <p class="hsec">📚 Citing sources</p>
       <p>In <b>⚙ Settings</b>, turn on <b>📚 Cite sources for technical results</b> and the AI will name theorems/results and point to references (original papers, Wikipedia, nLab, etc.). References come from the model's training, so verify them — they're leads, not citations of record.</p>
@@ -2765,17 +2768,17 @@ async function pdfContextBlocks(){
     blocks.push({type:'image',source:{type:'base64',media_type:'image/png',data:out.toDataURL('image/png').split(',')[1]}});
   }catch(e){ console.warn('pdf page image',e); }
   let text='';
-  try{
-    const page=await pdfDoc.getPage(pdfPageNum);
-    const tc=await page.getTextContent();
-    text=tc.items.map(i=>(i.str||'')+(i.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
-    if(text.length>15000) text=text.slice(0,15000)+'\n…[page text truncated]';
-  }catch(e){ console.warn('pdf page text',e); }
+  try{ text=await pdfPageTextOf(pdfPageNum); }catch(e){ console.warn('pdf page text',e); }
+  if(text.length>15000) text=text.slice(0,15000)+'\n…[page text truncated]';
+  let index='';
+  if(pdfDoc.numPages>1){ try{ index=await pdfDocIndex(); }catch(e){ console.warn('pdf index',e); } }
   blocks.push({type:'text',text:
     '[I have a PDF open in the reader beside the board: "'+pdfName+'", page '+pdfPageNum+' of '+pdfDoc.numPages+'. '+
     (blocks.length?'The first image is that page, with my handwritten annotations on it. ':'')+
-    'Treat it as what I am reading and asking about.]\n'+PDF_MARK_HELP+
-    (text?'\nText extracted from this page:\n"""\n'+text+'\n"""':'\n(No selectable text on this page — it may be a scan; use the image.)')});
+    'Treat it as what I am reading and asking about.]\n'+
+    (pdfDoc.numPages>1?pdfNavHelp()+'\n':'')+PDF_MARK_HELP+
+    (text?'\nText extracted from page '+pdfPageNum+':\n"""\n'+text+'\n"""':'\n(No selectable text on this page — it may be a scan; use the image.)')+
+    (index?'\n\nDocument index (opening words of each page):\n'+index:'')});
   return blocks;
 }
 
@@ -2840,6 +2843,7 @@ document.getElementById('pdfclose').addEventListener('click',()=>{
   stashPdfInk();
   clearTimeout(readerSaveT); readerStore.del('reader_pdf'); readerStore.del('reader_state');
   lastPdfMarks=null; document.getElementById('pdfundomarks').style.display='none';
+  pdfBytes=null;
   pdfPane.style.display='none';
   document.getElementById('pdfreadtool').classList.remove('on');
 });
@@ -2929,12 +2933,13 @@ document.getElementById('pdfselask').addEventListener('click',async ()=>{
   const userContent=[
     {type:'image',source:{type:'base64',media_type:'image/png',data:b64}},
     {type:'text',text:(q?q+'\n\n':'')+'This is a selected region from page '+askedPage+' of a PDF I am reading, plus my handwritten annotations on it. Respond about this selection. Use $...$ inline and $$...$$ display.'+
-      (pageText?'\n\nFull text of this page, for reference:\n"""\n'+pageText+'\n"""\n'+PDF_MARK_HELP:'')}
+      (pageText?'\n\nFull text of this page, for reference:\n"""\n'+pageText+'\n"""\n'+PDF_MARK_HELP:'')+
+      (pdfDoc.numPages>1?'\n'+pdfNavHelp():'')}
   ];
   pdfConv.push({role:'user',content:userContent});
   pruneOldImages(pdfConv);
   try{
-    const raw=await askLLM(pdfConv,
+    const raw=await askLLMWithPdf(pdfConv,
       'You are a brilliant collaborator helping the user read and understand a PDF. They select regions to ask about. Plain prose + LaTeX only. Concise, direct, physicist-collaborator tone.'+citeSuffix());
     const pm=await handlePdfMarks(raw, askedPage);
     const reply=pm.text;
@@ -3001,6 +3006,7 @@ const PDF_MARK_HELP =
   'how = highlight | underline | box | circle; optional "color": yellow | green | blue | pink | red. '+
   'Each quote must be copied verbatim from the extracted page text above (a phrase or one sentence, about 4-25 words). '+
   'For a figure, table, equation or a page with no text, use "box":[x0,y0,x1,y1] in 0-1000 coordinates of the page image (0,0 = top-left) instead of "quote". '+
+  'To mark a page other than the one shown, add "page":N to that mark (quote from that page\'s text, which you must have seen). '+
   'Mark what I asked about, key definitions, results or mistakes — at most 6 marks. Leave the line out if marks would not help, and never mention this tag in your answer.';
 
 const MARK_COLORS={yellow:'#ffd84a',green:'#62d27a',blue:'#7db8ff',pink:'#ff8fd0',red:'#d03a3a',orange:'#ff9a3a'};
@@ -3012,11 +3018,14 @@ function extractPdfMarks(reply){
     try{ return JSON.parse(t); }catch(e){}
     try{ return JSON.parse(t.replace(/\\(?!["\\\/bfnrtu])/g,'\\\\')); }catch(e){}
     return null; };
+  let gotoPage=null;
   const clean=String(reply||'').replace(/<pdfmarks>([\s\S]*?)(?:<\/pdfmarks>|$)/gi,(m,inner)=>{
     const a=parse(inner); if(Array.isArray(a)) marks.push(...a); else if(a&&typeof a==='object') marks.push(a);
     return '';
-  }).replace(/\s+$/,'');
-  return {clean, marks};
+  }).replace(/<pdfgoto>\s*(\d+)\s*<\/pdfgoto>/gi,(m,n)=>{ gotoPage=+n; return ''; })
+    .replace(/<\/?pdf(view|search|goto)>[^<]*(<\/pdf\w+>)?/gi,'')
+    .replace(/\s+$/,'');
+  return {clean, marks, gotoPage};
 }
 
 // Text positions of the page at the current zoom, with a letters-and-digits-only index
@@ -3093,16 +3102,18 @@ function drawPdfMark(rects, m){
     const fs=Math.max(13, Math.round(15*pdfZoom));
     c.font='600 '+fs+'px Caveat, cursive'; c.fillStyle='#b02a2a'; c.textBaseline='middle';
     const tw=c.measureText(note).width;
-    let nx=ur+10, ny=(uy+ub)/2;
-    if(nx+tw>pdfBaseW-4){ nx=Math.max(4,Math.min(ux, pdfBaseW-tw-4)); ny=Math.max(fs*0.6, uy-fs*0.75); }
+    // in the right margin (past all the page's text) if it fits, otherwise just above the mark
+    let nx=Math.max(ur, markTextRight||0)+10, ny=(uy+ub)/2;
+    if(nx+tw>pdfBaseW-4){ nx=Math.max(4,Math.min(ux, pdfBaseW-tw-4)); ny=Math.max(fs*0.6, uy-fs*0.62); }
     c.fillStyle='rgba(255,255,255,.75)'; c.fillRect(nx-3, ny-fs*0.55, tw+6, fs*1.1);
     c.fillStyle='#b02a2a'; c.fillText(note, nx, ny);
   }
   c.restore();
 }
 
-let lastPdfMarks=null;   // {page, before: dataURL} for "↶ marks"
-async function applyPdfMarks(marks, pageNum){
+let markTextRight=0;     // right edge of the page's text, so notes go in the margin
+let lastPdfMarks=null;   // [{page, before: dataURL}, …] for "↶ marks"
+async function applyPdfMarks(marks, pageNum, quiet){
   marks=(Array.isArray(marks)?marks:[]).filter(m=>m&&typeof m==='object').slice(0,8);
   if(!marks.length || !pdfOpen()) return null;
   if(pageNum && pageNum!==pdfPageNum) await renderPdfPage(pageNum);
@@ -3112,7 +3123,8 @@ async function applyPdfMarks(marks, pageNum){
     const page=await pdfDoc.getPage(pdfPageNum);
     const vp=page.getViewport({scale:pdfZoom});
     idx=buildTextIndex((await page.getTextContent()).items, vp);
-  }catch(e){ console.warn('pdf text positions',e); }
+    markTextRight=0; idx.boxes.forEach(b=>{ if(b) markTextRight=Math.max(markTextRight,b.x+b.w); });
+  }catch(e){ console.warn('pdf text positions',e); markTextRight=0; }
   const before=pdfInk.toDataURL('image/png');
   let done=0, missed=0, firstY=null; const summary=[];
   for(const m of marks){
@@ -3127,36 +3139,179 @@ async function applyPdfMarks(marks, pageNum){
     summary.push((m.how||'highlight')+': '+(m.quote?'"'+String(m.quote).slice(0,60)+'"':'figure')+(m.note?' ('+m.note+')':''));
   }
   if(done){
-    lastPdfMarks={page:pdfPageNum, before};
+    (lastPdfMarks=lastPdfMarks||[]).push({page:pdfPageNum, before});
     document.getElementById('pdfundomarks').style.display='';
     stashPdfInk();
     if(firstY!=null){ const sc=document.getElementById('pdfscroll'); const k=pdfInk.getBoundingClientRect().height/pdfBaseH;
       const top=pdfStage.offsetTop + firstY*k - 80; if(top<sc.scrollTop || top>sc.scrollTop+sc.clientHeight-120) sc.scrollTo({top:Math.max(0,top),behavior:'smooth'}); }
   }
-  if(missed) toast('Marked '+done+' place'+(done===1?'':'s')+' on the PDF — couldn\u2019t find '+missed,2400);
-  else if(done) toast('✦ Marked '+done+' place'+(done===1?'':'s')+' on the PDF',1600);
+  if(!quiet){
+    if(missed) toast('Marked '+done+' place'+(done===1?'':'s')+' on the PDF — couldn\u2019t find '+missed,2400);
+    else if(done) toast('✦ Marked '+done+' place'+(done===1?'':'s')+' on the PDF',1600);
+  }
   return {done, missed, summary};
 }
 // Use after any AI reply while the reader is open: strips the tag, draws the marks,
 // and returns the text to show + a short note to keep in the conversation history.
-async function handlePdfMarks(reply, pageNum, extra){
-  const {clean, marks}=extractPdfMarks(reply);
+async function handlePdfMarks(reply, pageNum, extra, extraGoto){
+  const ex=extractPdfMarks(reply), clean=ex.clean, marks=ex.marks;
   if(extra && extra.length) marks.push(...extra);
-  let res=null;
-  if(marks.length){ try{ res=await applyPdfMarks(marks, pageNum); }catch(e){ console.warn('pdf marks',e); } }
-  const note = res&&res.done ? '\n[I marked on PDF page '+(pageNum||pdfPageNum)+': '+res.summary.join('; ')+']' : '';
-  return { text: clean.trim() || (res&&res.done?'(I marked it on the PDF page.)':clean), note };
+  pageNum=pageNum||pdfPageNum;
+  let gotoPage=Number(ex.gotoPage||extraGoto)||null;
+  if(gotoPage && (!pdfOpen() || gotoPage<1 || gotoPage>pdfDoc.numPages)) gotoPage=null;
+  const notes=[]; let total=0, missed=0, otherPage=null;
+  if(marks.length && pdfOpen()){
+    lastPdfMarks=null;
+    const byPage=new Map();
+    marks.forEach(m=>{ let pg=Math.round(Number(m.page))||pageNum; if(pg<1||pg>pdfDoc.numPages) pg=pageNum; if(!byPage.has(pg)) byPage.set(pg,[]); byPage.get(pg).push(m); });
+    for(const [pg,list] of byPage){
+      try{
+        const res=await applyPdfMarks(list, pg, true);
+        if(res){ total+=res.done; missed+=res.missed; if(res.done){ notes.push('page '+pg+': '+res.summary.join('; ')); if(pg!==pageNum && otherPage==null) otherPage=pg; } }
+      }catch(e){ console.warn('pdf marks',e); }
+    }
+    if(missed) toast('Marked '+total+' place'+(total===1?'':'s')+' on the PDF — couldn\u2019t find '+missed,2400);
+    else if(total) toast('✦ Marked '+total+' place'+(total===1?'':'s')+' on the PDF',1600);
+  }
+  // end on the page the AI asked for, else on a page it marked, else where you were
+  const finalPage = gotoPage || otherPage || pageNum;
+  if(pdfOpen() && finalPage!==pdfPageNum){ try{ await renderPdfPage(finalPage); }catch(e){} }
+  if(gotoPage && !total) toast('📖 Turned to page '+gotoPage,1400);
+  const note = (notes.length ? '\n[I marked on the PDF — '+notes.join(' | ')+']' : '') + (gotoPage ? '\n[I turned the reader to page '+gotoPage+']' : '');
+  return { text: clean.trim() || (total?'(I marked it on the PDF.)':gotoPage?'(Turned to page '+gotoPage+'.)':clean), note };
 }
 document.getElementById('pdfundomarks').addEventListener('click', async ()=>{
-  if(!lastPdfMarks) return;
-  if(lastPdfMarks.page!==pdfPageNum) await renderPdfPage(lastPdfMarks.page);
-  for(let n=0;n<60&&pdfInkLoading;n++) await new Promise(r=>setTimeout(r,50));
-  const im=new Image();
-  im.onload=()=>{ pdfInkCtx.clearRect(0,0,pdfBaseW,pdfBaseH); pdfInkCtx.drawImage(im,0,0,pdfBaseW,pdfBaseH); stashPdfInk(); toast('AI marks removed',1200); };
-  im.src=lastPdfMarks.before;
+  if(!lastPdfMarks || !lastPdfMarks.length) return;
+  const back=pdfPageNum, list=lastPdfMarks.slice().reverse();
   lastPdfMarks=null; document.getElementById('pdfundomarks').style.display='none';
-  pdfBytes=null;
+  for(const e of list){
+    if(e.page!==pdfPageNum) await renderPdfPage(e.page);
+    for(let n=0;n<60&&pdfInkLoading;n++) await new Promise(r=>setTimeout(r,50));
+    await new Promise(res=>{ const im=new Image();
+      im.onload=()=>{ pdfInkCtx.clearRect(0,0,pdfBaseW,pdfBaseH); pdfInkCtx.drawImage(im,0,0,pdfBaseW,pdfBaseH); stashPdfInk(); res(); };
+      im.onerror=res; im.src=e.before; });
+  }
+  if(pdfPageNum!==back) await renderPdfPage(back);
+  toast('AI marks removed',1200);
 });
+
+// ════════════════════════════════════════
+// v1.7: the AI can move around the PDF — read other pages, search the
+// whole document, turn the reader to a page, and mark any page.
+// ════════════════════════════════════════
+let pdfTextCache={doc:null, pages:{}};
+async function pdfPageTextOf(n){
+  if(pdfTextCache.doc!==pdfDoc) pdfTextCache={doc:pdfDoc, pages:{}};
+  if(pdfTextCache.pages[n]!=null) return pdfTextCache.pages[n];
+  const tc=await (await pdfDoc.getPage(n)).getTextContent();
+  const t=tc.items.map(i=>(i.str||'')+(i.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+  pdfTextCache.pages[n]=t; return t;
+}
+let pdfIndexCache={doc:null, text:''};
+async function pdfDocIndex(){
+  if(pdfIndexCache.doc===pdfDoc) return pdfIndexCache.text;
+  const N=pdfDoc.numPages, upto=Math.min(N,400), per=Math.max(50, Math.min(160, Math.floor(7000/upto)));
+  const lines=[];
+  for(let n=1;n<=upto;n++){
+    let t=''; try{ t=(await pdfPageTextOf(n)).replace(/\s+/g,' ').trim(); }catch(e){}
+    lines.push('p'+n+': '+(t?t.slice(0,per)+(t.length>per?'…':''):'(no text — scan or figure)'));
+  }
+  if(N>upto) lines.push('(pages '+(upto+1)+'–'+N+' not indexed — use <pdfsearch> or <pdfview>)');
+  pdfIndexCache={doc:pdfDoc, text:lines.join('\n')};
+  return pdfIndexCache.text;
+}
+function pdfNavHelp(){
+  return 'You only see page '+pdfPageNum+' of '+pdfDoc.numPages+', but you can move around the PDF:\n'+
+  '- To read other pages before answering, reply with ONLY <pdfview>12</pdfview> (up to 3 pages: <pdfview>12,13</pdfview>). I will send you those pages; then you answer.\n'+
+  '- To find where something is, reply with ONLY <pdfsearch>a few words</pdfsearch>. I will send the pages that contain them, with snippets.\n'+
+  '- To turn the reader to a page for me (e.g. when I ask you to go to a section, or to show me something), add <pdfgoto>12</pdfgoto> at the end of your answer.\n'+
+  'Use the document index below to decide where to look. Do not guess what is on a page you have not seen — look first.';
+}
+// one page (image with my annotations + text), rendered off-screen
+async function pdfPageBlocks(n){
+  const blocks=[];
+  try{
+    const page=await pdfDoc.getPage(n);
+    const vp0=page.getViewport({scale:1});
+    const sc=Math.min(2, 1400/Math.max(vp0.width,vp0.height));
+    const vp=page.getViewport({scale:sc});
+    const cv=document.createElement('canvas'); cv.width=Math.round(vp.width); cv.height=Math.round(vp.height);
+    const cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height);
+    await page.render({canvasContext:cx, viewport:vp}).promise;
+    const ink = n===pdfPageNum ? (()=>{ try{ return pdfInk.toDataURL('image/png'); }catch(e){ return null; } })() : pdfAnnots[n];
+    if(ink){ await new Promise(res=>{ const im=new Image(); im.onload=()=>{ cx.drawImage(im,0,0,cv.width,cv.height); res(); }; im.onerror=res; im.src=ink; }); }
+    blocks.push({type:'image',source:{type:'base64',media_type:'image/png',data:cv.toDataURL('image/png').split(',')[1]}});
+  }catch(e){ console.warn('pdf page render',n,e); }
+  let t=''; try{ t=await pdfPageTextOf(n); }catch(e){}
+  if(t.length>15000) t=t.slice(0,15000)+'\n…[page text truncated]';
+  blocks.push({type:'text',text:'[PDF page '+n+' of '+pdfDoc.numPages+(blocks.length?' — the image above is this page, with my annotations':'')+']\n'+
+    (t?'Text of page '+n+':\n\"\"\"\n'+t+'\n\"\"\"':'(No selectable text on this page — use the image.)')});
+  return blocks;
+}
+async function pdfSearch(q){
+  const N=pdfDoc.numPages, upto=Math.min(N,800);
+  const norm=x=>x.toLowerCase().replace(/\s+/g,' ');
+  const phrase=norm(q).trim(), words=phrase.split(' ').filter(w=>w.length>2);
+  const hits=[];
+  for(let n=1;n<=upto && hits.length<8;n++){
+    let t=''; try{ t=await pdfPageTextOf(n); }catch(e){ continue; }
+    const tn=norm(t);
+    let at=tn.indexOf(phrase);
+    if(at<0 && words.length>1 && words.every(w=>tn.includes(w))) at=tn.indexOf(words[0]);
+    if(at>=0) hits.push('p'+n+': …'+t.replace(/\s+/g,' ').slice(Math.max(0,at-140), at+phrase.length+140).trim()+'…');
+  }
+  return '[Search results for "'+q+'" in the PDF'+(N>upto?' (first '+upto+' pages)':'')+']\n'+(hits.length?hits.join('\n'):'No page contains that. Try other words.');
+}
+function parsePageList(s){
+  const out=[];
+  String(s).split(/[,\s]+/).forEach(part=>{
+    const m=part.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+    if(m){ for(let k=+m[1];k<=+m[2]&&out.length<3;k++) out.push(k); }
+    else if(/^\d+$/.test(part)) out.push(+part);
+  });
+  return [...new Set(out)].filter(n=>n>=1&&n<=pdfDoc.numPages).slice(0,3);
+}
+// Older turns drop their copies of page text / the index (the newest turns keep them) — keeps requests small.
+function compactPdfHistory(hist){
+  const userIdx=hist.map((m,i)=>m.role==='user'?i:-1).filter(i=>i>=0);
+  const keep=new Set(userIdx.slice(-2));
+  userIdx.forEach(i=>{
+    if(keep.has(i) || !Array.isArray(hist[i].content)) return;
+    hist[i].content=hist[i].content.map(b=>{
+      if(b.type!=='text' || typeof b.text!=='string') return b;
+      if(/^\[(I have a PDF open|PDF page |Search results for )/.test(b.text) && b.text.length>400)
+        return {type:'text', text:b.text.split('\n')[0]+' (page text omitted here to save space)'};
+      return b;
+    });
+  });
+}
+// askLLM, but the AI may first ask to view or search pages (up to 3 looks).
+async function askLLMWithPdf(history, system){
+  let reply='';
+  for(let round=0; round<4; round++){
+    compactPdfHistory(history);
+    reply=await askLLM(history, system);
+    if(!pdfOpen()) break;
+    const v=reply.match(/<pdfview>\s*([^<]{1,60}?)\s*<\/pdfview>/i);
+    const sq=reply.match(/<pdfsearch>\s*([^<]{1,200}?)\s*<\/pdfsearch>/i);
+    if((!v && !sq) || round===3) break;
+    const pages=v?parsePageList(v[1]):[];
+    if(!pages.length && !sq) break;
+    history.push({role:'assistant',content:reply.trim()});
+    const blocks=[];
+    if(pages.length){
+      toast('📖 '+aiName()+' is looking at page'+(pages.length>1?'s ':' ')+pages.join(', ')+'…');
+      for(const n of pages) blocks.push(...await pdfPageBlocks(n));
+    }
+    if(sq){ toast('🔎 '+aiName()+' is searching the PDF for “'+sq[1]+'”…'); blocks.push({type:'text',text:await pdfSearch(sq[1])}); }
+    blocks.push({type:'text',text: round===2
+      ? 'That was your last look. Now answer my request above (no more <pdfview>/<pdfsearch>).'
+      : 'Now answer my request above. (You may look again if you really need to.)'});
+    history.push({role:'user',content:blocks});
+    pruneOldImages(history);
+  }
+  return reply.replace(/<pdfview>[\s\S]*?<\/pdfview>|<pdfsearch>[\s\S]*?<\/pdfsearch>/gi,'').trim();
+}
 
 // Open the reader from stored bytes + state (used after a reload and when opening a project)
 async function openReaderFrom(name, bytes, st){
@@ -4008,7 +4163,7 @@ document.getElementById('askbtn').addEventListener('click', async ()=>{
   }
 
   try{
-    const raw=await askLLM(convHistory,
+    const raw=await (hasPdf?askLLMWithPdf:askLLM)(convHistory,
       'You are a brilliant collaborator on a shared handwritten whiteboard. Respond to what you see.\n'+
       (hasPdf?'The user also has a PDF (e.g. a paper) open beside the board; its current page is included. Use it.\n':'')+
       'Rules: plain prose + LaTeX only (no markdown **/#/bullets). $...$ inline, $$...$$ display. 2–5 sentences + equations. Direct, physicist-collaborator tone.'+citeSuffix());
@@ -4331,7 +4486,7 @@ async function sendChat(includeBoard){
   chatlog.appendChild(thk);chatlog.scrollTop=chatlog.scrollHeight;
 
   try{
-    const raw=await askLLM(chatHistory,
+    const raw=await (hasPdf?askLLMWithPdf:askLLM)(chatHistory,
       'You are a thoughtful collaborator on a shared physics/math whiteboard.\n'+
       'Reply in plain prose + LaTeX. Use $...$ inline and $$...$$ for display equations.\n'+
       'No markdown formatting (no **, no #, no bullet lists). Be concise and direct.'+citeSuffix());
@@ -5632,23 +5787,25 @@ async function ask(q){
   const pdfIn=pdfOpen(), boardImg=content.some((b,i)=>b.type==='image' && !(pdfIn && i===0));
   if(boardImg) t+='\n\n('+(pdfIn?'The last image':'The image')+' is the most recent part of our whiteboard, for context.)';
   if(pdfIn) t+='\n\n(The student is reading a PDF beside the board — its current page is included above. Questions like "explain this" are likely about it. '+
-    'In this voice reply, do NOT use a <pdfmarks> line: put PDF marks in a "pdf_marks" array inside your one JSON object, same item format, e.g. {"steps":[...],"pdf_marks":[{"quote":"...","how":"highlight"}]}. While you talk about a marked passage, say what you highlighted.)';
+    'In this voice reply, do NOT use a <pdfmarks> line: put PDF marks in a "pdf_marks" array inside your one JSON object, same item format, e.g. {"steps":[...],"pdf_marks":[{"quote":"...","how":"highlight"}]}. While you talk about a marked passage, say what you highlighted. '+
+    'To turn the reader to a page, add "pdf_goto":12 to the JSON instead of a <pdfgoto> tag. <pdfview>/<pdfsearch> work as described (reply with only that tag, then answer in JSON).)';
   const askedPage = pdfIn ? pdfPageNum : null;
   if(transcript&&transcript.trim()) t+='\n\nEarlier parts of the board, transcribed:\n"""\n'+transcript.trim()+'\n"""';
   content.push({type:'text',text:t});
   convHistory.push({role:'user',content}); pruneOldImages(convHistory);
   const savedMax=maxTokens; maxTokens=Math.max(maxTokens,8000);   // a full lesson script with figures can be long
   let reply;
-  try{ reply=await askLLM(convHistory,TEACHER_PROMPT+citeSuffix()); }
+  try{ reply=await (askedPage!=null?askLLMWithPdf:askLLM)(convHistory,TEACHER_PROMPT+citeSuffix()); }
   catch(err){ convHistory.pop(); if(!tok.dead){ setState('idle'); caption('Error: '+err.message,'teacher'); } return; }
   finally{ maxTokens=savedMax; }
   if(tok.dead){ convHistory.pop(); return; }
-  let lessonMarks=[];
+  let lessonMarks=[], lessonGoto=null;
   if(askedPage!=null){
     const jj=parseJSONObj(extractPdfMarks(reply).clean);
     if(jj && Array.isArray(jj.pdf_marks)) lessonMarks=jj.pdf_marks;
+    if(jj && jj.pdf_goto!=null) lessonGoto=Number(jj.pdf_goto)||null;
   }
-  const pmv = askedPage!=null ? await handlePdfMarks(reply, askedPage, lessonMarks) : {text:reply, note:''};
+  const pmv = askedPage!=null ? await handlePdfMarks(reply, askedPage, lessonMarks, lessonGoto) : {text:reply, note:''};
   reply = pmv.text;
   const lesson=parseLesson(reply);
   if(lesson.raw){
