@@ -3,9 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Scribo 1.4.2 — handwritten AI whiteboard</title>
+<title>Scribo 1.5.0 — handwritten AI whiteboard</title>
 <!--
   Scribo — version history
+  1.5.0  Model lists updated (Dec 8 2026): Gemini 4 Hydrogen/Neon/Carbon (4 Argon is deprecated, moves to Carbon);
+         Gemma 4 E4B/31B for Ollama; unconfirmed Claude Sonnet 5 / Opus 5 IDs move to 5.5. New 'Check for newer
+         models' button asks the provider for the live list and adds new models to the menu.
+  1.4.3  Scroll the whiteboard left/right; it grows to the right when you write near the edge.
+         Fix: opening the PDF reader shrank the board and cut off anything on its right side.
   1.4.2  Fix: in 📖 read PDF mode the AI couldn't see the paper. Ask AI, chat and voice now send the PDF
          page you're reading (image + its text) along with the board; a select→Ask on the PDF is
          remembered in the chat thread for follow-ups.
@@ -29,7 +34,7 @@
   1.0.0  Original release (handwritten board, multi-provider AI, pages, PDF, verify, cite, export).
   Project file format (.scribo) is unchanged at version 1 — old projects open as before.
 -->
-<script>window.SCRIBO_VERSION='1.4.2';</script>
+<script>window.SCRIBO_VERSION='1.5.0';</script>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <script>
@@ -254,9 +259,9 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
 
 /* ── Canvas area ── */
 #canvaswrap{flex:1;position:relative;overflow:hidden}
-#scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden}
+#scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:auto}
 #paper{
-  position:relative;width:100%;min-height:100%;
+  position:relative;width:100%;min-width:100%;min-height:100%;
   background-image:
     linear-gradient(var(--margin-line) 1px,transparent 1px),
     repeating-linear-gradient(transparent,transparent calc(var(--line-gap) - 1px),var(--rule) calc(var(--line-gap) - 1px),var(--rule) var(--line-gap));
@@ -729,7 +734,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
       </button>
       <button class="provbtn" data-p="gemini">
         Gemini (Google)
-        <span class="mtag">Generous free tier</span>
+        <span class="mtag">Free tier (4 Hydrogen)</span>
       </button>
       <button class="provbtn" data-p="deepseek">
         DeepSeek
@@ -777,7 +782,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
     <div class="mgrid" id="claudemodels">
       <button class="mbtn on" data-m="claude-sonnet-5-5">
         Sonnet 5.5 ✦
-        <span class="mtag">Recommended · fast + smart · vision + LaTeX</span>
+        <span class="mtag">Recommended · fast + smart · $2/$10</span>
       </button>
       <button class="mbtn" data-m="claude-haiku-5-5">
         Haiku 5.5
@@ -785,83 +790,81 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
       </button>
       <button class="mbtn" data-m="claude-opus-5-5">
         Opus 5.5
-        <span class="mtag">Deep reasoning · hard problems</span>
+        <span class="mtag">Deep reasoning · hard problems · $4/$20</span>
       </button>
       <button class="mbtn" data-m="claude-fable-5-2">
         Fable 5.2
-        <span class="mtag">Frontier · most capable · priciest</span>
-      </button>
-      <button class="mbtn" data-m="claude-sonnet-5">
-        Sonnet 5
-        <span class="mtag">Previous gen · still active</span>
-      </button>
-      <button class="mbtn" data-m="claude-opus-5">
-        Opus 5
-        <span class="mtag">Previous-gen Opus</span>
+        <span class="mtag">Frontier · most capable · $8/$40</span>
       </button>
     </div>
     <div class="mgrid" id="geminimodels" style="display:none">
-      <button class="gmbtn on" data-m="gemini-3.8-flash">
-        Gemini 3.8 Flash ✦
-        <span class="mtag">Newest Flash · vision · recommended</span>
+      <button class="gmbtn on" data-m="gemini-4-hydrogen">
+        Gemini 4 Hydrogen ✦
+        <span class="mtag">Default · fast · free tier · vision</span>
       </button>
-      <button class="gmbtn" data-m="gemini-4-argon">
-        Gemini 4 Argon
-        <span class="mtag">Newest generation · stable</span>
+      <button class="gmbtn" data-m="gemini-4-neon">
+        Gemini 4 Neon
+        <span class="mtag">Frontier · fast · no free tier</span>
       </button>
-      <button class="gmbtn" data-m="gemini-3.1-pro-preview">
-        Gemini 3.1 Pro
-        <span class="mtag">Strong reasoning · preview</span>
+      <button class="gmbtn" data-m="gemini-4-carbon">
+        Gemini 4 Carbon
+        <span class="mtag">Strongest reasoning · priciest</span>
       </button>
-      <button class="gmbtn" data-m="gemini-3.6-flash">
-        Gemini 3.6 Flash
-        <span class="mtag">Previous Flash · balanced</span>
+      <button class="gmbtn" data-m="gemini-3.8-flash">
+        Gemini 3.8 Flash
+        <span class="mtag">Previous Flash · cheaper</span>
       </button>
       <button class="gmbtn" data-m="gemini-3.5-flash-lite">
         Gemini 3.5 Flash-Lite
         <span class="mtag">Cheapest · fastest</span>
       </button>
-      <button class="gmbtn" data-m="gemini-3.1-flash-lite">
-        Gemini 3.1 Flash-Lite
-        <span class="mtag">Low cost · stable</span>
-      </button>
     </div>
     <div class="mgrid" id="deepseekmodels" style="display:none">
       <button class="dsbtn on" data-m="deepseek-flash">
         DeepSeek Flash ✦
-        <span class="mtag">V4.1 · reads the board · cheap · 1M ctx</span>
+        <span class="mtag">V4.1 · reads the board · cheapest · 1M ctx</span>
       </button>
       <button class="dsbtn" data-m="deepseek-v4-pro">
         DeepSeek V4 Pro
-        <span class="mtag">Stronger reasoning · text only</span>
+        <span class="mtag">Stronger reasoning · text only (no images)</span>
       </button>
     </div>
     <div class="mgrid" id="localmodels" style="display:none">
       <button class="lmbtn on" data-m="qwen3-vl:8b">
         Qwen3-VL 8B ✦
-        <span class="mtag">Best all-rounder · ~12 GB GPU</span>
+        <span class="mtag">Best at handwriting/OCR · ~8 GB</span>
       </button>
-      <button class="lmbtn" data-m="qwen3-vl:4b">
-        Qwen3-VL 4B
-        <span class="mtag">Lighter · fits 8 GB</span>
-      </button>
-      <button class="lmbtn" data-m="qwen3.8:27b">
-        Qwen 3.8 27B
-        <span class="mtag">Newest · strongest · 24 GB GPU</span>
+      <button class="lmbtn" data-m="gemma4:e4b">
+        Gemma 4 E4B
+        <span class="mtag">Light · fits 8 GB · vision</span>
       </button>
       <button class="lmbtn" data-m="gemma4:12b">
         Gemma 4 12B
-        <span class="mtag">Good on documents + OCR</span>
+        <span class="mtag">Good on documents · ~10 GB</span>
+      </button>
+      <button class="lmbtn" data-m="qwen3.8:27b">
+        Qwen 3.8 27B
+        <span class="mtag">Newest Qwen · strongest · 24 GB</span>
+      </button>
+      <button class="lmbtn" data-m="gemma4:31b">
+        Gemma 4 31B
+        <span class="mtag">Strongest Gemma · 24 GB</span>
       </button>
       <button class="lmbtn" data-m="qwen3-vl:32b">
         Qwen3-VL 32B
-        <span class="mtag">Stronger · needs big GPU</span>
+        <span class="mtag">Big vision model · 24 GB+</span>
+      </button>
+      <button class="lmbtn" data-m="qwen3-vl:4b">
+        Qwen3-VL 4B
+        <span class="mtag">Smallest · ~4 GB</span>
       </button>
       <button class="lmbtn" data-m="deepseek-ocr">
         DeepSeek-OCR
         <span class="mtag">Transcribes only · no reasoning</span>
       </button>
     </div>
+    <button id="refreshmodels" style="background:var(--toolbar);border:2px solid var(--rule);border-radius:8px;padding:4px 12px;font-family:'Caveat',cursive;font-size:15px;cursor:pointer;color:#1a3e7a;margin:-8px 0 4px">↻ Check for newer models</button>
+    <p id="refreshstatus" style="font-family:'Patrick Hand',cursive;font-size:12px;color:#9a7060;margin:0 0 16px;line-height:1.45">Asks the provider which models your key can use; new ones appear in the toolbar model menu.</p>
 
     <label class="flabel" style="margin-bottom:4px">
       Max reply length — <span id="tokval">4096</span> tokens
@@ -924,7 +927,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
   <div class="mbox" id="aboutbox">
     <h2>ⓘ About</h2>
     <p style="font-family:'Caveat',cursive;font-size:22px;color:#2a1a0a;margin-bottom:6px;line-height:1.4">
-      <b>Scribo</b> <span style="font-family:'Patrick Hand',cursive;font-size:14px;color:#7a2a5a;background:#f3e4ee;border:1px solid #dcc0d2;border-radius:6px;padding:1px 7px;vertical-align:middle">v1.4.2 · 🎙 Voice · ✍ Together</span>
+      <b>Scribo</b> <span style="font-family:'Patrick Hand',cursive;font-size:14px;color:#7a2a5a;background:#f3e4ee;border:1px solid #dcc0d2;border-radius:6px;padding:1px 7px;vertical-align:middle">v1.5 · 🎙 Voice · ✍ Together</span>
     </p>
     <p style="font-family:'Patrick Hand',cursive;font-size:15px;color:#5a4030;margin-bottom:4px;line-height:1.5">
       A handwritten conversation with and made with AI — draw, ask,
@@ -963,7 +966,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
     <h2>❔ How to use Scribo</h2>
     <div id="helpbody">
       <p class="hsec">✍️ Writing &amp; drawing</p>
-      <p>Pick an ink colour and thickness, then draw on the board with a stylus, finger, or mouse. The <b>⬜ erase</b> tool rubs out strokes. The board grows downward as you fill it. In <b>⚙ Settings → Board appearance</b> you can change the line spacing or hide the ruled / margin lines.</p>
+      <p>Pick an ink colour and thickness, then draw on the board with a stylus, finger, or mouse. The <b>⬜ erase</b> tool rubs out strokes. The board grows downward as you fill it, and to the right when you write near its right edge — scroll sideways (trackpad, Shift+wheel or the scrollbar) to move around. In <b>⚙ Settings → Board appearance</b> you can change the line spacing or hide the ruled / margin lines.</p>
 
       <p class="hsec">🆎 Typed text &amp; equations</p>
       <p>Click <b>🆎 text</b>, then click where you want text. A floating bar lets you choose font, size and colour. Tick <b>parse LaTeX</b> to render maths — type <code>$E=mc^2$</code> for inline or <code>$$…$$</code> for a centred equation. <b>Double-click</b> a LaTeX text block later to edit it.</p>
@@ -1002,7 +1005,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
       <p>Each tab is a separate page with its own drawing <i>and</i> its own conversation. Use <b>＋ page</b> / <b>🗑 page</b> to add or remove them.</p>
 
       <p class="hsec">🤖 Choosing the AI</p>
-      <p>The toolbar dropdown switches model on the fly. In <b>⚙ Settings</b> you choose a provider — Claude, Gemini, DeepSeek, or Local (Ollama) — and add one or more API keys per provider. If a key hits a limit, Scribo auto-switches to your next key for that provider. The <b>Max reply length</b> slider controls how long answers can be. Turn on <b>🔍 Verify answers</b> to have a second model (your choice) independently check each answer — its verdict appears in a green 🔍 block below the reply.</p>
+      <p>The toolbar dropdown switches model on the fly. In <b>⚙ Settings</b> you choose a provider — Claude, Gemini, DeepSeek, or Local (Ollama) — and add one or more API keys per provider. If a key hits a limit, Scribo auto-switches to your next key for that provider. <b>↻ Check for newer models</b> (under the model buttons) asks the provider which models your key can use and adds any new ones to the toolbar menu. The <b>Max reply length</b> slider controls how long answers can be. Turn on <b>🔍 Verify answers</b> to have a second model (your choice) independently check each answer — its verdict appears in a green 🔍 block below the reply.</p>
 
       <p class="hsec">🖥 Local models (free, private)</p>
       <p>Install <a href="https://ollama.com" target="_blank">Ollama</a>, run <code>ollama pull qwen3-vl:8b</code>, then choose <b>Local (Ollama)</b> in Settings. Nothing leaves your computer. If connection fails, start it with <code>OLLAMA_ORIGINS=* ollama serve</code>.</p>
@@ -1161,15 +1164,23 @@ const RETIRED_MODELS = {
   'claude-sonnet-4-6'        : 'claude-sonnet-5-5',
   'claude-haiku-4-5-20251001': 'claude-haiku-5-5',
   'claude-fable-5-1'         : 'claude-fable-5-2',
+  // v1.5: unconfirmed IDs dropped from the list -> same tier, newest
+  'claude-sonnet-5'          : 'claude-sonnet-5-5',
+  'claude-opus-5'            : 'claude-opus-5-5',
   // Google — shut down, legacy, or dropped from the list
-  'gemini-3-pro'             : 'gemini-3.1-pro-preview',
-  'gemini-3-pro-preview'     : 'gemini-3.1-pro-preview',
-  'gemini-3.5-flash'         : 'gemini-3.6-flash',
+  'gemini-4-argon'           : 'gemini-4-carbon',        // deprecated; Google reroutes it Dec 15, 2026
+  'gemini-3.1-pro-preview'   : 'gemini-4-neon',
+  'gemini-3.1-flash-lite'    : 'gemini-3.5-flash-lite',  // shuts down May 7, 2027
+  'gemini-3.6-flash'         : 'gemini-3.8-flash',
+  'gemini-3.7-flash'         : 'gemini-3.8-flash',
+  'gemini-3-pro'             : 'gemini-4-neon',
+  'gemini-3-pro-preview'     : 'gemini-4-neon',
+  'gemini-3.5-flash'         : 'gemini-3.8-flash',
   'gemini-3.1-flash-lite-preview':'gemini-3.1-flash-lite',
   'gemini-2.0-flash'         : 'gemini-3.5-flash-lite',
   'gemini-2.0-flash-lite'    : 'gemini-3.5-flash-lite',
-  'gemini-2.5-pro'           : 'gemini-3.1-pro-preview',
-  'gemini-2.5-flash'         : 'gemini-3.8-flash',
+  'gemini-2.5-pro'           : 'gemini-3.8-flash',
+  'gemini-2.5-flash'         : 'gemini-3.5-flash-lite',
   'gemini-2.5-flash-lite'    : 'gemini-3.5-flash-lite',
   'gemini-3-flash-preview'   : 'gemini-3.8-flash',
   // DeepSeek — line-up renamed to deepseek-flash / deepseek-v4-pro
@@ -1185,7 +1196,7 @@ function liveModel(id, fallback){
 
 let models = {
   claude:   liveModel(localStorage.getItem('wb_model_claude'),   'claude-sonnet-5-5'),
-  gemini:   liveModel(localStorage.getItem('wb_model_gemini'),   'gemini-3.8-flash'),
+  gemini:   liveModel(localStorage.getItem('wb_model_gemini'),   'gemini-4-hydrogen'),
   deepseek: liveModel(localStorage.getItem('wb_model_deepseek'), 'deepseek-flash'),
   local:    localStorage.getItem('wb_model_local') || 'qwen3-vl:8b'
 };
@@ -1212,7 +1223,7 @@ if(checker.includes('|')){
 // Ensure the checker always has a sensible default (a model different from the solver).
 function ensureChecker(){
   if(checker) return;
-  checker = provider==='claude' ? 'gemini|gemini-3.8-flash' : 'claude|claude-sonnet-5-5';
+  checker = provider==='claude' ? 'gemini|gemini-4-hydrogen' : 'claude|claude-sonnet-5-5';
 }
 ensureChecker();
 // Show/hide the toolbar "🔍 verify" badge to reflect verify mode.
@@ -1420,16 +1431,13 @@ const MODEL_CATALOG = {
     ['claude-haiku-5-5','Haiku 5.5'],
     ['claude-opus-5-5','Opus 5.5'],
     ['claude-fable-5-2','Fable 5.2'],
-    ['claude-sonnet-5','Sonnet 5'],
-    ['claude-opus-5','Opus 5'],
   ]},
   gemini: { name:'Gemini', items:[
+    ['gemini-4-hydrogen','Gemini 4 Hydrogen'],
+    ['gemini-4-neon','Gemini 4 Neon'],
+    ['gemini-4-carbon','Gemini 4 Carbon'],
     ['gemini-3.8-flash','Gemini 3.8 Flash'],
-    ['gemini-4-argon','Gemini 4 Argon'],
-    ['gemini-3.1-pro-preview','Gemini 3.1 Pro'],
-    ['gemini-3.6-flash','Gemini 3.6 Flash'],
     ['gemini-3.5-flash-lite','Gemini 3.5 Flash-Lite'],
-    ['gemini-3.1-flash-lite','Gemini 3.1 Flash-Lite'],
   ]},
   deepseek: { name:'DeepSeek', items:[
     ['deepseek-flash','DeepSeek Flash (V4.1)'],
@@ -1437,13 +1445,53 @@ const MODEL_CATALOG = {
   ]},
   local: { name:'Local (Ollama)', items:[
     ['qwen3-vl:8b','Qwen3-VL 8B'],
-    ['qwen3-vl:4b','Qwen3-VL 4B'],
-    ['qwen3.8:27b','Qwen 3.8 27B'],
+    ['gemma4:e4b','Gemma 4 E4B'],
     ['gemma4:12b','Gemma 4 12B'],
+    ['qwen3.8:27b','Qwen 3.8 27B'],
+    ['gemma4:31b','Gemma 4 31B'],
     ['qwen3-vl:32b','Qwen3-VL 32B'],
+    ['qwen3-vl:4b','Qwen3-VL 4B'],
     ['deepseek-ocr','DeepSeek-OCR (transcribe)'],
   ]},
 };
+// v1.5: models found with "Check for newer models" are added to the menus.
+const BASE_IDS = {};
+Object.keys(MODEL_CATALOG).forEach(p=>{ BASE_IDS[p]=new Set(MODEL_CATALOG[p].items.map(([id])=>id)); });
+function applyExtraModels(prov){
+  let extra=[]; try{ extra=JSON.parse(localStorage.getItem('wb_extra_models_'+prov)||'[]'); }catch(e){}
+  const base=MODEL_CATALOG[prov].items.filter(([id])=>BASE_IDS[prov].has(id));
+  MODEL_CATALOG[prov].items = base.concat(extra.filter(x=>Array.isArray(x)&&x[0]&&!BASE_IDS[prov].has(x[0])&&!RETIRED_MODELS[x[0]]));
+}
+Object.keys(MODEL_CATALOG).forEach(applyExtraModels);
+
+// Ask the provider which models this key can use (list endpoints, no tokens spent).
+async function fetchProviderModels(prov){
+  const k=activeKey(prov);
+  if(prov!=='local' && !k) throw new Error('add a '+MODEL_CATALOG[prov].name+' key first');
+  let r, d;
+  if(prov==='claude'){
+    r=await fetch('https://api.anthropic.com/v1/models?limit=100',{headers:{'x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}});
+    d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error?.message||('HTTP '+r.status));
+    return (d.data||[]).map(m=>[m.id, m.display_name||m.id]).filter(([id])=>/^claude-/.test(id));
+  }
+  if(prov==='gemini'){
+    r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':k}});
+    d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error?.message||('HTTP '+r.status));
+    return (d.models||[])
+      .filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent'))
+      .map(m=>[String(m.name||'').replace(/^models\//,''), m.displayName||m.name])
+      .filter(([id])=>/^gemini-/.test(id) && !/tts|image|live|embed|banana|omni|audio|robotics|computer-use/i.test(id));
+  }
+  if(prov==='deepseek'){
+    r=await fetch('https://api.deepseek.com/models',{headers:{'Authorization':'Bearer '+k}});
+    d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error?.message||('HTTP '+r.status));
+    return (d.data||[]).map(m=>[m.id, m.id]);
+  }
+  r=await fetch((ollamaURL||'http://localhost:11434').replace(/\/$/,'')+'/api/tags');
+  if(!r.ok) throw new Error('cannot reach Ollama');
+  d=await r.json();
+  return (d.models||[]).map(m=>[m.name, m.name+' (installed)']);
+}
 
 const modelpick = document.getElementById('modelpick');
 
@@ -1498,7 +1546,7 @@ function buildCheckerPick(){
   });
   // default the checker to a different provider than the solver if unset
   if(!checker){
-    const other = provider==='claude' ? 'gemini|gemini-3.8-flash' : 'claude|claude-sonnet-5-5';
+    const other = provider==='claude' ? 'gemini|gemini-4-hydrogen' : 'claude|claude-sonnet-5-5';
     checker = other;
   }
   sel.value = checker;
@@ -1627,6 +1675,26 @@ document.getElementById('ollamatest').addEventListener('click', async ()=>{
   }
 });
 
+document.getElementById('refreshmodels').addEventListener('click', async ()=>{
+  const st=document.getElementById('refreshstatus'), prov=provider;
+  if(prov==='local') ollamaURL=(document.getElementById('ollamaurl').value.trim()||ollamaURL).replace(/\/$/,'');
+  st.style.color='#7a6050'; st.textContent='Asking '+MODEL_CATALOG[prov].name+'…';
+  try{
+    const list=await fetchProviderModels(prov);
+    const have=new Set(list.map(([id])=>id));
+    const extra=list.filter(([id])=>!BASE_IDS[prov].has(id) && !RETIRED_MODELS[id]);
+    localStorage.setItem('wb_extra_models_'+prov, JSON.stringify(extra));
+    applyExtraModels(prov); buildModelPick(); buildCheckerPick();
+    const missing=prov==='local' ? [] : [...BASE_IDS[prov]].filter(id=>!have.has(id));
+    st.style.color='#1a5a2a';
+    st.textContent='✓ '+list.length+' model(s) available'+
+      (extra.length?' — added to the toolbar menu: '+extra.slice(0,6).map(x=>x[0]).join(', ')+(extra.length>6?' …':''):' — the list is up to date')+
+      (missing.length?' · not available to this key: '+missing.join(', '):'');
+  }catch(e){
+    st.style.color='#9a3030'; st.textContent='✗ Could not get the list: '+e.message;
+  }
+});
+
 document.getElementById('settingssave').addEventListener('click', () => {
   // if there's an un-added key typed in the box, add it on save
   if(provider!=='local' && apikeyinput.value.trim()) addKey();
@@ -1695,8 +1763,11 @@ const MIN_EXTRA = 500;
 let restoring=false;
 function fitCanvas() {
   if(restoring) return;
-  const w = paper.offsetWidth;
+  // v1.4.3: the board never gets narrower (opening the PDF reader used to cut
+  // off its right side); if it's wider than the window you scroll sideways.
+  const w = Math.max(canvas.width>300 ? canvas.width : 0, scroll.clientWidth||paper.offsetWidth);
   const h = Math.max(paper.offsetHeight, scroll.clientHeight + MIN_EXTRA);
+  syncPaperWidth(w);
   if (canvas.width===w && canvas.height===h) return;
   const tmp=document.createElement('canvas');
   tmp.width=canvas.width; tmp.height=canvas.height;
@@ -1706,6 +1777,26 @@ function fitCanvas() {
   ctx.drawImage(tmp,0,0);
   const lc=document.getElementById('lassocanvas');
   if(lc){ lc.width=w; lc.height=h; }
+}
+// v1.4.3: keep #paper exactly as wide as the board, so overlays and the
+// ruled lines line up and the scroll area covers the whole board.
+function syncPaperWidth(w){
+  w = w || canvas.width;
+  paper.style.width = (w > scroll.clientWidth+1) ? w+'px' : '';
+}
+// width of the board that's visible when scrolled fully left (where AI text goes)
+function viewW(){ return Math.max(320, Math.min(canvas.width, scroll.clientWidth||canvas.width)); }
+// grow the board to the right when you write near its right edge
+function growWidthIfNeeded(x){
+  if(x < canvas.width - 60) return;
+  const tmp=document.createElement('canvas'); tmp.width=canvas.width; tmp.height=canvas.height;
+  tmp.getContext('2d').drawImage(canvas,0,0);
+  const sc=ctx.strokeStyle, lw=ctx.lineWidth, gco=ctx.globalCompositeOperation;
+  canvas.width = canvas.width + 400;
+  ctx.drawImage(tmp,0,0);
+  ctx.strokeStyle=sc; ctx.lineWidth=lw; ctx.globalCompositeOperation=gco;
+  syncPaperWidth();
+  const lc=document.getElementById('lassocanvas'); if(lc){ lc.width=canvas.width; lc.height=canvas.height; }
 }
 fitCanvas();
 new ResizeObserver(fitCanvas).observe(scroll);
@@ -2605,7 +2696,7 @@ document.getElementById('pdffile').addEventListener('change',async e=>{
         const keep=document.createElement('canvas');
         keep.width=canvas.width||boardW; keep.height=canvas.height||need;
         if(canvas.width && canvas.height) keep.getContext('2d').drawImage(canvas,0,0);
-        if(canvas.width < boardW) canvas.width = boardW;
+        if(canvas.width < boardW){ canvas.width = boardW; syncPaperWidth(); }
         canvas.height=Math.max(need, canvas.height);
         paper.style.minHeight=canvas.height+'px';
         ctx.drawImage(keep,0,0);
@@ -2939,7 +3030,7 @@ canvas.addEventListener('mousemove',e=>{
   const sz=tool==='eraser'?32:penSize*6+6;
   cr.style.cssText=`display:block;left:${e.clientX}px;top:${e.clientY}px;width:${sz}px;height:${sz}px;`;
   if(!drawing)return;
-  const p=getPos(e); doStroke(p.x,p.y);
+  const p=getPos(e); growWidthIfNeeded(p.x); doStroke(p.x,p.y);
   if(p.y>maxY){maxY=p.y;growIfNeeded();}
 });
 canvas.addEventListener('mouseup',e=>{
@@ -2998,7 +3089,7 @@ canvas.addEventListener('touchmove',e=>{
     if(shapeFirst){ const p=getPos(e); shapeMoved=true; previewShape(shapeFirst,p,false); }
     return;
   }
-  e.preventDefault();if(!drawing)return;const p=getPos(e);doStroke(p.x,p.y);if(p.y>maxY){maxY=p.y;growIfNeeded();}
+  e.preventDefault();if(!drawing)return;const p=getPos(e);growWidthIfNeeded(p.x);doStroke(p.x,p.y);if(p.y>maxY){maxY=p.y;growIfNeeded();}
 },{passive:false});
 canvas.addEventListener('touchend',e=>{
   if(tool==='select'){
@@ -3089,6 +3180,7 @@ function snapshotCurrent(){
   if(!p) return;
   p.img = canvas.toDataURL('image/png');
   p.height = canvas.height;
+  p.width = canvas.width;
   p.blocks = Array.from(document.querySelectorAll('.claude-block')).map(b=>({
     top: b.style.top, html: b.innerHTML, src: b.dataset.src||''
   }));
@@ -3113,7 +3205,9 @@ function restorePage(idx){
   chatlog.innerHTML = '';
   // resize canvas
   const h = Math.max(p.height || scroll.clientHeight + MIN_EXTRA, scroll.clientHeight + MIN_EXTRA);
-  canvas.width = paper.offsetWidth;
+  canvas.width = Math.max(p.width||0, scroll.clientWidth||paper.offsetWidth);
+  syncPaperWidth();
+  scroll.scrollLeft = 0;
   canvas.height = h;
   paper.style.minHeight = h + 'px';
   ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -3761,6 +3855,7 @@ function placeBoardReply(text, opts){
   block.className='claude-block';
   block.style.top=topY+'px';
   block.style.visibility='hidden';
+  block.style.maxWidth=(viewW()-96)+'px';
   const td=document.createElement('div');
   td.className='claude-text';
   if(opts.checkStyle) td.style.color='#2a6a3a';
@@ -3797,8 +3892,8 @@ function placeBoardReply(text, opts){
       ctx.save();
       ctx.globalAlpha=0.15; ctx.fillStyle=tint;
       ctx.beginPath();
-      if(ctx.roundRect){ ctx.roundRect(74, boxTop, canvas.width-90, boxH, 10); }
-      else { ctx.rect(74, boxTop, canvas.width-90, boxH); }
+      if(ctx.roundRect){ ctx.roundRect(74, boxTop, viewW()-90, boxH, 10); }
+      else { ctx.rect(74, boxTop, viewW()-90, boxH); }
       ctx.fill();
       ctx.globalAlpha=1;
       ctx.font='bold 15px "Patrick Hand",cursive'; ctx.fillStyle=labelColor;
@@ -3809,7 +3904,7 @@ function placeBoardReply(text, opts){
       if(slot){ maxY = Math.max(maxY, boxTop+boxH+40); }
       else { boardNextY = boxTop + boxH + 40; maxY = Math.max(maxY, boardNextY); }
       if(SP) SP.setFocus(slot ? boxTop+boxH : null);   // a verification goes right under it
-      scroll.scrollTo({top:block.offsetTop-40, behavior:'smooth'});
+      scroll.scrollTo({top:block.offsetTop-40, left:0, behavior:'smooth'});
       scheduleAutosave();
       resolve();
     };
@@ -4332,7 +4427,7 @@ const undoBtn = document.getElementById('undobtn');
 function snapshotBoard(){
   return {
     img: canvas.toDataURL('image/png'),
-    h: canvas.height,
+    h: canvas.height, w: canvas.width,
     blocks: Array.from(document.querySelectorAll('.claude-block')).map(b=>({top:b.style.top, src:b.dataset.src||'', html:b.innerHTML})),
     textBlocks: Array.from(document.querySelectorAll('.text-block')).map(b=>b.outerHTML),
     imgBlocks: Array.from(document.querySelectorAll('.img-block')).map(b=>{const c=b.cloneNode(true);c.classList.remove('sel');return c.outerHTML;})
@@ -4353,6 +4448,7 @@ function doUndo(){
   // clear overlays
   document.querySelectorAll('.claude-block, .text-block, .img-block').forEach(e=>e.remove());
   // restore canvas
+  if(s.w && s.w!==canvas.width){ canvas.width = s.w; syncPaperWidth(); }
   canvas.height = s.h; paper.style.minHeight = s.h+'px';
   if(typeof fitLasso==='function') fitLasso();
   const im=new Image();
@@ -4879,7 +4975,7 @@ function wrapPlain(text,px,width){
   ctx.restore();
   return {lines:out,widths};
 }
-function newFlow(row,x0,limit){ return {row:Math.max(1,row), x0:Math.max(70,x0), maxX:canvas.width-28, lines:[], limit:limit==null?Infinity:limit}; }
+function newFlow(row,x0,limit){ return {row:Math.max(1,row), x0:Math.max(70,x0), maxX:viewW()-28, lines:[], limit:limit==null?Infinity:limit}; }
 // Make sure rows F.row … F.row+rows (+1 blank) are free; if content below is in the way,
 // push it down by whole ruled rows (like inserting lines in a notebook).
 function reserve(F,rows){
@@ -5267,7 +5363,7 @@ async function perform(lesson,tok){
   reserve(F,3);
   ctx.save(); ctx.font='bold 14px "Patrick Hand",cursive'; ctx.fillStyle='#7a2a5a';
   ctx.fillText('🎙 ✦ '+aiLabel()+'  ·  voice',80,rowTop(F.row)-g*0.22); ctx.restore();
-  scroll.scrollTo({top:Math.max(0,rowTop(F.row)-120),behavior:'smooth'});
+  scroll.scrollTo({top:Math.max(0,rowTop(F.row)-120),left:0,behavior:'smooth'});
   for(const st of lesson.steps){
     if(tok.dead) break;
     const say=speakable(st.say); caption(say,'teacher');
