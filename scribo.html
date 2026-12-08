@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Scribo 1.5.1 — handwritten AI whiteboard</title>
+<title>Scribo 1.6.0 — handwritten AI whiteboard</title>
 <!--
   Scribo — version history
+  1.6.0  The AI can mark the PDF in the reader: it highlights, underlines, boxes or circles the passages it
+         talks about (with short notes), from Ask AI, chat, voice and select-Ask. Marks are saved with the page;
+         '↶ marks' removes the last set.
   1.5.1  Fix: reloading lost the PDF reader. The open PDF, its page, zoom and your annotations now come back
          after a reload (kept in the browser's IndexedDB; ✕ close forgets it). Fix: flipping pages quickly
          could erase a page's annotations.
@@ -37,7 +40,7 @@
   1.0.0  Original release (handwritten board, multi-provider AI, pages, PDF, verify, cite, export).
   Project file format (.scribo) is unchanged at version 1 — old projects open as before.
 -->
-<script>window.SCRIBO_VERSION='1.5.1';</script>
+<script>window.SCRIBO_VERSION='1.6.0';</script>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <script>
@@ -610,6 +613,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
       <button id="pdfzoomout" title="Zoom out">−</button>
       <button id="pdfzoomin" title="Zoom in">＋</button>
       <span class="pdfsep"></span>
+      <button id="pdfundomarks" title="Remove the AI's last marks on this page" style="display:none">↶ marks</button>
       <button id="pdfsavepage" title="Save this page with annotations (PNG)">⬇ page</button>
       <button id="pdfclose" title="Close the PDF reader">✕ close</button>
     </div>
@@ -930,7 +934,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
   <div class="mbox" id="aboutbox">
     <h2>ⓘ About</h2>
     <p style="font-family:'Caveat',cursive;font-size:22px;color:#2a1a0a;margin-bottom:6px;line-height:1.4">
-      <b>Scribo</b> <span style="font-family:'Patrick Hand',cursive;font-size:14px;color:#7a2a5a;background:#f3e4ee;border:1px solid #dcc0d2;border-radius:6px;padding:1px 7px;vertical-align:middle">v1.5.1 · 🎙 Voice · ✍ Together</span>
+      <b>Scribo</b> <span style="font-family:'Patrick Hand',cursive;font-size:14px;color:#7a2a5a;background:#f3e4ee;border:1px solid #dcc0d2;border-radius:6px;padding:1px 7px;vertical-align:middle">v1.6 · 🎙 Voice · ✍ Together</span>
     </p>
     <p style="font-family:'Patrick Hand',cursive;font-size:15px;color:#5a4030;margin-bottom:4px;line-height:1.5">
       A handwritten conversation with and made with AI — draw, ask,
@@ -993,7 +997,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
       <p>In voice mode you can say: <i>"close voice mode"</i>, <i>"that's all, thanks"</i> or <i>"goodbye"</i> to close it · <i>"let's write together"</i> to start writing together · <i>"check my work"</i> or <i>"just give me hints"</i> for those roles · <i>"stop together"</i> to end it.</p>
 
       <p class="hsec">📑 PDF annotation</p>
-      <p><b>📑 PDF</b> loads a PDF onto the board (all pages stacked) to draw on and export. <b>📖 read PDF</b> opens the <b>paged reader</b> instead: a large document opens page-by-page in a pane beside your board, so even huge files stay light. Use <b>‹ ›</b> or the page box to navigate, <b>＋ −</b> to zoom, draw right on the page (annotations are kept per page as you flip), <b>🔲 select</b> a region and <b>✉ Ask</b> the AI about it, and <b>⬇ page</b> to save the current page with your annotations as an image. If you reload or reopen Scribo, the reader comes back with the same PDF, page and annotations; <b>✕ close</b> forgets it. While the reader is open, <b>✉ Ask AI</b>, the <b>💬 chat</b> and <b>🎙 Voice</b> also send the page you're on (with your annotations and its text), so you can just ask “explain this paragraph” or “check my derivation against eq. 3”.</p>
+      <p><b>📑 PDF</b> loads a PDF onto the board (all pages stacked) to draw on and export. <b>📖 read PDF</b> opens the <b>paged reader</b> instead: a large document opens page-by-page in a pane beside your board, so even huge files stay light. Use <b>‹ ›</b> or the page box to navigate, <b>＋ −</b> to zoom, draw right on the page (annotations are kept per page as you flip), <b>🔲 select</b> a region and <b>✉ Ask</b> the AI about it, and <b>⬇ page</b> to save the current page with your annotations as an image. The AI can also <b>mark the PDF</b>: when it talks about a passage it highlights, underlines, boxes or circles it right on the page (sometimes with a short red note) — just ask, e.g. “highlight the main assumptions”. Marks are part of your annotations (the eraser removes them), and <b>↶ marks</b> takes away the AI’s last set. If you reload or reopen Scribo, the reader comes back with the same PDF, page and annotations; <b>✕ close</b> forgets it. While the reader is open, <b>✉ Ask AI</b>, the <b>💬 chat</b> and <b>🎙 Voice</b> also send the page you're on (with your annotations and its text), so you can just ask “explain this paragraph” or “check my derivation against eq. 3”.</p>
 
       <p class="hsec">📚 Citing sources</p>
       <p>In <b>⚙ Settings</b>, turn on <b>📚 Cite sources for technical results</b> and the AI will name theorems/results and point to references (original papers, Wikipedia, nLab, etc.). References come from the model's training, so verify them — they're leads, not citations of record.</p>
@@ -2767,7 +2771,7 @@ async function pdfContextBlocks(){
   blocks.push({type:'text',text:
     '[I have a PDF open in the reader beside the board: "'+pdfName+'", page '+pdfPageNum+' of '+pdfDoc.numPages+'. '+
     (blocks.length?'The first image is that page, with my handwritten annotations on it. ':'')+
-    'Treat it as what I am reading and asking about.]'+
+    'Treat it as what I am reading and asking about.]\n'+PDF_MARK_HELP+
     (text?'\nText extracted from this page:\n"""\n'+text+'\n"""':'\n(No selectable text on this page — it may be a scan; use the image.)')});
   return blocks;
 }
@@ -2831,6 +2835,7 @@ document.getElementById('pdfzoomout').addEventListener('click',()=>{ stashPdfInk
 document.getElementById('pdfclose').addEventListener('click',()=>{
   stashPdfInk();
   clearTimeout(readerSaveT); readerStore.del('reader_pdf'); readerStore.del('reader_state');
+  lastPdfMarks=null; document.getElementById('pdfundomarks').style.display='none';
   pdfPane.style.display='none';
   document.getElementById('pdfreadtool').classList.remove('on');
 });
@@ -2913,16 +2918,23 @@ document.getElementById('pdfselask').addEventListener('click',async ()=>{
   o.drawImage(pdfInk, x,y,w,h, 0,0,w,h);
   // downscale if huge
   let b64=out.toDataURL('image/png').split(',')[1];
+  const askedPage=pdfPageNum;
+  let pageText='';
+  try{ const tc=await (await pdfDoc.getPage(askedPage)).getTextContent();
+    pageText=tc.items.map(i=>(i.str||'')+(i.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').trim().slice(0,15000); }catch(e){}
   const userContent=[
     {type:'image',source:{type:'base64',media_type:'image/png',data:b64}},
-    {type:'text',text:(q?q+'\n\n':'')+'This is a selected region from page '+pdfPageNum+' of a PDF I am reading, plus my handwritten annotations on it. Respond about this selection. Use $...$ inline and $$...$$ display.'}
+    {type:'text',text:(q?q+'\n\n':'')+'This is a selected region from page '+askedPage+' of a PDF I am reading, plus my handwritten annotations on it. Respond about this selection. Use $...$ inline and $$...$$ display.'+
+      (pageText?'\n\nFull text of this page, for reference:\n"""\n'+pageText+'\n"""\n'+PDF_MARK_HELP:'')}
   ];
   pdfConv.push({role:'user',content:userContent});
   pruneOldImages(pdfConv);
   try{
-    const reply=await askLLM(pdfConv,
+    const raw=await askLLM(pdfConv,
       'You are a brilliant collaborator helping the user read and understand a PDF. They select regions to ask about. Plain prose + LaTeX only. Concise, direct, physicist-collaborator tone.'+citeSuffix());
-    pdfConv.push({role:'assistant',content:reply});
+    const pm=await handlePdfMarks(raw, askedPage);
+    const reply=pm.text;
+    pdfConv.push({role:'assistant',content:reply+pm.note});
     // Put the answer on the scratch board (visible beside the reader) AND in chat.
     hideToast();
     await placeBoardReply(reply, { label:'✦ '+aiLabel()+'  ·  PDF p'+pdfPageNum });
@@ -2930,7 +2942,7 @@ document.getElementById('pdfselask').addEventListener('click',async ()=>{
     appendChatMsg('claude',reply);
     // keep the chat thread aware of it, so follow-up questions in chat have context
     chatHistory.push({role:'user',content:'[I selected a region on page '+pdfPageNum+' of the PDF "'+pdfName+'" and asked: '+(q||'(no question — explain it)')+']'});
-    chatHistory.push({role:'assistant',content:reply});
+    chatHistory.push({role:'assistant',content:reply+pm.note});
     await maybeVerify(userContent, reply);   // verification lands on the board too
     clearPdfSel();
   }catch(err){ hideToast(); toast('Error: '+err.message,3000); }
@@ -2972,6 +2984,174 @@ function saveReaderState(){
 }
 function scheduleReaderSave(){ clearTimeout(readerSaveT); readerSaveT=setTimeout(saveReaderState,400); }
 window.addEventListener('pagehide',()=>{ try{ if(pdfOpen()&&!pdfInkLoading&&!pdfDrawing) pdfAnnots[pdfPageNum]=pdfInk.toDataURL('image/png'); }catch(e){} saveReaderState(); });
+
+// ════════════════════════════════════════
+// v1.6: the AI can mark the PDF page — highlight / underline / box / circle
+// passages it quotes from the page text (located with pdf.js text positions),
+// or a box in 0–1000 page coordinates for figures and scanned pages.
+// Marks go on the page's annotation layer (saved, erasable); "↶ marks" removes the last set.
+// ════════════════════════════════════════
+const PDF_MARK_HELP =
+  'You can also MARK this PDF page for me. After your answer, add one final line exactly like:\n'+
+  '<pdfmarks>[{"quote":"words copied exactly from the page text","how":"highlight","note":"optional, max 6 words"}]</pdfmarks>\n'+
+  'how = highlight | underline | box | circle; optional "color": yellow | green | blue | pink | red. '+
+  'Each quote must be copied verbatim from the extracted page text above (a phrase or one sentence, about 4-25 words). '+
+  'For a figure, table, equation or a page with no text, use "box":[x0,y0,x1,y1] in 0-1000 coordinates of the page image (0,0 = top-left) instead of "quote". '+
+  'Mark what I asked about, key definitions, results or mistakes — at most 6 marks. Leave the line out if marks would not help, and never mention this tag in your answer.';
+
+const MARK_COLORS={yellow:'#ffd84a',green:'#62d27a',blue:'#7db8ff',pink:'#ff8fd0',red:'#d03a3a',orange:'#ff9a3a'};
+
+// Pull the <pdfmarks> line out of a reply: returns {clean, marks}
+function extractPdfMarks(reply){
+  const marks=[];
+  const parse=t=>{ t=String(t||'').trim(); if(!t) return null;
+    try{ return JSON.parse(t); }catch(e){}
+    try{ return JSON.parse(t.replace(/\\(?!["\\\/bfnrtu])/g,'\\\\')); }catch(e){}
+    return null; };
+  const clean=String(reply||'').replace(/<pdfmarks>([\s\S]*?)(?:<\/pdfmarks>|$)/gi,(m,inner)=>{
+    const a=parse(inner); if(Array.isArray(a)) marks.push(...a); else if(a&&typeof a==='object') marks.push(a);
+    return '';
+  }).replace(/\s+$/,'');
+  return {clean, marks};
+}
+
+// Text positions of the page at the current zoom, with a letters-and-digits-only index
+// (so line breaks, hyphenation and spacing differences don't stop a quote from matching).
+function buildTextIndex(items, vp){
+  const boxes=[], norm=[], where=[];
+  items.forEach((it,i)=>{
+    const str=it.str||''; if(!str) return;
+    const tx=pdfjsLib.Util.transform(vp.transform, it.transform);
+    const fh=Math.hypot(tx[2],tx[3]) || Math.hypot(tx[0],tx[1]) || 10;
+    const w=(it.width||0)*vp.scale;
+    boxes[i]={x:tx[4], y:tx[5]-fh*0.88, w:Math.max(w,1), h:fh*1.12, n:str.length, str};
+    for(let k=0;k<str.length;k++){
+      const exp=str[k].normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+      for(const c of exp){ norm.push(c); where.push([i,k]); }
+    }
+  });
+  return {boxes, norm:norm.join(''), where};
+}
+const _markCtx=document.createElement('canvas').getContext('2d');
+function markMeasure(t){ _markCtx.font='100px Helvetica, Arial, sans-serif'; return _markCtx.measureText(t||'').width; }
+function looseText(t){ return String(t||'').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,''); }
+
+function findQuoteRects(idx, quote){
+  let q=looseText(quote); if(q.length<3) return null;
+  let pos=idx.norm.indexOf(q), len=q.length;
+  if(pos<0 && q.length>=24){                      // close but not exact: anchor on the start, then the end
+    pos=idx.norm.indexOf(q.slice(0,20));
+    if(pos<0){ const e=idx.norm.indexOf(q.slice(-20)); if(e>=0){ pos=Math.max(0,e-(q.length-20)); } }
+  }
+  if(pos<0) return null;
+  const end=Math.min(idx.where.length-1, pos+len-1);
+  const span={};                                   // item -> [kmin,kmax]
+  for(let j=pos;j<=end;j++){ const [i,k]=idx.where[j]; const s=span[i]; if(!s) span[i]=[k,k]; else { s[0]=Math.min(s[0],k); s[1]=Math.max(s[1],k); } }
+  const rects=[];
+  Object.keys(span).map(Number).sort((a,b)=>a-b).forEach(i=>{
+    const b=idx.boxes[i]; if(!b) return; const [k0,k1]=span[i];
+    // proportional letter widths (measured in a similar font) instead of equal-width letters
+    const full=markMeasure(b.str)||1;
+    const x0=b.x+b.w*markMeasure(b.str.slice(0,k0))/full, x1=b.x+b.w*markMeasure(b.str.slice(0,k1+1))/full;
+    const last=rects[rects.length-1];
+    if(last && Math.abs(last.y-b.y)<b.h*0.5 && x0-(last.x+last.w)<b.h*1.5){   // same line → extend
+      const nx=Math.min(last.x,x0), nr=Math.max(last.x+last.w,x1);
+      last.x=nx; last.w=nr-nx; last.y=Math.min(last.y,b.y); last.h=Math.max(last.h,b.h);
+    } else rects.push({x:x0,y:b.y,w:x1-x0,h:b.h});
+  });
+  return rects.length?rects:null;
+}
+
+function drawPdfMark(rects, m){
+  const c=pdfInkCtx, how=['highlight','underline','box','circle'].includes(m.how)?m.how:'highlight';
+  const colorName=String(m.color||'').toLowerCase();
+  const color=MARK_COLORS[colorName] || (how==='highlight'?MARK_COLORS.yellow:MARK_COLORS.red);
+  const ux=Math.min(...rects.map(r=>r.x)), uy=Math.min(...rects.map(r=>r.y));
+  const ur=Math.max(...rects.map(r=>r.x+r.w)), ub=Math.max(...rects.map(r=>r.y+r.h));
+  const lw=Math.max(1.6, pdfZoom*1.6);
+  c.save(); c.globalCompositeOperation='source-over'; c.setLineDash([]); c.lineCap='round'; c.lineJoin='round';
+  if(how==='highlight'){
+    c.globalAlpha=0.36; c.fillStyle=color;
+    rects.forEach(r=>c.fillRect(r.x-1, r.y, r.w+2, r.h));
+  } else if(how==='underline'){
+    c.strokeStyle=color; c.lineWidth=lw;
+    rects.forEach(r=>{ c.beginPath(); c.moveTo(r.x, r.y+r.h+lw*0.6); c.lineTo(r.x+r.w, r.y+r.h+lw*0.6); c.stroke(); });
+  } else if(how==='box'){
+    c.strokeStyle=color; c.lineWidth=lw; const p=4*pdfZoom/1.3;
+    c.strokeRect(ux-p, uy-p, ur-ux+2*p, ub-uy+2*p);
+  } else {
+    c.strokeStyle=color; c.lineWidth=lw;
+    c.beginPath(); c.ellipse((ux+ur)/2,(uy+ub)/2,(ur-ux)/2+10*pdfZoom/1.3,(ub-uy)/2+7*pdfZoom/1.3,0,0,Math.PI*2); c.stroke();
+  }
+  const note=String(m.note||'').trim().slice(0,60);
+  if(note){
+    c.globalAlpha=1;
+    const fs=Math.max(13, Math.round(15*pdfZoom));
+    c.font='600 '+fs+'px Caveat, cursive'; c.fillStyle='#b02a2a'; c.textBaseline='middle';
+    const tw=c.measureText(note).width;
+    let nx=ur+10, ny=(uy+ub)/2;
+    if(nx+tw>pdfBaseW-4){ nx=Math.max(4,Math.min(ux, pdfBaseW-tw-4)); ny=Math.max(fs*0.6, uy-fs*0.75); }
+    c.fillStyle='rgba(255,255,255,.75)'; c.fillRect(nx-3, ny-fs*0.55, tw+6, fs*1.1);
+    c.fillStyle='#b02a2a'; c.fillText(note, nx, ny);
+  }
+  c.restore();
+}
+
+let lastPdfMarks=null;   // {page, before: dataURL} for "↶ marks"
+async function applyPdfMarks(marks, pageNum){
+  marks=(Array.isArray(marks)?marks:[]).filter(m=>m&&typeof m==='object').slice(0,8);
+  if(!marks.length || !pdfOpen()) return null;
+  if(pageNum && pageNum!==pdfPageNum) await renderPdfPage(pageNum);
+  for(let n=0;n<60&&pdfInkLoading;n++) await new Promise(r=>setTimeout(r,50));
+  let idx=null;
+  try{
+    const page=await pdfDoc.getPage(pdfPageNum);
+    const vp=page.getViewport({scale:pdfZoom});
+    idx=buildTextIndex((await page.getTextContent()).items, vp);
+  }catch(e){ console.warn('pdf text positions',e); }
+  const before=pdfInk.toDataURL('image/png');
+  let done=0, missed=0, firstY=null; const summary=[];
+  for(const m of marks){
+    let rects=null;
+    if(Array.isArray(m.box) && m.box.length===4){
+      const [a,b,c2,d]=m.box.map(Number);
+      if([a,b,c2,d].every(isFinite)) rects=[{x:Math.min(a,c2)/1000*pdfBaseW, y:Math.min(b,d)/1000*pdfBaseH, w:Math.abs(c2-a)/1000*pdfBaseW, h:Math.abs(d-b)/1000*pdfBaseH}];
+    } else if(m.quote && idx){ rects=findQuoteRects(idx, m.quote); }
+    if(!rects){ missed++; continue; }
+    drawPdfMark(rects, m); done++;
+    if(firstY==null) firstY=Math.min(...rects.map(r=>r.y));
+    summary.push((m.how||'highlight')+': '+(m.quote?'"'+String(m.quote).slice(0,60)+'"':'figure')+(m.note?' ('+m.note+')':''));
+  }
+  if(done){
+    lastPdfMarks={page:pdfPageNum, before};
+    document.getElementById('pdfundomarks').style.display='';
+    stashPdfInk();
+    if(firstY!=null){ const sc=document.getElementById('pdfscroll'); const k=pdfInk.getBoundingClientRect().height/pdfBaseH;
+      const top=pdfStage.offsetTop + firstY*k - 80; if(top<sc.scrollTop || top>sc.scrollTop+sc.clientHeight-120) sc.scrollTo({top:Math.max(0,top),behavior:'smooth'}); }
+  }
+  if(missed) toast('Marked '+done+' place'+(done===1?'':'s')+' on the PDF — couldn\u2019t find '+missed,2400);
+  else if(done) toast('✦ Marked '+done+' place'+(done===1?'':'s')+' on the PDF',1600);
+  return {done, missed, summary};
+}
+// Use after any AI reply while the reader is open: strips the tag, draws the marks,
+// and returns the text to show + a short note to keep in the conversation history.
+async function handlePdfMarks(reply, pageNum, extra){
+  const {clean, marks}=extractPdfMarks(reply);
+  if(extra && extra.length) marks.push(...extra);
+  let res=null;
+  if(marks.length){ try{ res=await applyPdfMarks(marks, pageNum); }catch(e){ console.warn('pdf marks',e); } }
+  const note = res&&res.done ? '\n[I marked on PDF page '+(pageNum||pdfPageNum)+': '+res.summary.join('; ')+']' : '';
+  return { text: clean.trim() || (res&&res.done?'(I marked it on the PDF page.)':clean), note };
+}
+document.getElementById('pdfundomarks').addEventListener('click', async ()=>{
+  if(!lastPdfMarks) return;
+  if(lastPdfMarks.page!==pdfPageNum) await renderPdfPage(lastPdfMarks.page);
+  for(let n=0;n<60&&pdfInkLoading;n++) await new Promise(r=>setTimeout(r,50));
+  const im=new Image();
+  im.onload=()=>{ pdfInkCtx.clearRect(0,0,pdfBaseW,pdfBaseH); pdfInkCtx.drawImage(im,0,0,pdfBaseW,pdfBaseH); stashPdfInk(); toast('AI marks removed',1200); };
+  im.src=lastPdfMarks.before;
+  lastPdfMarks=null; document.getElementById('pdfundomarks').style.display='none';
+});
 
 async function restoreReader(){
   let saved, st;
@@ -3757,7 +3937,7 @@ document.getElementById('askbtn').addEventListener('click', async ()=>{
   const bottom = contentBottom();
   // v1.4.2: the PDF page you're reading goes first, so the AI sees the paper too
   const parts = await pdfContextBlocks();
-  const hasPdf = parts.length>0;
+  const hasPdf = parts.length>0, askedPage = pdfPageNum;
   let userContent;
 
   if(textMode){
@@ -3805,11 +3985,13 @@ document.getElementById('askbtn').addEventListener('click', async ()=>{
   }
 
   try{
-    const reply=await askLLM(convHistory,
+    const raw=await askLLM(convHistory,
       'You are a brilliant collaborator on a shared handwritten whiteboard. Respond to what you see.\n'+
       (hasPdf?'The user also has a PDF (e.g. a paper) open beside the board; its current page is included. Use it.\n':'')+
       'Rules: plain prose + LaTeX only (no markdown **/#/bullets). $...$ inline, $$...$$ display. 2–5 sentences + equations. Direct, physicist-collaborator tone.'+citeSuffix());
-    convHistory.push({role:'assistant',content:reply});
+    const pm = hasPdf ? await handlePdfMarks(raw, askedPage) : {text:raw, note:''};
+    const reply = pm.text;
+    convHistory.push({role:'assistant',content:reply+pm.note});
     try{ await placeBoardReply(reply); }catch(e){ console.error('placeBoardReply',e); }
     hideToast();
     await maybeVerify(userContent, reply);
@@ -3837,7 +4019,7 @@ async function maybeVerify(userContent, answerText, target){
   const clabel = aiLabel(cprov, cmodel);
   toast('🔍 '+cname+' is checking the answer…');
   try{
-    const verdict = await runVerification(userContent, answerText);
+    const verdict = extractPdfMarks(await runVerification(userContent, answerText)).clean;
     if(target==='chat'){
       appendChatMsg('claude','🔍 Checked by '+clabel+':\n\n'+verdict);
       toast('🔍 Check added ✓',1600);
@@ -4103,7 +4285,7 @@ async function sendChat(includeBoard){
 
   // v1.4.2: the PDF page you're reading is sent along, so the AI can see the paper
   const content = await pdfContextBlocks();
-  const hasPdf = content.length>0;
+  const hasPdf = content.length>0, askedPage = pdfPageNum;
   if(includeBoard){
     const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
     if(pixels.some(p=>p!==0)){
@@ -4126,12 +4308,14 @@ async function sendChat(includeBoard){
   chatlog.appendChild(thk);chatlog.scrollTop=chatlog.scrollHeight;
 
   try{
-    const reply=await askLLM(chatHistory,
+    const raw=await askLLM(chatHistory,
       'You are a thoughtful collaborator on a shared physics/math whiteboard.\n'+
       'Reply in plain prose + LaTeX. Use $...$ inline and $$...$$ for display equations.\n'+
       'No markdown formatting (no **, no #, no bullet lists). Be concise and direct.'+citeSuffix());
     thk.remove();
-    chatHistory.push({role:'assistant',content:reply});
+    const pm = hasPdf ? await handlePdfMarks(raw, askedPage) : {text:raw, note:''};
+    const reply = pm.text;
+    chatHistory.push({role:'assistant',content:reply+pm.note});
     appendChatMsg('claude',reply);
     if(document.getElementById('writecb').checked){
       await placeBoardReply(reply);
@@ -5396,7 +5580,9 @@ async function ask(q){
   let t='The student said out loud: "'+q+'"';
   const pdfIn=pdfOpen(), boardImg=content.some((b,i)=>b.type==='image' && !(pdfIn && i===0));
   if(boardImg) t+='\n\n('+(pdfIn?'The last image':'The image')+' is the most recent part of our whiteboard, for context.)';
-  if(pdfIn) t+='\n\n(The student is reading a PDF beside the board — its current page is included above. Questions like "explain this" are likely about it.)';
+  if(pdfIn) t+='\n\n(The student is reading a PDF beside the board — its current page is included above. Questions like "explain this" are likely about it. '+
+    'In this voice reply, do NOT use a <pdfmarks> line: put PDF marks in a "pdf_marks" array inside your one JSON object, same item format, e.g. {"steps":[...],"pdf_marks":[{"quote":"...","how":"highlight"}]}. While you talk about a marked passage, say what you highlighted.)';
+  const askedPage = pdfIn ? pdfPageNum : null;
   if(transcript&&transcript.trim()) t+='\n\nEarlier parts of the board, transcribed:\n"""\n'+transcript.trim()+'\n"""';
   content.push({type:'text',text:t});
   convHistory.push({role:'user',content}); pruneOldImages(convHistory);
@@ -5406,6 +5592,13 @@ async function ask(q){
   catch(err){ convHistory.pop(); if(!tok.dead){ setState('idle'); caption('Error: '+err.message,'teacher'); } return; }
   finally{ maxTokens=savedMax; }
   if(tok.dead){ convHistory.pop(); return; }
+  let lessonMarks=[];
+  if(askedPage!=null){
+    const jj=parseJSONObj(extractPdfMarks(reply).clean);
+    if(jj && Array.isArray(jj.pdf_marks)) lessonMarks=jj.pdf_marks;
+  }
+  const pmv = askedPage!=null ? await handlePdfMarks(reply, askedPage, lessonMarks) : {text:reply, note:''};
+  reply = pmv.text;
   const lesson=parseLesson(reply);
   if(lesson.raw){
     convHistory.push({role:'assistant',content:lesson.raw}); appendChatMsg('claude',lesson.raw);
@@ -5415,7 +5608,7 @@ async function ask(q){
   }
   const spoken=lesson.steps.map(s=>s.say).filter(Boolean).join(' ');
   const written=[]; lesson.steps.forEach(s=>s.write.forEach(w=>{ const tx=typeof w==='string'?w:(w&&w.text); if(tx) written.push(tx); }));
-  convHistory.push({role:'assistant',content:spoken+(written.length?'\n[On the board I wrote: '+written.join(' | ')+']':'')});
+  convHistory.push({role:'assistant',content:spoken+(written.length?'\n[On the board I wrote: '+written.join(' | ')+']':'')+pmv.note});
   appendChatMsg('claude',spoken);
   await perform(lesson,tok);
 }
