@@ -3,9 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Scribo 1.7.0 — handwritten AI whiteboard</title>
+<title>Scribo 1.8.0 — handwritten AI whiteboard</title>
 <!--
   Scribo — version history
+  1.8.0  Board zoom: − / % / ＋ / ↔ control (bottom-right), Ctrl/⌘+wheel, trackpad or two-finger pinch,
+         Ctrl/⌘ − = 0. '🆕 New Scribo' in Save & open. Opening/new asks Save first / Don't save / Cancel in
+         Scribo's own dialog (browser pop-ups could be blocked, which stopped Open from working).
+         Drag-and-drop anywhere: several images at once, images from web pages, PDFs (reader), .scribo files.
   1.7.0  The AI can move around the PDF: it gets an index of every page, can read other pages and search
          the whole document before answering, can turn the reader to a page, and can mark any page.
          Older turns drop their copies of page text to keep requests small.
@@ -45,7 +49,7 @@
   1.0.0  Original release (handwritten board, multi-provider AI, pages, PDF, verify, cite, export).
   Project file format (.scribo) is unchanged at version 1 — old projects open as before.
 -->
-<script>window.SCRIBO_VERSION='1.7.0';</script>
+<script>window.SCRIBO_VERSION='1.8.0';</script>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <script>
@@ -271,6 +275,19 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
 /* ── Canvas area ── */
 #canvaswrap{flex:1;position:relative;overflow:hidden}
 #scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:auto}
+/* v1.8: drop hint */
+#drophint{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;pointer-events:none;
+  background:rgba(90,138,208,.12);border:4px dashed #5a8ad0}
+#drophint.show{display:flex}
+#drophint div{background:#fdf8ee;border:2px solid #5a8ad0;border-radius:14px;padding:14px 26px;font-family:'Caveat',cursive;font-size:30px;color:#1a3e7a;text-align:center}
+#drophint span{display:block;font-family:'Patrick Hand',cursive;font-size:14px;color:#5a7090}
+/* v1.8: board zoom control */
+#zoomctl{position:absolute;right:14px;bottom:14px;z-index:30;display:flex;align-items:center;gap:2px;
+  background:rgba(253,248,238,.94);border:2px solid var(--rule);border-radius:10px;padding:2px 4px;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);font-family:'Patrick Hand',cursive;user-select:none}
+#zoomctl button{border:none;background:none;font-size:18px;line-height:1;padding:3px 7px;cursor:pointer;color:#5a4030;border-radius:6px}
+#zoomctl button:hover{background:#efe4cc}
+#zoomctl #zoomlbl{min-width:46px;font-size:14px}
 #paper{
   position:relative;width:100%;min-width:100%;min-height:100%;
   background-image:
@@ -656,6 +673,12 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
       <button id="tgspeak" title="Also say short comments out loud">🔇</button>
       <button id="tgclose" title="Stop writing together">✕</button>
     </div>
+    <div id="zoomctl" title="Zoom the board — also Ctrl/⌘ + wheel or pinch, Ctrl/⌘ + − / = / 0">
+      <button id="zoomout" title="Zoom out (Ctrl/⌘ −)">−</button>
+      <button id="zoomlbl" title="Reset to 100% (Ctrl/⌘ 0)">100%</button>
+      <button id="zoomin" title="Zoom in (Ctrl/⌘ =)">＋</button>
+      <button id="zoomfit" title="Fit the board's width to the window">↔</button>
+    </div>
     <div id="scroll">
       <div id="paper">
         <canvas id="board"></canvas>
@@ -939,7 +962,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
   <div class="mbox" id="aboutbox">
     <h2>ⓘ About</h2>
     <p style="font-family:'Caveat',cursive;font-size:22px;color:#2a1a0a;margin-bottom:6px;line-height:1.4">
-      <b>Scribo</b> <span style="font-family:'Patrick Hand',cursive;font-size:14px;color:#7a2a5a;background:#f3e4ee;border:1px solid #dcc0d2;border-radius:6px;padding:1px 7px;vertical-align:middle">v1.7 · 🎙 Voice · ✍ Together</span>
+      <b>Scribo</b> <span style="font-family:'Patrick Hand',cursive;font-size:14px;color:#7a2a5a;background:#f3e4ee;border:1px solid #dcc0d2;border-radius:6px;padding:1px 7px;vertical-align:middle">v1.8 · 🎙 Voice · ✍ Together</span>
     </p>
     <p style="font-family:'Patrick Hand',cursive;font-size:15px;color:#5a4030;margin-bottom:4px;line-height:1.5">
       A handwritten conversation with and made with AI — draw, ask,
@@ -978,7 +1001,7 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
     <h2>❔ How to use Scribo</h2>
     <div id="helpbody">
       <p class="hsec">✍️ Writing &amp; drawing</p>
-      <p>Pick an ink colour and thickness, then draw on the board with a stylus, finger, or mouse. The <b>⬜ erase</b> tool rubs out strokes. The board grows downward as you fill it, and to the right when you write near its right edge — scroll sideways (trackpad, Shift+wheel or the scrollbar) to move around. In <b>⚙ Settings → Board appearance</b> you can change the line spacing or hide the ruled / margin lines.</p>
+      <p>Pick an ink colour and thickness, then draw on the board with a stylus, finger, or mouse. The <b>⬜ erase</b> tool rubs out strokes. <b>Zoom</b> the board with the − ＋ control at the bottom-right (click the % to go back to 100%, ↔ fits the width), Ctrl/⌘ + mouse wheel, a trackpad or two-finger pinch, or Ctrl/⌘ − / = / 0. <b>Drop</b> images anywhere on the window to add them (several at once works; a PDF opens in the reader, a .scribo file opens as a project). The board grows downward as you fill it, and to the right when you write near its right edge — scroll sideways (trackpad, Shift+wheel or the scrollbar) to move around. In <b>⚙ Settings → Board appearance</b> you can change the line spacing or hide the ruled / margin lines.</p>
 
       <p class="hsec">🆎 Typed text &amp; equations</p>
       <p>Click <b>🆎 text</b>, then click where you want text. A floating bar lets you choose font, size and colour. Tick <b>parse LaTeX</b> to render maths — type <code>$E=mc^2$</code> for inline or <code>$$…$$</code> for a centred equation. <b>Double-click</b> a LaTeX text block later to edit it.</p>
@@ -1033,12 +1056,23 @@ body{display:flex;flex-direction:column;font-family:'Caveat',cursive;}
 </div>
 
 <!-- Save modal -->
+<div class="modal" id="choicemodal" style="z-index:400">
+  <div class="mbox" style="max-width:420px">
+    <h2 id="choicetitle">Save changes?</h2>
+    <p id="choicetext" style="font-family:'Patrick Hand',cursive;font-size:15px;color:#5a4030;line-height:1.5;margin:0 0 14px"></p>
+    <div id="choicebtns" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"></div>
+  </div>
+</div>
 <div class="modal" id="savemodal">
   <div class="mbox" id="savebox">
     <h2>💾 Save &amp; open</h2>
     <button class="sopt" id="save-project" style="border-color:#5a8ad0;background:#eef4fc">
       📁 Save project (.scribo)
       <span>All pages, drawings, text, images &amp; AI chats — reopen and keep working</span>
+    </button>
+    <button class="sopt" id="new-project">
+      🆕 New Scribo
+      <span>Start a blank notebook (you can save the current one first)</span>
     </button>
     <button class="sopt" id="open-project">
       📂 Open project (.scribo)
@@ -1777,8 +1811,8 @@ function fitCanvas() {
   if(restoring) return;
   // v1.4.3: the board never gets narrower (opening the PDF reader used to cut
   // off its right side); if it's wider than the window you scroll sideways.
-  const w = Math.max(canvas.width>300 ? canvas.width : 0, scroll.clientWidth||paper.offsetWidth);
-  const h = Math.max(paper.offsetHeight, scroll.clientHeight + MIN_EXTRA);
+  const w = Math.max(canvas.width>300 ? canvas.width : 0, Math.round(sW()));
+  const h = Math.max(paper.offsetHeight, Math.round(sH()) + MIN_EXTRA);
   syncPaperWidth(w);
   if (canvas.width===w && canvas.height===h) return;
   const tmp=document.createElement('canvas');
@@ -1790,14 +1824,44 @@ function fitCanvas() {
   const lc=document.getElementById('lassocanvas');
   if(lc){ lc.width=w; lc.height=h; }
 }
+// ════════════════════════════════════════
+// v1.8: board zoom (CSS zoom on #paper). Board coordinates stay the same;
+// these convert the scroll box's screen pixels to board pixels and back.
+// ════════════════════════════════════════
+let boardZoom = (()=>{ const z=parseFloat(localStorage.getItem('wb_board_zoom')); return (z>=0.3&&z<=3)?z:1; })();
+function sTop(){ return scroll.scrollTop/boardZoom; }          // board y at the top of the view
+function sH(){ return scroll.clientHeight/boardZoom; }         // visible board height
+function sW(){ return (scroll.clientWidth||paper.offsetWidth)/boardZoom; }
+function scrollBoardTo(y, x, smooth){ const o={top:Math.max(0,y)*boardZoom}; if(x!=null) o.left=Math.max(0,x)*boardZoom; if(smooth!==false) o.behavior='smooth'; scroll.scrollTo(o); }
+function setBoardZoom(z, anchorX, anchorY){
+  z=Math.round(Math.min(3, Math.max(0.3, z))*100)/100;
+  if(Math.abs(z-boardZoom)<0.001){ updateZoomLabel(); return; }
+  const sr=scroll.getBoundingClientRect();
+  const ax=(anchorX==null? sr.width/2 : anchorX-sr.left), ay=(anchorY==null? sr.height/2 : anchorY-sr.top);
+  const bx=(scroll.scrollLeft+ax)/boardZoom, by=(scroll.scrollTop+ay)/boardZoom;   // board point under the anchor
+  boardZoom=z;
+  paper.style.zoom = z===1 ? '' : String(z);
+  try{ localStorage.setItem('wb_board_zoom', String(z)); }catch(e){}
+  fitCanvas();
+  scroll.scrollLeft=Math.max(0, bx*z-ax); scroll.scrollTop=Math.max(0, by*z-ay);
+  updateZoomLabel();
+}
+function updateZoomLabel(){ const l=document.getElementById('zoomlbl'); if(l) l.textContent=Math.round(boardZoom*100)+'%'; }
+const ZOOM_STEPS=[0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.25,1.5,1.75,2,2.5,3];
+function zoomStep(dir){
+  const z=boardZoom;
+  const next = dir>0 ? (ZOOM_STEPS.find(v=>v>z+0.001)||3) : ([...ZOOM_STEPS].reverse().find(v=>v<z-0.001)||0.3);
+  setBoardZoom(next);
+}
+
 // v1.4.3: keep #paper exactly as wide as the board, so overlays and the
 // ruled lines line up and the scroll area covers the whole board.
 function syncPaperWidth(w){
   w = w || canvas.width;
-  paper.style.width = (w > scroll.clientWidth+1) ? w+'px' : '';
+  paper.style.width = (w > sW()+1) ? w+'px' : '';
 }
 // width of the board that's visible when scrolled fully left (where AI text goes)
-function viewW(){ return Math.max(320, Math.min(canvas.width, scroll.clientWidth||canvas.width)); }
+function viewW(){ return Math.max(320, Math.min(canvas.width, sW()||canvas.width)); }
 // grow the board to the right when you write near its right edge
 function growWidthIfNeeded(x){
   if(x < canvas.width - 60) return;
@@ -1810,8 +1874,39 @@ function growWidthIfNeeded(x){
   syncPaperWidth();
   const lc=document.getElementById('lassocanvas'); if(lc){ lc.width=canvas.width; lc.height=canvas.height; }
 }
+if(boardZoom!==1) paper.style.zoom=String(boardZoom);
 fitCanvas();
 new ResizeObserver(fitCanvas).observe(scroll);
+updateZoomLabel();
+document.getElementById('zoomin').addEventListener('click',()=>zoomStep(1));
+document.getElementById('zoomout').addEventListener('click',()=>zoomStep(-1));
+document.getElementById('zoomlbl').addEventListener('click',()=>setBoardZoom(1));
+document.getElementById('zoomfit').addEventListener('click',()=>setBoardZoom((scroll.clientWidth-4)/(canvas.width||1), 0, null));
+// Ctrl/⌘ + wheel, and trackpad pinch (which browsers send as ctrl+wheel), zoom around the pointer
+scroll.addEventListener('wheel', e=>{
+  if(!(e.ctrlKey||e.metaKey)) return;
+  e.preventDefault();
+  setBoardZoom(boardZoom*Math.exp(-e.deltaY*0.0025), e.clientX, e.clientY);
+},{passive:false});
+// touch pinch with two fingers
+let pinch=null;
+scroll.addEventListener('touchstart', e=>{
+  if(e.touches.length===2){ const [a,b]=e.touches; pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY), z:boardZoom}; }
+},{passive:true});
+scroll.addEventListener('touchmove', e=>{
+  if(!pinch || e.touches.length!==2) return;
+  e.preventDefault();
+  const [a,b]=e.touches, d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+  setBoardZoom(pinch.z*d/pinch.d, (a.clientX+b.clientX)/2, (a.clientY+b.clientY)/2);
+},{passive:false});
+scroll.addEventListener('touchend', e=>{ if(e.touches.length<2) pinch=null; },{passive:true});
+window.addEventListener('keydown', e=>{
+  if(!(e.ctrlKey||e.metaKey) || e.altKey) return;
+  const t=e.target; if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)) return;
+  if(e.key==='='||e.key==='+'){ e.preventDefault(); zoomStep(1); }
+  else if(e.key==='-'||e.key==='_'){ e.preventDefault(); zoomStep(-1); }
+  else if(e.key==='0'){ e.preventDefault(); setBoardZoom(1); }
+});
 
 let drawing=false, tool='pen', penColor='#1a1208', penSize=2, lx=0, ly=0, maxY=80;
 let hintVisible=false;
@@ -1837,8 +1932,8 @@ document.getElementById('erase').addEventListener('click',()=>{
   tool=tool==='eraser'?'pen':'eraser';
   document.getElementById('erase').classList.toggle('on',tool==='eraser');
 });
-document.getElementById('clrbtn').addEventListener('click',()=>{
-  if(!confirm('Clear this page (drawing + its conversation)?')) return;
+document.getElementById('clrbtn').addEventListener('click',async ()=>{
+  if((await askChoice('Clear this page?','This erases the drawing and its conversation on this page.',[['Cancel',null],['Clear page','ok',true]]))!=='ok') return;
   ctx.clearRect(0,0,canvas.width,canvas.height);
   document.querySelectorAll('.claude-block, .text-block, .img-block').forEach(e=>e.remove());
   convHistory.length=0; chatHistory.length=0;
@@ -2075,8 +2170,8 @@ selmodeBtn.addEventListener('click',()=>{
 
 // Show the box rect from two canvas-space points
 function canvasScale(){
-  const r = canvas.getBoundingClientRect();
-  return { sx: r.width / (canvas.width||1), sy: r.height / (canvas.height||1) };
+  // CSS px inside #paper per canvas px (unaffected by board zoom)
+  return { sx: (canvas.offsetWidth||canvas.width) / (canvas.width||1), sy: (canvas.offsetHeight||canvas.height) / (canvas.height||1) };
 }
 function drawSelRect(x0,y0,x1,y1){
   const x=Math.min(x0,x1), y=Math.min(y0,y1), w=Math.abs(x1-x0), h=Math.abs(y1-y0);
@@ -2272,7 +2367,7 @@ function armPaste(){
 function doPasteAt(clientX, clientY){
   if(!clipboardRegion) return;
   const r = canvas.getBoundingClientRect();
-  const {sx,sy}=canvasScale();
+  const sx = r.width/(canvas.width||1), sy = r.height/(canvas.height||1);   // screen px per canvas px
   const x = (clientX - r.left)/sx;
   const y = (clientY - r.top)/sy;
   pushUndo();
@@ -2647,7 +2742,7 @@ document.getElementById('imgtool').addEventListener('click',()=>document.getElem
 document.getElementById('imgfile').addEventListener('change',e=>{
   const f=e.target.files[0];
   // drop near current scroll position
-  const y = scroll.scrollTop + 80;
+  const y = sTop() + 80;
   fileToImage(f, 80, y);
   e.target.value='';
 });
@@ -2719,7 +2814,7 @@ document.getElementById('pdffile').addEventListener('change',async e=>{
       maxY=Math.max(maxY,y);
       toast('Rendering PDF… page '+i+'/'+pdf.numPages);
     }
-    scroll.scrollTo({top:Math.max(0, contentBottom()-scroll.clientHeight+120), behavior:'smooth'});
+    scrollBoardTo(contentBottom()-sH()+120);
     scheduleAutosave();
     hideToast();
     toast('PDF loaded — annotate with any tool ✓',2200);
@@ -3368,18 +3463,80 @@ document.getElementById('pdfsavepage').addEventListener('click',()=>{
 });
 
 
-// drag-and-drop onto the board
-const dropTarget=document.getElementById('canvaswrap');
-dropTarget.addEventListener('dragover',e=>{e.preventDefault();});
-dropTarget.addEventListener('drop',e=>{
+// ════════════════════════════════════════
+// v1.8: drag-and-drop anywhere in the window (a drop that misses the board
+// no longer makes the browser open the file in place of Scribo).
+//  images → onto the board where dropped (several at once is fine)
+//  image dragged from a web page → fetched and added (if the site allows)
+//  PDF → opens in the reader · .scribo → opens the project (asks to save first)
+// ════════════════════════════════════════
+const dropHint=document.createElement('div');
+dropHint.id='drophint';
+dropHint.innerHTML='<div>⬇ Drop to add to your Scribo<span>images · PDF (opens in the reader) · .scribo project</span></div>';
+document.body.appendChild(dropHint);
+let dragDepth=0;
+const isFileDrag=e=>{ const t=e.dataTransfer&&e.dataTransfer.types; return !!t && ([...t].includes('Files')||[...t].includes('text/uri-list')||[...t].includes('text/html')); };
+window.addEventListener('dragenter',e=>{ if(!isFileDrag(e)) return; dragDepth++; dropHint.classList.add('show'); });
+window.addEventListener('dragleave',e=>{ if(!isFileDrag(e)) return; dragDepth=Math.max(0,dragDepth-1); if(!dragDepth) dropHint.classList.remove('show'); });
+window.addEventListener('dragover',e=>{ if(!isFileDrag(e)) return; e.preventDefault(); try{ e.dataTransfer.dropEffect='copy'; }catch(_){} });
+window.addEventListener('drop',e=>{
+  dragDepth=0; dropHint.classList.remove('show');
+  if(!e.dataTransfer) return;
+  const t=e.target;
+  if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA') && !(e.dataTransfer.files&&e.dataTransfer.files.length)) return;  // text dropped into a field
   e.preventDefault();
-  const f=e.dataTransfer.files[0];
-  if(!f) return;
-  const r=canvas.getBoundingClientRect();
-  const scale=canvas.width/r.width;
-  const x=(e.clientX-r.left)*scale, y=(e.clientY-r.top)*scale;
-  fileToImage(f, x, y);
+  handleDrop(e);
 });
+function dropPoint(e){
+  // board coordinates under the drop, or near the top of the view if dropped outside the board
+  const sr=scroll.getBoundingClientRect();
+  if(e.clientX>=sr.left && e.clientX<=sr.right && e.clientY>=sr.top && e.clientY<=sr.bottom){
+    const r=canvas.getBoundingClientRect();
+    return { x:Math.max(0,(e.clientX-r.left)*canvas.width/r.width), y:Math.max(0,(e.clientY-r.top)*canvas.height/r.height) };
+  }
+  return { x:80, y:sTop()+80 };
+}
+function setInputFile(input, f){ const dt=new DataTransfer(); dt.items.add(f); input.files=dt.files; input.dispatchEvent(new Event('change',{bubbles:true})); }
+async function handleDrop(e){
+  const files=[...(e.dataTransfer.files||[])];
+  let {x,y}=dropPoint(e);
+  if(files.length){
+    let added=0, skipped=0;
+    for(const f of files){
+      const name=(f.name||'').toLowerCase();
+      if(f.type.startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp|svg|avif)$/.test(name)){
+        await new Promise(res=>{ const rd=new FileReader(); rd.onload=()=>{ addImage(rd.result, x, y); res(); }; rd.onerror=res; rd.readAsDataURL(f); });
+        x+=30; y+=30; added++;
+      } else if(f.type==='application/pdf' || name.endsWith('.pdf')){
+        setInputFile(document.getElementById('pdfreadfile'), f);
+      } else if(name.endsWith('.scribo')){
+        if(await confirmReplace('Open '+f.name+'?')) setInputFile(document.getElementById('projfile'), f);
+      } else skipped++;
+    }
+    if(added>1) toast('Added '+added+' images ✓',1400);
+    if(skipped) toast('Scribo can take images, PDFs and .scribo files — '+skipped+' file'+(skipped>1?'s were':' was')+' skipped',2600);
+    return;
+  }
+  // an image dragged straight from a web page
+  let url=(e.dataTransfer.getData('text/uri-list')||'').split('\n').find(l=>l&&!l.startsWith('#'))||'';
+  const html=e.dataTransfer.getData('text/html')||'';
+  const m=html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  if(m) url=m[1].replace(/&amp;/g,'&');
+  url=url.trim();
+  if(!url) return;
+  if(url.startsWith('data:image/')){ addImage(url, x, y); return; }
+  try{
+    toast('Fetching the image…');
+    const r=await fetch(url,{mode:'cors'});
+    const b=await r.blob();
+    if(!r.ok || !b.type.startsWith('image/')) throw new Error('not an image');
+    await new Promise(res=>{ const rd=new FileReader(); rd.onload=()=>{ addImage(rd.result, x, y); res(); }; rd.readAsDataURL(b); });
+    hideToast();
+  }catch(err){
+    hideToast();
+    toast('That website doesn’t let other pages copy its images — save the image to your computer, then drop the file here',4200);
+  }
+}
 
 // paste image from clipboard
 window.addEventListener('paste',e=>{
@@ -3387,7 +3544,7 @@ window.addEventListener('paste',e=>{
   for(const it of items){
     if(it.type.startsWith('image/')){
       const f=it.getAsFile();
-      fileToImage(f, 80, scroll.scrollTop+80);
+      fileToImage(f, 80, sTop()+80);
       break;
     }
   }
@@ -3623,7 +3780,7 @@ function snapshotCurrent(){
     const c=b.cloneNode(true); c.classList.remove('sel'); return c.outerHTML;
   });
   p.chatHtml = chatlog.innerHTML;
-  p.scrollTop = scroll.scrollTop;
+  p.scrollTop = sTop();            // board px (zoom-independent)
   saveStateToPage(p);
 }
 
@@ -3636,8 +3793,8 @@ function restorePage(idx){
   document.querySelectorAll('.claude-block, .text-block, .img-block').forEach(e=>e.remove());
   chatlog.innerHTML = '';
   // resize canvas
-  const h = Math.max(p.height || scroll.clientHeight + MIN_EXTRA, scroll.clientHeight + MIN_EXTRA);
-  canvas.width = Math.max(p.width||0, scroll.clientWidth||paper.offsetWidth);
+  const h = Math.max(p.height || sH() + MIN_EXTRA, sH() + MIN_EXTRA);
+  canvas.width = Math.max(p.width||0, Math.round(sW()));
   syncPaperWidth();
   scroll.scrollLeft = 0;
   canvas.height = h;
@@ -3696,7 +3853,7 @@ function restorePage(idx){
   if(window.MathJax&&MathJax.typesetPromise && p.chatHtml) MathJax.typesetPromise([chatlog]);
   // restore live state + scroll
   loadStateFromPage(p);
-  setTimeout(()=>{ scroll.scrollTop = p.scrollTop || 0; restoring=false; }, 50);
+  setTimeout(()=>{ scroll.scrollTop = (p.scrollTop || 0)*boardZoom; restoring=false; }, 50);
 }
 
 function renderTabs(){
@@ -3731,9 +3888,9 @@ document.getElementById('addpage').addEventListener('click',()=>{
   toast('New page added ✓',1200);
 });
 
-document.getElementById('delpage').addEventListener('click',()=>{
+document.getElementById('delpage').addEventListener('click',async ()=>{
   if(pages.length===1){toast('Can\u2019t delete the last page',1600);return;}
-  if(!confirm('Delete Page '+(currentPage+1)+' and its conversation?')) return;
+  if((await askChoice('Delete Page '+(currentPage+1)+'?','The page and its conversation will be removed.',[['Cancel',null],['Delete page','ok',true]]))!=='ok') return;
   pages.splice(currentPage,1);
   if(currentPage>=pages.length) currentPage=pages.length-1;
   restorePage(currentPage);
@@ -4208,7 +4365,7 @@ async function maybeVerify(userContent, answerText, target){
         labelColor: '#2a6a3a',
         checkStyle: true
       });
-      scroll.scrollTo({top:Math.max(0, contentBottom()-scroll.clientHeight+140), behavior:'smooth'});
+      scrollBoardTo(contentBottom()-sH()+140);
       toast('🔍 Check added below the answer ✓',1800);
     }
   }catch(err){
@@ -4222,7 +4379,7 @@ async function maybeVerify(userContent, answerText, target){
         labelColor: '#9a3030',
         checkStyle: false
       });
-      scroll.scrollTo({top:Math.max(0, contentBottom()-scroll.clientHeight+140), behavior:'smooth'});
+      scrollBoardTo(contentBottom()-sH()+140);
     }
   }
 }
@@ -4338,7 +4495,7 @@ function placeBoardReply(text, opts){
       if(slot){ maxY = Math.max(maxY, boxTop+boxH+40); }
       else { boardNextY = boxTop + boxH + 40; maxY = Math.max(maxY, boardNextY); }
       if(SP) SP.setFocus(slot ? boxTop+boxH : null);   // a verification goes right under it
-      scroll.scrollTo({top:block.offsetTop-40, left:0, behavior:'smooth'});
+      scrollBoardTo(block.offsetTop-40, 0);
       scheduleAutosave();
       resolve();
     };
@@ -4587,8 +4744,8 @@ savemodal.addEventListener('click',e=>{if(e.target===savemodal)savemodal.classLi
 // ════════════════════════════════════════
 // SAVE / OPEN PROJECT (.scribo) — full editable state
 // ════════════════════════════════════════
-document.getElementById('save-project').addEventListener('click',async ()=>{
-  savemodal.classList.remove('open');
+document.getElementById('save-project').addEventListener('click',()=>{ savemodal.classList.remove('open'); saveProjectFile(); });
+async function saveProjectFile(){
   snapshotCurrent();                       // flush current page into pages[]
   const project = {
     format: 'scribo-project',
@@ -4615,9 +4772,74 @@ document.getElementById('save-project').addEventListener('click',async ()=>{
   a.click();
   URL.revokeObjectURL(a.href);
   toast(project.reader?'Project saved with '+project.reader.name+' ✓':'Project saved ✓',1800);
-});
+  dirtySince=0;
+  return true;
+}
 
-document.getElementById('open-project').addEventListener('click',()=>{
+// v1.8: Scribo's own dialog (browser confirm() pop-ups can be blocked in some apps/wrappers)
+function askChoice(title, text, buttons){
+  return new Promise(res=>{
+    const m=document.getElementById('choicemodal');
+    document.getElementById('choicetitle').textContent=title;
+    document.getElementById('choicetext').textContent=text;
+    const box=document.getElementById('choicebtns'); box.innerHTML='';
+    const done=v=>{ m.classList.remove('open'); document.removeEventListener('keydown',onKey,true); res(v); };
+    const onKey=e=>{ if(e.key==='Escape'){ e.preventDefault(); done(null); } };
+    buttons.forEach(([label,val,primary])=>{
+      const b=document.createElement('button'); b.textContent=label;
+      b.style.cssText="font-family:'Caveat',cursive;font-size:18px;padding:5px 14px;border-radius:8px;cursor:pointer;border:2px solid "+(primary?'#5a8ad0;background:#eef4fc;color:#1a3e7a':'var(--rule);background:var(--toolbar);color:#5a4030');
+      b.addEventListener('click',()=>done(val)); box.appendChild(b);
+    });
+    m.onclick=e=>{ if(e.target===m) done(null); };
+    document.addEventListener('keydown',onKey,true);
+    m.classList.add('open');
+    setTimeout(()=>{ const pb=[...box.children].find((b,i)=>buttons[i][2]); (pb||box.lastChild)?.focus(); },30);
+  });
+}
+// Is there anything on the board worth asking about?
+let dirtySince=0;
+function boardHasWork(){
+  try{
+    snapshotCurrent();
+    return pages.some(p=>(p.blocks&&p.blocks.length)||(p.textBlocks&&p.textBlocks.length)||(p.imgBlocks&&p.imgBlocks.length)||
+      (p.convHistory&&p.convHistory.length)||(p.chatHistory&&p.chatHistory.length)||p.chatHtml||p.maxY>90) || pdfOpen() || pages.length>1;
+  }catch(e){ return true; }
+}
+// Ask "save first?" before replacing the notebook; resolves false if cancelled
+async function confirmReplace(what){
+  if(!boardHasWork()) return true;
+  const v=await askChoice(what, 'Do you want to save the current notebook as a .scribo project first? Otherwise your current work will be replaced.',
+    [['Cancel',null],['Don\u2019t save','discard'],['Save first','save',true]]);
+  if(v===null) return false;
+  if(v==='save'){ const ok=await saveProjectFile(); if(!ok) return false; }
+  return true;
+}
+document.getElementById('new-project').addEventListener('click', async ()=>{
+  savemodal.classList.remove('open');
+  if(!(await confirmReplace('Start a new Scribo?'))) return;
+  newScribo();
+});
+function newScribo(){
+  // close the PDF reader too — a new notebook starts empty
+  if(pdfDoc){
+    clearTimeout(readerSaveT); readerStore.del('reader_pdf'); readerStore.del('reader_state');
+    lastPdfMarks=null; document.getElementById('pdfundomarks').style.display='none';
+    pdfBytes=null; pdfDoc=null; pdfAnnots={}; pdfConv=[]; pdfBaseW=0;
+    pdfPane.style.display='none'; document.getElementById('pdfreadtool').classList.remove('on');
+  }
+  pages=[blankPage()]; currentPage=0;
+  canvas.width=Math.round(sW()); paper.style.width='';
+  loadStateFromPage(pages[0]);
+  restorePage(0);
+  renderTabs();
+  undoStack=[]; if(typeof undoBtn!=='undefined'&&undoBtn) undoBtn.disabled=true;
+  scroll.scrollTop=0; scroll.scrollLeft=0;
+  try{ doAutosave(); }catch(e){}
+  toast('New Scribo ✓',1400);
+}
+
+document.getElementById('open-project').addEventListener('click',async ()=>{
+  if(!(await confirmReplace('Open another Scribo?'))) return;
   document.getElementById('projfile').click();
 });
 document.getElementById('projfile').addEventListener('change',e=>{
@@ -4629,7 +4851,6 @@ document.getElementById('projfile').addEventListener('change',e=>{
     if(!data || data.format!=='scribo-project' || !Array.isArray(data.pages)){
       toast('Not a valid Scribo project',2400); return;
     }
-    if(!confirm('Open this project? Any unsaved work in the current session will be replaced.')) return;
     savemodal.classList.remove('open');
     loadProject(data);
   };
@@ -5322,8 +5543,8 @@ function buildJobs(cmds,F){
 // ═════════ Animation ═════════
 function followY(y){
   if(y==null||!isFinite(y)) return;
-  const top=scroll.scrollTop,h=scroll.clientHeight;
-  if(y>top+h-150||y<top+30) scroll.scrollTo({top:Math.max(0,y-h*0.35),behavior:'smooth'});
+  const top=sTop(),h=sH();
+  if(y>top+h-150||y<top+30) scrollBoardTo(y-h*0.35);
 }
 function grow(need){
   if(need<=canvas.height) return;
@@ -5541,7 +5762,7 @@ const followOn=()=>localStorage.getItem('wb_followfocus')!=='0';
 // null = classic behaviour (append at the end of the board)
 function focusY(){
   if(!followOn()) return null;
-  const vt=scroll.scrollTop, vh=scroll.clientHeight, bottom=contentBottom();
+  const vt=sTop(), vh=sH(), bottom=contentBottom();
   if(bottom<=vt+vh-30) return null;                                          // the end is on screen
   if(FOCUS.y!=null && FOCUS.y>=vt-30 && FOCUS.y<=vt+vh+30) return FOCUS.y;   // where you last wrote
   return vt+vh*0.45;                                                         // where you're looking
@@ -5839,7 +6060,7 @@ async function perform(lesson,tok){
   reserve(F,3);
   ctx.save(); ctx.font='bold 14px "Patrick Hand",cursive'; ctx.fillStyle='#7a2a5a';
   ctx.fillText('🎙 ✦ '+aiLabel()+'  ·  voice',80,rowTop(F.row)-g*0.22); ctx.restore();
-  scroll.scrollTo({top:Math.max(0,rowTop(F.row)-120),left:0,behavior:'smooth'});
+  scrollBoardTo(rowTop(F.row)-120, 0);
   for(const st of lesson.steps){
     if(tok.dead) break;
     const say=speakable(st.say); caption(say,'teacher');
