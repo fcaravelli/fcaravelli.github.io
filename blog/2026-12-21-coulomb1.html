@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Coulomb phases: ice, heights, monopoles and pinch points – Francesco Caravelli</title>
+  <meta name="description" content="How the two-in, two-out ice rule creates an emergent electrostatics: spin ice, height models, Henley's Coulomb phase, pinch points and monopoles." />
+  <link rel="canonical" href="https://fcaravelli.github.io/blog/2026-12-21-coulomb1.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Coulomb phases: ice, heights, monopoles and pinch points" />
+  <meta property="og:description" content="How the two-in, two-out ice rule creates an emergent electrostatics: spin ice, height models, Henley's Coulomb phase, pinch points and monopoles." />
+  <meta property="og:url" content="https://fcaravelli.github.io/blog/2026-12-21-coulomb1.html" />
+  <meta property="og:image" content="https://fcaravelli.github.io/blog/images/farhan_asi_xmcd.jpg" />
+  <meta name="author" content="Francesco Caravelli" />
+
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    p.math { margin: 1rem 0; }
+    img.hero { max-width: 100%; height: auto; border-radius: 12px; }
+    .note { font-size: 0.95rem; opacity: 0.9; }
+    .hr { height: 1px; background: rgba(0,0,0,0.12); margin: 1.25rem 0; }
+    .toc { background: rgba(0,0,0,0.03); border-radius: 12px; padding: 1rem 1.25rem; }
+    .toc a { text-decoration: none; }
+    .callout { background: rgba(0,0,0,0.04); border-left: 4px solid rgba(0,0,0,0.18); padding: 0.9rem 1rem; border-radius: 10px; }
+    .kicker { letter-spacing: .06em; text-transform: uppercase; font-size: 0.85rem; opacity: .8; }
+    code.inline { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.92em; }
+    figure.post-figure { margin: 1.5rem 0; }
+    figure.post-figure img { width: 100%; height: auto; border-radius: 12px; }
+    figure.post-figure figcaption { font-size: 0.95rem; opacity: 0.9; margin-top: 0.65rem; }
+    .equation-block { overflow-x: auto; }
+    .photo-row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; align-items: flex-end; }
+    figure.post-figure .photo-row img { height: 260px !important; width: auto !important; max-width: 100%; border-radius: 12px; }
+    .credit { font-size: 0.82rem; opacity: 0.75; }
+    .pp-wrap { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .pp-wrap canvas { width: 300px; max-width: 100%; height: auto; border-radius: 10px; image-rendering: pixelated; }
+    .pp-controls { font-family: Inter, sans-serif; font-size: 0.92rem; min-width: 220px; flex: 1; }
+    .pp-controls input[type=range] { width: 100%; }
+  </style>
+
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6719988103594554"
+    crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script defer>
+    const KATEX_RENDER_OPTS = {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false,
+      macros: { "\\mathbbm": "\\mathbb" },
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    };
+
+    function renderKatexIn(el) {
+      if (!el) return;
+      if (typeof renderMathInElement !== "function") return;
+      renderMathInElement(el, KATEX_RENDER_OPTS);
+    }
+
+    function whenKatexReady(cb) {
+      const maxTries = 300;
+      let tries = 0;
+      const timer = setInterval(() => {
+        tries++;
+        if (typeof renderMathInElement === "function") {
+          clearInterval(timer);
+          cb();
+        } else if (tries >= maxTries) {
+          clearInterval(timer);
+          console.warn("KaTeX auto-render not available (renderMathInElement missing).");
+        }
+      }, 10);
+    }
+
+    function renderAllMath() {
+      renderKatexIn(document.querySelector("main.content"));
+    }
+
+    window.__renderAllMath = function () {
+      whenKatexReady(renderAllMath);
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      window.__renderAllMath();
+      window.addEventListener("load", () => window.__renderAllMath(), { once: true });
+    });
+  </script>
+</head>
+
+<body>
+  <div class="layout">
+    <div id="sidebar"></div>
+
+    <main class="content">
+
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-format="fluid"
+           data-ad-layout-key="-ef+6k-30-ac+ty"
+           data-ad-client="ca-pub-6719988103594554"
+           data-ad-slot="9710109684"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+
+      <section id="top">
+        <p class="kicker">spin ice • Coulomb phase • height models • monopoles • pinch points</p>
+        <h3>Coulomb phases: ice, heights, monopoles and pinch points</h3>
+        <p><em>December 21st, 2026</em></p>
+
+        <!-- TODO (Francesco): a few lines on the week, as in the other posts. -->
+        <p>
+          This is probably the last post before Christmas, and it is a physics one, again. I had wanted to write a post
+          about spin ice for some time, a proper one, but I also wanted to do it
+          properly, so I've been writing about this for some time. I actually have more space to discuss about this here than in
+          my upcoming book, the Volume 2 of the series. A few weeks ago, in the post on
+          <a href="2026-11-22-edge_coloring.html" target="_blank">edge coloring</a>, I mentioned that at Los Alamos I spent a good
+          amount of time on <strong>artificial spin ice</strong>, systems in which the degrees of freedom live on the <em>edges</em> of a
+          lattice and the rules live at the <em>vertices</em>. Today I want to talk about what is probably 
+          the most beautiful idea that came out of that field, and out of frustrated magnetism in general: the <strong>Coulomb phase</strong>. The short version is that a
+          local counting rule, "two in, two out", is enough to generate an emergent electrostatics, with a divergence-free field,
+          dipolar correlations, charges that interact through Coulomb's law, and strings that you cannot see energetically but
+          can see in a neutron scattering experiment. This is what underlies most of the "emergent monopole" narrative
+          in spin ice, and I find it to be a beautiful example of how a simple counting rule can generate a rich and unexpected physics.
+        </p>
+        <p>
+          I became exposed to spin ice thanks to Cristiano Nisoli, who was my mentor at Los Alamos for my first few years there,
+          and who has been a collaborator and a friend ever since. In the ten years I have known him, we had never worked together on
+          memristors. This is about to change (stay tuned).
+        </p>
+        <p>
+          That is also the personal reason for this post. Together with Alessandro Batignani and Cristiano, we are
+          about to publish a paper on this topic. I will not discuss it
+          in detail here, I will do that once it is out; but I want this post to be the background for it, so that the next one
+          can go straight to the point. The plan for this post is as follows. I first want to go back to the history:  water ice and Pauling's 
+          original counting argument. Then we will discuss the original spin ice, in rare-earth pyrochlores and
+          in arrays of nanomagnets,  how the ice rule becomes a divergence-free field, and in two dimensions a height model.
+          I will then discuss the late Chris Henley's picture of the Coulomb phase and its pinch points, what the charges are, in real and artificial spin ice,
+          and (vi) a short teaser of the paper.
+        </p>
+        <p>
+          Prerequisites to read this post are not much if know about this blog: a bit of statistical mechanics (partition functions, entropy), vector calculus, and
+          the idea of a Fourier transform. Graph theory helps but is introduced as we go.
+        </p>
+
+        <div class="toc">
+          <strong>Contents</strong>
+          <ul>
+            <li><a href="#ice">1. Ice, Pauling, and the ice rule</a></li>
+            <li><a href="#spinice">2. Spin ice: real and artificial</a></li>
+            <li><a href="#field">3. From arrows to a divergence-free field</a></li>
+            <li><a href="#height">4. Two dimensions: the height model</a></li>
+            <li><a href="#coulomb">5. Henley's Coulomb phase and pinch points</a></li>
+            <li><a href="#charges">6. What are the charges in spin ice?</a></li>
+            <li><a href="#graphs">7. The same story on any graph</a></li>
+            <li><a href="#teaser">8. A Coulomb phase without spins (teaser)</a></li>
+            <li><a href="#reading">9. Further reading</a></li>
+          </ul>
+        </div>
+
+        <div class="hr"></div>
+      </section>
+
+      <!-- ===================================================== -->
+      <section id="ice">
+        <h4>1. Ice, Pauling, and the ice rule</h4>
+
+        <p>
+          The story starts with water. Your body is made 70% of it, and water itself is combinatorially rich. 
+          In ordinary ice each oxygen sits at the center of a tetrahedron of four other oxygens, and
+          between any two neighboring oxygens there is exactly one proton. The proton is not in the middle of the bond: it sits close
+          to one of the two oxygens. The <strong>Bernal–Fowler ice rules</strong> say that every oxygen has exactly two protons close
+          to it and two far away, so that the molecule H$_2$O is preserved. If you draw an arrow on each bond pointing towards the
+          oxygen that "owns" the proton, the rule reads: <em>at every vertex, two arrows in and two arrows out</em>.
+        </p>
+        <figure class="post-figure">
+          <img src="images/ice_ih_lattice.png" alt="Crystal structure of ordinary hexagonal ice Ih: lattice, water molecule, and two views of the hydrogen-bonded network" />
+          <figcaption>
+            The real thing: the structure of ordinary (hexagonal) ice, ice I<sub>h</sub>. Oxygens are red, hydrogens white. Panel (c)(1), looking down
+            the hexagonal axis, shows the honeycomb of hydrogen-bonded oxygens; each oxygen has four neighbors, and the protons along the bonds
+            are the ones Pauling counted.
+            <br><span class="credit">Image: Psiĥedelisto, based on a version by Dbuckingham42,
+            <a href="https://commons.wikimedia.org/wiki/File:Ice_Ih_Crystal_Lattice.png" target="_blank">Wikimedia Commons</a>,
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.</span>
+          </figcaption>
+        </figure>
+        <figure class="post-figure">
+          <svg id="fig-water" viewBox="0 0 720 250" role="img" aria-label="Protons in water ice, the ice rule as arrows, and the six allowed vertices"></svg>
+          <figcaption>
+            <strong>Figure 1.</strong> (a) An oxygen (red) and its four neighbors, drawn flat for simplicity (in real ice they form a tetrahedron).
+            Each bond carries one proton (white), close to one end: two protons are close to the central oxygen, two are far.
+            (b) The same information as arrows pointing towards the oxygen that owns the proton: two in, two out.
+            (c) The six arrangements, out of $2^4=16$, that obey the ice rule. This is Pauling's $6/16$.
+          </figcaption>
+        </figure>
+
+        <p>
+          The rule is local, and it does not fix the configuration. In 1935 the famous chemist Linus Pauling made a <a href="https://doi.org/10.1021/ja01315a102" target="_blank">beautifully simple estimate</a> of how
+          many configurations survive. With $N$ oxygens there are $2N$ bonds, hence $2^{2N}$ proton arrangements. Of the $2^4=16$
+          arrangements of the four arrows around a vertex only $\binom{4}{2}=6$ obey the rule. Pretending that the vertices are
+          independent,
+        </p>
+        <p class="math">
+          $$W\simeq 2^{2N}\left(\frac{6}{16}\right)^{N}=\left(\frac{3}{2}\right)^{N},\qquad S_0=Nk_B\ln\frac{3}{2}.$$
+        </p>
+        <p>
+          This is a <em>residual entropy</em>: ice does not reach a unique ground state as $T\to0$, and calorimetry by <a href="https://doi.org/10.1021/ja01298a023" target="_blank">Giauque and Stout</a>
+          found a value remarkably close to Pauling's. If you happen to own Pauling's chemistry book (the cover is below),
+          open it at the first page: the author is introduced as "Research Professor, Linus Pauling Institute of Science and Medicine".
+          Not many people get to be a professor at an institute named after themselves!
+          The independence assumption is wrong, of course, because the vertices share
+          bonds and therefore constraints, but it turns out to be an excellent approximation in three dimensions. In two dimensions,
+          on the square lattice ("square ice", the six-vertex model at its symmetric point), Elliott Lieb <a href="https://doi.org/10.1103/PhysRev.162.162" target="_blank">solved the problem exactly</a>
+          in 1967, finding $W=(4/3)^{3N/2}\simeq1.5396^N$, against Pauling's $1.5^N$. That is probably one of Lieb's
+          most famous and beautiful results, both how it was derived and its consequences for exactly solvable models.
+        </p>
+        <figure class="post-figure">
+          <div class="photo-row">
+            <img src="images/pauling_1941.png" alt="Linus Pauling at Caltech, 1941" />
+            <img src="images/lieb_oberwolfach.jpeg" alt="Elliott H. Lieb at Oberwolfach" />
+          </div>
+          <figcaption>
+            Left: Linus Pauling at Caltech, around 1941, a few years after the ice paper, with one of his molecular models. Right: Elliott Lieb, who computed the exact entropy of square ice in 1967.
+            <br><span class="credit">Left: <em>The Big T</em>, Caltech yearbook, public domain, via
+            <a href="https://commons.wikimedia.org/wiki/File:Linus_Pauling_1941.png" target="_blank">Wikimedia Commons</a>.
+            Right: Renate Schmid, © Mathematisches Forschungsinstitut Oberwolfach, via
+            <a href="https://commons.wikimedia.org/wiki/File:Lieb,_Elliott_H._(1932).jpeg" target="_blank">Wikimedia Commons</a>,
+            <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.en" target="_blank">CC BY-SA 2.0 DE</a>.</span>
+          </figcaption>
+        </figure>
+
+
+        <figure class="post-figure" style="max-width: 320px; margin-left: auto; margin-right: auto;">
+          <img src="images/pauling_general_chemistry.png" alt="Cover of Linus Pauling's General Chemistry (Dover edition), showing an octahedron of small red atoms inside a cube of large yellow-green atoms" />
+          <figcaption>
+            The cover of the Dover edition of Pauling's <em>General Chemistry</em>.
+          </figcaption>
+        </figure>
+        <p>
+          I like the cover of Pauling's <em>General Chemistry</em> because it shows how Pauling thought: in terms of geometry.
+          There are six small red atoms at the vertices of an octahedron, and eight large yellow-green atoms at the corners of a cube
+          around it. Each large atom sits above one of the eight triangular faces of the octahedron and is bonded to the three red
+          atoms of that face. As far as I can tell, this is the core of the octahedral metal-halide clusters, such as
+          [Mo$_6$Cl$_8$]$^{4+}$, where six molybdenum atoms bound to each other are capped by eight chlorines. The picture also hides a
+          piece of mathematics. The cube and the octahedron are <em>dual</em> polyhedra: the faces of one correspond to the vertices
+          of the other. Putting an atom on every face of the octahedron is the same as building its dual. We will meet the same move in
+          Section 4, where the heights of square ice live on the plaquettes, that is, on the vertices of the dual lattice. The ice rule
+          has the same spirit: a local rule about how many neighbors an atom has, and where they sit.
+        </p>
+        <p>
+          Keep in mind the two facts that make ice special: the constraint is <strong>local</strong> (it involves only the arrows
+          at one vertex), and it leaves an <strong>extensive</strong> number of states. The whole Coulomb phase grows out of the
+          tension between the two.
+        </p>
+        <div class="hr"></div>
+      </section>
+
+      <!-- ===================================================== -->
+      <section id="spinice">
+        <h4>2. Spin ice: real and artificial</h4>
+
+        <h5>2.1 Rare-earth pyrochlores</h5>
+        <p>
+          In 1997 <a href="https://doi.org/10.1103/PhysRevLett.79.2554" target="_blank">Harris, Bramwell and collaborators</a> realized that the same counting appears in a magnet. Stefano Ruffo was telling me a month
+          or so ago of his encounter with Bramwell, and how he was excited to tell him abut spin ice. In the pyrochlore
+          compounds Ho$_2$Ti$_2$O$_7$ and Dy$_2$Ti$_2$O$_7$ the rare-earth ions sit on the corners of a lattice of corner-sharing
+          tetrahedra. Crystal fields force each magnetic moment to point along the local axis that joins the centers of the two
+          tetrahedra it belongs to, so each moment is an Ising variable: it points either <em>into</em> or <em>out of</em> a
+          given tetrahedron. The effective interaction between neighbors (exchange plus the nearest-neighbor part of the dipolar
+          interaction) is ferromagnetic, and because of the local axes this is frustrated: the best one can do on each tetrahedron
+          is <strong>two spins in, two spins out</strong>. This is the ice rule, with the spins playing the role of the protons and the
+          centers of the tetrahedra playing the role of the oxygens (they form a diamond lattice). <a href="https://doi.org/10.1038/20619" target="_blank">Ramirez and collaborators</a> measured
+          the entropy of Dy$_2$Ti$_2$O$_7$ in 1999 and found Pauling's value. Hence the name <strong>spin ice</strong>.
+        </p>
+        <figure class="post-figure" style="max-width: 420px; margin-left: auto; margin-right: auto;">
+          <img src="images/pyrochlore_spin_ice.png" alt="Fragment of the pyrochlore lattice with magnetic moments obeying the two-in two-out rule" />
+          <figcaption>
+            A piece of the pyrochlore lattice in a spin ice state. The rare-earth ions (blue) sit on the corners of corner-sharing tetrahedra, and
+            each moment (cyan arrow) points into or out of the two tetrahedra it belongs to. Every tetrahedron has two in and two out.
+            <br><span class="credit">Image: Mjpgngras,
+            <a href="https://commons.wikimedia.org/wiki/File:Fragment_of_pyrochlore_lattice_in_spin_ice_state.png" target="_blank">Wikimedia Commons</a>,
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.</span>
+          </figcaption>
+        </figure>
+        <figure class="post-figure">
+          <svg id="fig-tetra" viewBox="0 0 720 300" role="img" aria-label="Two corner-sharing tetrahedra of pyrochlore spin ice, in the ice state and with a monopole pair"></svg>
+          <figcaption>
+            <strong>Figure 2.</strong> Two corner-sharing tetrahedra of the pyrochlore lattice. Each spin sits on a corner and points along the
+            line joining the centers of the two tetrahedra it belongs to, either into or out of each of them. (a) Both tetrahedra obey the ice rule,
+            two in and two out. (b) Flipping the shared spin (red) makes one tetrahedron three-in–one-out and the other one-in–three-out: a pair
+            of opposite charges, sitting at the centers of the tetrahedra. Section 6 explains in which sense these are magnetic monopoles.
+          </figcaption>
+        </figure>
+
+        <p>
+          Real spin ice has a subtlety that will be important below. The dipolar interaction is long-ranged, $\propto1/r^3$, and one
+          would expect it to lift the degeneracy and select an ordered state. It almost does not: the ice-rule states are, to a very
+          good approximation, degenerate even with the full dipolar interaction. The reason (<a href="https://doi.org/10.1103/PhysRevLett.95.217201" target="_blank">Isakov, Moessner, Sondhi and Castelnovo</a>)
+          is the "dumbbell" picture which we will discuss later, in which the dipolar energy becomes a Coulomb energy of charges that vanish on
+          ice-rule states.
+        </p>
+
+        <h5>2.2 Artificial spin ice</h5>
+        <p>
+          In 2006 <a href="https://doi.org/10.1038/nature04447" target="_blank">Wang, Schiffer and collaborators</a> built the ice rule by hand. Cristiano Nisoli was the the second last author, and the
+          leading theoretical author of the manuscript. That was one of the cover of Nature in 2006. 
+          They lithographically patterned elongated permalloy
+          islands, each a few hundred nanometers long, on the bonds of a square lattice. Each island is a single magnetic domain, so
+          its moment is an arrow along the bond: an Ising spin on an edge. At each vertex four islands meet, and their magnetostatic
+          interaction favors configurations in which the "in" and "out" arrows balance. This is <strong>artificial square ice</strong> (Figure 5 shows what the islands and their vertices look like),
+          and its great advantage is that the arrows can be imaged one by one, with magnetic force microscopy or X-ray photoemission
+          microscopy. Kagome versions followed (three islands per vertex), as well as <a href="https://doi.org/10.1103/PhysRevLett.97.228302" target="_blank">colloidal ices</a> (Libál, Reichhardt and Olson
+          Reichhardt; <a href="https://doi.org/10.1038/ncomms10575" target="_blank">Ortiz-Ambriz and Tierno</a>), and more recently a "qubit spin ice" on a quantum annealer (<a href="https://doi.org/10.1126/science.abe2824" target="_blank">King and collaborators</a>).
+          Either way, the 2006 paper was important because it did show that you could (borrowing the words of Cristiano) 
+          take models that before were textbook exercises, and make them real. This is like a Meccano for frustrated magnetism.
+        </p>
+        <p>
+          The square geometry has a catch: the four islands at a vertex are not equivalent (two are perpendicular, two are collinear),
+          and the six two-in–two-out vertices split into two energy classes, "type I" and "type II". The degeneracy is lifted and the
+          ground state is ordered. <a href="https://doi.org/10.1103/PhysRevLett.96.237202" target="_blank">Möller and Moessner</a> proposed to restore it by lifting one sublattice of islands vertically, and
+          <a href="https://doi.org/10.1038/nature20155" target="_blank">Perrin, Canals and Rougemaille</a> did exactly that in 2016, observing an extensive degeneracy and the pinch points of Section 5.
+          The early arrays were also athermal: the islands are too large to flip thermally, and the arrays were "annealed" by
+          rotating demagnetization protocols. <a href="https://doi.org/10.1103/PhysRevLett.98.217203" target="_blank">Cristiano Nisoli and collaborators</a> showed that even then the statistics of the vertices
+          is described by an effective temperature, and thermally active arrays (<a href="https://doi.org/10.1038/nphys1853" target="_blank">Morgan, Marrows and collaborators</a>; Farhan and
+          collaborators) later made the analogy literal. Cristiano, Moessner and Schiffer reviewed all of this in <a href="https://doi.org/10.1103/RevModPhys.85.1473" target="_blank">Rev. Mod. Phys.</a> in 2013.
+          My colleagues and collaborators Alan Farhan and Michael Saccone wrote, together with many others, a <a href="https://doi.org/10.1126/sciadv.aav6380" target="_blank">Science Advances paper</a> on the dynamics of
+          these monopoles. Actually, that was one of first papers in which you could track the dynamics of these charges, and in fact we used this 
+          techniques in our later papers on dynamical arrest and memory in ASI.
+        </p>
+        <p>
+          A large part of what we know about <em>thermal</em> artificial spin ice comes from Laura Heyderman's group at the Paul Scherrer
+          Institute and ETH Zurich. Using X-ray photoemission microscopy at the Swiss Light Source, they made the islands small and thin enough
+          to flip at room temperature, and then watched them do it: Farhan, Heyderman and collaborators
+          <a href="https://doi.org/10.1103/PhysRevLett.111.057204" target="_blank">observed the thermal relaxation of artificial square ice directly</a>, and
+          <a href="https://doi.org/10.1038/nphys2613" target="_blank">mapped the energy landscape of small, finite clusters of islands</a>, island by island, both in 2013.
+          With Anghinolfi and collaborators they followed
+          <a href="https://doi.org/10.1038/ncomms9278" target="_blank">thermodynamic phase transitions in a kagome array</a> (2015), and with Gliga and collaborators they built an
+          <a href="https://doi.org/10.1038/nmat5007" target="_blank">artificial spin ratchet</a>, a thermally driven array with an emergent chirality (2017). The same group,
+          with Mengotti and Braun, had earlier provided the <a href="https://doi.org/10.1038/nphys1794" target="_blank">real-space images of monopoles and Dirac strings</a> in
+          kagome ice discussed in Section 6. For an overview of the field, the review by
+          <a href="https://doi.org/10.1038/s42254-019-0118-3" target="_blank">Skjærvø, Marrows, Stamps and Heyderman</a> in Nature Reviews Physics is an excellent entry point.
+        </p>
+        <figure class="post-figure" style="max-width: 480px; margin-left: auto; margin-right: auto;">
+          <img src="images/farhan_asi_xmcd.jpg" alt="X-ray magnetic circular dichroism image of a thermally active artificial spin ice, with arrows marking each island's magnetization" />
+          <figcaption>
+            What artificial spin ice looks like in the lab: an X-ray magnetic circular dichroism image of a thermally active array of nanomagnets
+            (a "dice" lattice), with an arrow on each island giving the direction of its magnetization. The array is relaxing from an excited state
+            towards equilibrium, and every vertex charge can be read off the picture.
+            <br><span class="credit">Frame from Supplementary Movie 1 of A. Farhan <em>et al.</em>,
+            <a href="https://doi.org/10.1038/ncomms12635" target="_blank">Nat. Commun. <strong>7</strong>, 12635 (2016)</a>, via
+            <a href="https://commons.wikimedia.org/wiki/File:Thermodynamics-of-emergent-magnetic-charge-screening-in-artificial-spin-ice-ncomms12635-s2.ogv" target="_blank">Wikimedia Commons</a>,
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</span>
+          </figcaption>
+        </figure>
+
+        <div class="hr"></div>
+      </section>
+
+      <!-- ===================================================== -->
+      <section id="field">
+        <h4>3. From arrows to a divergence-free field</h4>
+
+        <p>
+          Now so far this might seem a bit abstract. How do you connect a bunch of "charge conserving" arrows
+          to magnetism. Here is the key step. Orient every bond of the lattice (for square ice, every edge along $+\hat x$ or $+\hat y$; for
+          pyrochlore spin ice, from one sublattice of the diamond lattice to the other), and define an edge variable
+          $\sigma_e=\pm1$: $+1$ if the arrow agrees with the orientation, $-1$ otherwise. Now read $\sigma_e$ as a <em>flux</em>
+          through edge $e$. The ice rule then says that the net flux out of every vertex vanishes:
+        </p>
+        <p class="math">
+          $$Q_v\equiv\sum_{e\ \text{out of}\ v}\sigma_e-\sum_{e\ \text{into}\ v}\sigma_e=0\qquad\text{for every vertex }v.$$
+        </p>
+        <p>
+          This is a lattice version of $\nabla\cdot\mathbf B=0$. The ice rule is a <strong>Gauss law with no charges</strong>, and
+          a configuration that violates it at a vertex has a nonzero divergence there, that is, a <em>charge</em> $Q_v$. On the square lattice
+          a single flipped arrow changes $Q$ by $\pm2$ at its two ends; the allowed values are $Q_v\in\{0,\pm2,\pm4\}$.
+        </p>
+        <p>
+          Nothing in this rewriting is approximate: it is a change of language. The content comes when we ask what a <em>typical</em>
+          divergence-free configuration looks like, among the exponentially many. The answer is that, coarse grained, it looks like a
+          random magnetic field with a Gaussian distribution, and that is the Coulomb phase. Before getting there, let me take a detour
+          through two dimensions, where the divergence-free constraint can be solved explicitly. Now, there is a graph theoretical way of
+          describing this, I might come back to it in a future post, but here I will use a more physical language, 
+          which is the one used by Henley in his review.
+        </p>
+        <div class="hr"></div>
+      </section>
+
+      <!-- ===================================================== -->
+      <section id="height">
+        <h4>4. Two dimensions: the height model</h4>
+
+        <p>
+          In the plane, a divergence-free vector field is a rotated gradient: if $\nabla\cdot\mathbf B=0$ then
+          $\mathbf B=\hat z\times\nabla h$ for some scalar $h$, i.e. $B_x=-\partial_yh$, $B_y=\partial_xh$ (up to a conventional sign). On the lattice
+          the same thing is true, with $h$ living on the <em>plaquettes</em> (the vertices of the dual lattice): walking from one plaquette
+          to the next you cross one edge, and the height changes by $\pm1$ according to the direction of the arrow you cross. Going once
+          around a vertex you cross its four edges, and the total change of $h$ is exactly $Q_v$. So:
+        </p>
+        <div class="callout">
+          <strong>The height is single-valued if and only if the ice rule holds.</strong> A charge $Q_v\ne0$ is a dislocation of the
+          height field: going around it, $h$ does not come back to itself but jumps by $Q_v$.
+        </div>
+        <p>
+          This maps square ice onto a <strong>height model</strong> (for the six-vertex model this is <a href="https://doi.org/10.1103/PhysRevLett.38.993" target="_blank">van Beijeren's</a> body-centered
+          solid-on-solid model of a crystal surface), and Figure 3 shows the construction on a small patch of lattice. Heights are
+          a classic tool, which I already used for <a href="2026-04-13-dimer1.html" target="_blank">dimers</a>: the dimer coverings
+          of the square lattice also map to heights, and for the same reason.
+        </p>
+        <p>
+          Why is this useful? Because the number of microscopic configurations compatible with a given smooth height profile $h(\mathbf r)$
+          depends on how tilted the profile is. A flat profile can be realized in many ways; a maximally tilted one (all arrows along
+          $+\hat x$ and $+\hat y$, which is a perfectly ordered state) in only one. Writing the entropy of a coarse-grained profile as
+          $S[h]$, to lowest order in gradients
+        </p>
+        <p class="math">
+          $$Z=\sum_{\text{ice states}}1\;\simeq\;\int\mathcal Dh\;e^{S[h]/k_B},\qquad \frac{S[h]}{k_B}\simeq\text{const}-\frac{K}{2}\int d^2r\,|\nabla h|^2 .$$
+        </p>
+        <p>
+          The free energy is <em>entirely entropic</em>: there is no energy in the problem, all ice states cost the same, and yet the
+          surface has a stiffness $K$. This is a Gaussian free field, the "rough" phase of a crystal surface, and its height fluctuations
+          grow logarithmically,
+          $\langle[h(\mathbf r)-h(0)]^2\rangle\simeq\frac{1}{\pi K}\ln r$. Since $\mathbf B=\hat z\times\nabla h$, the field
+          correlations are two derivatives of a logarithm: they decay as $1/r^2$, with a dipolar angular dependence. This is the
+          two-dimensional Coulomb phase.
+        </p>
+
+        <figure class="post-figure">
+          <svg id="fig-ice" viewBox="0 0 640 330" role="img" aria-label="Square ice configuration with heights on plaquettes, and a Dirac string with two monopoles"></svg>
+          <figcaption>
+            <strong>Figure 3.</strong> (a) An ice-rule configuration of square ice, obtained from the ordered "type I" state by flipping
+            directed plaquettes at random. Every vertex has two arrows in and two out, and the numbers on the plaquettes are the heights:
+            crossing an arrow changes $h$ by $\pm1$, and the result is consistent around every vertex. (b) The same configuration after
+            reversing the arrows along a directed path (red), a Dirac string. Every interior vertex of the path still obeys the ice rule,
+            and only the two ends carry charges $Q=\pm2$. Around either end the height is no longer single-valued.
+          </figcaption>
+        </figure>
+        <div class="hr"></div>
+      </section>
+
+      <!-- ===================================================== -->
+      <section id="coulomb">
+        <h4>5. Henley's Coulomb phase and pinch points</h4>
+
+        <p>
+          Christopher Henley (Cornell) gave this picture its name and its general form, in a 2010 review in Annual Reviews of Condensed Matter
+          Physics simply called <a href="https://doi.org/10.1146/annurev-conmatphys-070909-104138" target="_blank"><em>The "Coulomb phase" in frustrated systems</em></a>. The argument works in any dimension and for any system with
+          the same structure, and Henley showed that this structure is everywhere: ice and spin ice, dimer models on bipartite lattices (in three
+          dimensions, <a href="https://doi.org/10.1103/PhysRevLett.91.167004" target="_blank">Huse, Krauth, Moessner and Sondhi</a>), pyrochlore antiferromagnets with classical Heisenberg spins (Isakov, Gregor, Moessner
+          and Sondhi; <a href="https://doi.org/10.1103/PhysRevB.71.014424" target="_blank">Henley 2005</a>), and more. The recipe has four steps:
+        </p>
+        <ol>
+          <li><strong>A hard local constraint</strong> on discrete variables, which can be written as a lattice Gauss law $\nabla\cdot\mathbf B=0$.</li>
+          <li><strong>Coarse graining</strong>: average the discrete fluxes over a region to get a smooth field $\mathbf B(\mathbf r)$.</li>
+          <li><strong>An entropic weight</strong>: the number of microstates compatible with $\mathbf B(\mathbf r)$ is maximal for $\mathbf B=0$ and, to lowest order, Gaussian,
+            $$P[\mathbf B]\propto\exp\Big[-\frac{K}{2}\int d^dr\,|\mathbf B|^2\Big]\quad\text{with}\quad\nabla\cdot\mathbf B=0 .$$</li>
+          <li><strong>Defects</strong>: configurations that violate the constraint carry charges, which interact through the field.</li>
+        </ol>
+        <p>
+          In two dimensions, $\mathbf B=\hat z\times\nabla h$ turns step 3 into the height model of Section 4. In three dimensions there is no height,
+          but nothing else changes. The distribution is Gaussian, so everything follows from the two-point function. In Fourier space the constraint
+          says $\mathbf q\cdot\mathbf B(\mathbf q)=0$: only the components transverse to $\mathbf q$ fluctuate, and they do so with weight $1/K$:
+        </p>
+        <p class="math">
+          $$\langle B_i(\mathbf q)B_j(-\mathbf q)\rangle=\frac{1}{K}\Big(\delta_{ij}-\frac{q_iq_j}{q^2}\Big).$$
+        </p>
+        <p>
+          This is the transverse projector, exactly the propagator of a photon in Coulomb gauge. In real space it is the field of a dipole,
+          $\langle B_i(\mathbf r)B_j(0)\rangle\propto(3\hat r_i\hat r_j-\delta_{ij})/r^d$: <strong>power-law correlations without any critical point</strong>,
+          in a whole phase, generated only by entropy. That a system with no long-range order and no tuning has algebraic correlations is
+          the surprise of the Coulomb phase, and the name comes from the fact that the effective theory is (Euclidean) magnetostatics.
+        </p>
+        <p>
+          The experimental signature is in the structure factor. Look at the $xx$ component, $1-q_x^2/q^2$. As $\mathbf q\to0$ it does not have a limit:
+          along $q_y$ it tends to one, along $q_x$ to zero. In a scattering experiment the intensity forms a bow tie, sharp at $\mathbf q=0$ (and at the
+          equivalent reciprocal lattice points), the <strong>pinch point</strong>. Pinch points were first discussed for ice-rule ferroelectrics by <a href="https://doi.org/10.1103/PhysRevB.21.5212" target="_blank">Youngblood, Axe and McCoy</a>
+          in 1980, predicted for spin ice by <a href="https://doi.org/10.1103/PhysRevLett.93.167204" target="_blank">Isakov and collaborators</a> in 2004, and <a href="https://doi.org/10.1126/science.1177582" target="_blank">observed by polarized neutron scattering</a> on Ho$_2$Ti$_2$O$_7$ by Fennell,
+          Bramwell and collaborators in 2009.
+        </p>
+        <p>
+          Charges change the picture in a predictable way. A finite density of mobile monopoles screens the field, exactly as ions screen the electric field
+          in a Debye–Hückel plasma, and the projector acquires a mass, $q_iq_j/q^2\to q_iq_j/(q^2+\xi^{-2})$. The bow tie is rounded off on the scale
+          $1/\xi$, and the width of a pinch point is a direct measurement of the monopole density. Figure 4 lets you play with this on the square lattice,
+          where the exact lattice form of the projector is $\sin^2(q_y/2)/[\sin^2(q_x/2)+\sin^2(q_y/2)]$ (Section 7).
+        </p>
+
+        <figure class="post-figure">
+          <div class="pp-wrap">
+            <canvas id="fig-pp" width="200" height="200" aria-label="Pinch point structure factor of square ice"></canvas>
+            <div class="pp-controls">
+              <label for="pp-xi"><strong>Screening</strong> $\xi^{-1}$: <span id="pp-xi-val">0.00</span></label><br>
+              <input id="pp-xi" type="range" min="0" max="1.5" step="0.01" value="0">
+              <p class="note" style="margin-top:0.6rem">
+                Move the slider to add monopoles. At $\xi^{-1}=0$ the bow ties are perfectly sharp; with screening they are rounded
+                and the intensity at the pinch point is filled in.
+              </p>
+            </div>
+          </div>
+          <figcaption>
+            <strong>Figure 4.</strong> The structure factor $S_{xx}(\mathbf q)$ of the square-lattice Coulomb phase for
+            $q_x,q_y\in[-2\pi,2\pi]$ (horizontal: $q_x$, vertical: $q_y$), with a phenomenological screening length $\xi$:
+            $S_{xx}=(s_y+\xi^{-2})/(s_x+s_y+\xi^{-2})$, $s_i=4\sin^2(q_i/2)$. Bright is one, dark is zero.
+            Pinch points sit at $\mathbf q=0$ and at the equivalent points $(\pm2\pi,0)$, $(0,\pm2\pi)$, $(\pm2\pi,\pm2\pi)$.
+          </figcaption>
+        </figure>
+        <div class="hr"></div>
+      </section>
+
+      <!-- ===================================================== -->
+      <section id="charges">
+        <h4>6. What are the charges in spin ice?</h4>
+
+        <p>
+          Flip one spin in an ice-rule state of pyrochlore spin ice. The two tetrahedra that share it become "three-in–one-out" and
+          "one-in–three-out": a pair of opposite charges. Now flip a neighboring spin of one of the defective tetrahedra, chosen so
+          that this tetrahedron goes back to two-in–two-out: the charge has hopped to the next tetrahedron. Repeating, the two charges
+          can be separated arbitrarily far, connected by the chain of flipped spins, a <strong>Dirac string</strong> (Figure 3b is the
+          square-lattice version). In the nearest-neighbor model every intermediate tetrahedron obeys the ice rule, so the string costs
+          no energy: the charges are <em>deconfined</em>, free quasiparticles that carry half of the "dipole" made by the original spin flip.
+          This is fractionalization in a classical magnet.
+        </p>
+
+        <h5>6.1 Entropic charges and magnetic charges</h5>
+        <p>
+          There are two levels at which these defects behave like charges, and it is worth separating them.
+        </p>
+        <p>
+          The first is <strong>entropic</strong>, and holds for any Coulomb phase. A charge is a source in the Gauss law, $\nabla\cdot\mathbf B=Q\,\delta(\mathbf r)$,
+          so it forces a $1/r^{d-1}$ field around itself, and the Gaussian weight of step 3 makes the configurations compatible with that field less numerous.
+          Two opposite charges reduce the entropic cost by being close, so they attract with a free energy that is Coulomb-like,
+          $\propto k_BT/(K\,r)$ in three dimensions and $\propto(k_BT/K)\ln r$ in two. This is an interaction mediated entirely by counting.
+        </p>
+        <p>
+          The second is <strong>energetic</strong>, and is special to the dipolar spin ices. <a href="https://doi.org/10.1038/nature06433" target="_blank">Castelnovo, Moessner and Sondhi</a> (Nature, 2008)
+          replaced each magnetic moment $\mu$ by a dumbbell, a pair of opposite magnetic charges $\pm\mu/a_d$ sitting at the centers of the two
+          tetrahedra it connects, with $a_d$ the distance between those centers (the diamond-lattice bond). The total charge of a tetrahedron is then
+          the sum of the four dumbbell ends inside it. On a two-in–two-out tetrahedron it is zero, which is why the dipolar interaction barely lifts
+          the ice degeneracy; on a three-in–one-out tetrahedron it is
+        </p>
+        <p class="math">
+          $$Q=\pm\frac{2\mu}{a_d},\qquad E(r)=-\frac{\mu_0}{4\pi}\frac{Q^2}{r}\quad\text{for a pair at distance }r.$$
+        </p>
+        <p>
+          These are genuine magnetic monopoles, interacting through the magnetic Coulomb law, with a charge that is not quantized as Dirac's
+          and is set by the material. Maxwell is not violated: they are sources of the field $\mathbf H$ (equivalently of the magnetization $\mathbf M$),
+          while $\nabla\cdot\mathbf B=0$ continues to hold microscopically. The Dirac string, energetically invisible, is visible in neutrons: Morris,
+          Tennant and collaborators <a href="https://doi.org/10.1126/science.1178868" target="_blank">observed the strings</a> in Dy$_2$Ti$_2$O$_7$ in 2009, and Bramwell and collaborators <a href="https://doi.org/10.1038/nature08500" target="_blank">studied the monopole current</a>
+          ("magnetricity") the same year. <a href="https://doi.org/10.1038/nphys1227" target="_blank">Jaubert and Holdsworth</a> showed that the slow dynamics of spin ice at low temperature is the dynamics of
+          a dilute monopole gas, and <a href="https://doi.org/10.1134/1.2103216" target="_blank">Ryzhkin</a> had already formulated the relaxation of these materials in terms of magnetic charges in 2005.
+        </p>
+
+        <h5>6.2 Charges in artificial spin ice</h5>
+        <p>
+          In artificial spin ice the charge is defined in the same way, but it can be counted directly in a microscope image. Assign to each
+          island the dumbbell $\pm q$ at its two ends, and add the ends that meet at a vertex: $Q_v=q\,(n_{\rm in}-n_{\rm out})$.
+        </p>
+        <ul>
+          <li><strong>Square ice</strong> (four islands per vertex): the ice-rule vertices (types I and II) are neutral, three-in–one-out vertices
+            (type III) carry $\pm2q$, and all-in or all-out vertices (type IV) carry $\pm4q$. Since type I and type II differ in energy, an isolated
+            pair of type-III charges is joined by a string of type-II vertices with a finite <em>tension</em>: the charges are confined, unless the degeneracy
+            is restored as in Perrin <em>et al.</em></li>
+          <li><strong>Kagome ice</strong> (three islands per vertex): an odd number of arrows can never balance, so every vertex is charged.
+            The "ice rule" is two-in–one-out or one-in–two-out, $Q_v=\pm q$, and the defects are $\pm3q$. The physics is then that of a
+            <em>charge-ordering</em>: at low temperature the $\pm q$ charges order in a crystal while the spins remain disordered, and only at
+            even lower temperature do the spins order (<a href="https://doi.org/10.1103/PhysRevB.80.140409" target="_blank">Möller and Moessner</a>; <a href="https://doi.org/10.1103/PhysRevLett.106.207202" target="_blank">Chern, Mellado and Tchernyshyov</a>). <a href="https://doi.org/10.1038/nphys1628" target="_blank">Ladak and collaborators</a> and Mengotti,
+            Heyderman and collaborators <a href="https://doi.org/10.1038/nphys1794" target="_blank">imaged monopoles and Dirac strings in real space</a> in kagome arrays in 2010–2011.</li>
+        </ul>
+        <figure class="post-figure">
+          <svg id="fig-asi" viewBox="0 0 720 230" role="img" aria-label="Vertex types of artificial square ice and a kagome vertex, with their charges"></svg>
+          <figcaption>
+            <strong>Figure 5.</strong> Vertices of artificial spin ice, drawn as nanomagnet islands with their magnetization. The four classes of the
+            16 square-ice vertices, with their multiplicity and charge $Q_v=q\,(n_{\rm in}-n_{\rm out})$: types I and II obey the ice rule and are neutral
+            (type I has no net moment and the lowest energy), type III carries $\pm2q$ and type IV $\pm4q$. On the right, a kagome vertex: with three
+            islands the ice rule leaves a charge $\pm q$ on every vertex.
+          </figcaption>
+        </figure>
+
+        <p>
+          There is a nice difference between the two settings. In the pyrochlores monopoles are thermal excitations and the Coulomb phase is
+          seen through neutrons, an average over a macroscopic crystal. In artificial ice the arrays are small but every arrow is visible, so one
+          can count charges, follow strings and compute correlators from snapshots. The theory is the same.
+        </p>
+        <div class="hr"></div>
+      </section>
+
+      <!-- ===================================================== -->
+      <section id="graphs">
+        <h4>7. The same story on any graph</h4>
+
+        <p>
+          Nothing above needs a lattice. Take any graph with $V$ vertices and $E$ edges, orient each edge, and let $B$ be the $E\times V$
+          incidence matrix ($B_{e,t(e)}=+1$ at the tail, $B_{e,h(e)}=-1$ at the head). For a node potential $\boldsymbol\psi$, $B\boldsymbol\psi$
+          is the list of drops along the edges, a discrete gradient. For an edge flux $\boldsymbol\sigma$, $B^{\mathsf T}\boldsymbol\sigma$ is the net
+          outflow at each node, a discrete divergence. The ice rule is $B^{\mathsf T}\boldsymbol\sigma=0$, and the charges are $\mathbf Q=B^{\mathsf T}\boldsymbol\sigma$.
+        </p>
+        <p>
+          Every edge vector splits uniquely into a gradient part and a divergence-free (cycle) part: this is the discrete Hodge decomposition,
+          and the projector on the cycle part is
+        </p>
+        <p class="math">
+          $$\Omega=I-B\,L^{+}B^{\mathsf T},\qquad L=B^{\mathsf T}B ,$$
+        </p>
+        <p>
+          with $L$ the graph Laplacian and $L^+$ its pseudo-inverse. On the square lattice, with every edge along $+\hat x$ or $+\hat y$, a plane wave
+          gives $(B\psi)_{(\mathbf r,i)}=(1-e^{iq_i})\psi$, and the $xx$ component of $\Omega$ is
+          $\sin^2(q_y/2)/[\sin^2(q_x/2)+\sin^2(q_y/2)]\to1-q_x^2/q^2$: <strong>the pinch point is the cycle-space projector of the graph</strong>, the one plotted in Figure 4.
+        </p>
+        <p>
+          The gradient part, in turn, is the field of the charges on a network of unit resistors. Its squared norm is a Coulomb energy,
+        </p>
+        <p class="math">
+          $$\|(I-\Omega)\boldsymbol\sigma\|^2=\mathbf Q^{\mathsf T}L^+\mathbf Q=-\frac12\sum_{n,m}Q_n\,R^{\rm eff}_{nm}\,Q_m ,$$
+        </p>
+        <p>
+          where $R^{\rm eff}_{nm}$ is the effective resistance between nodes $n$ and $m$, a pair $\pm Q$ costing $Q^2R^{\rm eff}_{nm}$. The effective
+          resistance is the graph's Coulomb potential: it grows like $\ln r$ on the square lattice and tends to a constant on the cubic lattice, which is
+          the electrostatic statement that charges are logarithmically bound in two dimensions and free in three. I discussed effective resistances and
+          the incidence matrix in the posts on <a href="2026-02-12-resistors1.html" target="_blank">resistor networks</a> and on
+          <a href="2026-11-15-cramer-rao-unknown-resistors.html" target="_blank">unknown resistors</a>. The spin ice chapter of <em>Practical Statistical
+          Mechanics, Volume 2</em> (with Diego Dalvit) is written in this language.
+        </p>
+        <div class="hr"></div>
+      </section>
+
+      <!-- ===================================================== -->
+      <section id="teaser">
+        <h4>8. A Coulomb phase without spins (teaser)</h4>
+
+        <p>
+          Section 7 should make one thing suspicious: the incidence matrix, the cycle projector $\Omega$ and the effective resistance are exactly the
+          objects of circuit theory. Kirchhoff's current law is $B^{\mathsf T}\mathbf i=0$, a Gauss law with no charges. So it is natural to ask whether
+          some electrical network has a Coulomb phase of its own, with emergent charges that are <em>not</em> electric charges.
+        </p>
+        <p>
+          The answer is yes, and it is the subject of the paper with Alessandro Batignani and Cristiano Nisoli, <em>The Coulomb phase of memristive networks</em>.
+          In a network of memristive devices, the polarity of each device is an arrow on an edge, and the polarity pattern is a spin configuration, with
+          its own vertex charges and Dirac strings. The difference is that the polarities are fixed at fabrication, so the "spins" are quenched disorder
+          and the monopoles cannot be annealed away. Something else plays the role of the annealing, and the pinch points show up in an unexpected place.
+          I will tell the full story once the paper is out.
+        </p>
+        <p>
+          There are also a few experimental papers from Planckian, but I will write about those separately, in an upcoming blog post.
+        </p>
+        <div class="hr"></div>
+      </section>
+
+      <!-- ===================================================== -->
+      <section id="reading">
+        <h4>9. Further reading</h4>
+        <ul>
+          <li>L. Pauling, <a href="https://doi.org/10.1021/ja01315a102" target="_blank">J. Am. Chem. Soc. <strong>57</strong>, 2680 (1935)</a>; E. H. Lieb, <a href="https://doi.org/10.1103/PhysRev.162.162" target="_blank">Phys. Rev. <strong>162</strong>, 162 (1967)</a>.</li>
+          <li>M. J. Harris <em>et al.</em>, <a href="https://doi.org/10.1103/PhysRevLett.79.2554" target="_blank">Phys. Rev. Lett. <strong>79</strong>, 2554 (1997)</a>; A. P. Ramirez <em>et al.</em>, <a href="https://doi.org/10.1038/20619" target="_blank">Nature <strong>399</strong>, 333 (1999)</a>;
+            S. T. Bramwell and M. J. P. Gingras, <a href="https://doi.org/10.1126/science.1064761" target="_blank">Science <strong>294</strong>, 1495 (2001)</a>.</li>
+          <li>C. L. Henley, <em>The "Coulomb phase" in frustrated systems</em>, <a href="https://doi.org/10.1146/annurev-conmatphys-070909-104138" target="_blank">Annu. Rev. Condens. Matter Phys. <strong>1</strong>, 179 (2010)</a>.</li>
+          <li>S. V. Isakov, K. Gregor, R. Moessner and S. L. Sondhi, <a href="https://doi.org/10.1103/PhysRevLett.93.167204" target="_blank">Phys. Rev. Lett. <strong>93</strong>, 167204 (2004)</a>; T. Fennell <em>et al.</em>, <a href="https://doi.org/10.1126/science.1177582" target="_blank">Science <strong>326</strong>, 415 (2009)</a>.</li>
+          <li>C. Castelnovo, R. Moessner and S. L. Sondhi, <a href="https://doi.org/10.1038/nature06433" target="_blank">Nature <strong>451</strong>, 42 (2008)</a>; D. J. P. Morris <em>et al.</em>, <a href="https://doi.org/10.1126/science.1178868" target="_blank">Science <strong>326</strong>, 411 (2009)</a>;
+            C. Castelnovo, R. Moessner and S. L. Sondhi, <a href="https://doi.org/10.1146/annurev-conmatphys-020911-125058" target="_blank">Annu. Rev. Condens. Matter Phys. <strong>3</strong>, 35 (2012)</a>.</li>
+          <li>R. F. Wang <em>et al.</em>, <a href="https://doi.org/10.1038/nature04447" target="_blank">Nature <strong>439</strong>, 303 (2006)</a>; C. Nisoli, R. Moessner and P. Schiffer, <a href="https://doi.org/10.1103/RevModPhys.85.1473" target="_blank">Rev. Mod. Phys. <strong>85</strong>, 1473 (2013)</a>;
+            Y. Perrin, B. Canals and N. Rougemaille, <a href="https://doi.org/10.1038/nature20155" target="_blank">Nature <strong>540</strong>, 410 (2016)</a>; S. H. Skjærvø <em>et al.</em>, <a href="https://doi.org/10.1038/s42254-019-0118-3" target="_blank">Nat. Rev. Phys. <strong>2</strong>, 13 (2020)</a>.</li>
+        </ul>
+        <div class="hr"></div>
+      </section>
+
+      <p><a href="../blog.html">← Back to Blog</a></p>
+
+      <div class="hr"></div>
+
+      <ins class="adsbygoogle"
+           style="display:block; text-align:center;"
+           data-ad-layout="in-article"
+           data-ad-format="fluid"
+           data-ad-client="ca-pub-6719988103594554"
+           data-ad-slot="2406334732"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+
+    </main>
+  </div>
+
+  <script>
+
+    // Shared drawing helpers for Figures 1, 2 and 5.
+    const SVGNS = "http://www.w3.org/2000/svg";
+    function sEl(tag, attrs, parent) {
+      const e = document.createElementNS(SVGNS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    function sText(parent, x, y, str, opt) {
+      opt = opt || {};
+      const t = sEl("text", { x, y, "font-size": opt.size || 13, fill: opt.fill || "currentColor", "font-family": "Inter, sans-serif",
+        "text-anchor": opt.anchor || "middle", "dominant-baseline": "middle", "font-weight": opt.weight || 400 }, parent);
+      t.textContent = str;
+      return t;
+    }
+    function sArrow(parent, x1, y1, x2, y2, color, w, head) {
+      head = head || 8;
+      const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      sEl("line", { x1, y1, x2: x2 - ux * head * 0.8, y2: y2 - uy * head * 0.8, stroke: color, "stroke-width": w, "stroke-linecap": "round" }, parent);
+      const bx = x2 - ux * head * 1.4, by = y2 - uy * head * 1.4, px = -uy * head * 0.7, py = ux * head * 0.7;
+      sEl("polygon", { points: `${x2},${y2} ${bx + px},${by + py} ${bx - px},${by - py}`, fill: color }, parent);
+    }
+    const ARMS = { E: [1, 0], N: [0, -1], W: [-1, 0], S: [0, 1] };
+    function iceVertex(g, cx, cy, L, ins, color) {
+      for (const k in ARMS) {
+        const [ux, uy] = ARMS[k];
+        const ox = cx + ux * L, oy = cy + uy * L, ix = cx + ux * 7, iy = cy + uy * 7;
+        if (ins.includes(k)) sArrow(g, ox, oy, ix, iy, color, 2.5, 6); else sArrow(g, ix, iy, ox, oy, color, 2.5, 6);
+      }
+      sEl("circle", { cx, cy, r: 4, fill: "#fff", stroke: "#555", "stroke-width": 1.5 }, g);
+    }
+
+    // Figure 1: water ice.
+    (function () {
+      const svg = document.getElementById("fig-water");
+      if (!svg) return;
+      const OX = "#c0392b", BLUE = "#0072B2";
+      // (a) oxygen with protons
+      const cx = 115, cy = 125, d = 78;
+      for (const k in ARMS) {
+        const [ux, uy] = ARMS[k];
+        sEl("line", { x1: cx, y1: cy, x2: cx + ux * d, y2: cy + uy * d, stroke: "#999", "stroke-width": 2, "stroke-dasharray": "4 3" }, svg);
+      }
+      const near = ["N", "E"];
+      for (const k in ARMS) {
+        const [ux, uy] = ARMS[k];
+        const f = near.includes(k) ? 0.3 : 0.7;
+        sEl("circle", { cx: cx + ux * d * f, cy: cy + uy * d * f, r: 8, fill: "#fff", stroke: "#444", "stroke-width": 1.5 }, svg);
+        sText(svg, cx + ux * d * f, cy + uy * d * f + 1, "H", { size: 10, weight: 700 });
+        sEl("circle", { cx: cx + ux * d, cy: cy + uy * d, r: 13, fill: OX, opacity: 0.85 }, svg);
+        sText(svg, cx + ux * d, cy + uy * d + 1, "O", { size: 11, weight: 700, fill: "#fff" });
+      }
+      sEl("circle", { cx, cy, r: 17, fill: OX }, svg);
+      sText(svg, cx, cy + 1, "O", { size: 13, weight: 700, fill: "#fff" });
+      sText(svg, 22, 22, "(a)", { size: 15, weight: 700, anchor: "start" });
+      // (b) arrows
+      sText(svg, 222, 22, "(b)", { size: 15, weight: 700, anchor: "start" });
+      iceVertex(svg, 300, 125, 70, near, BLUE);
+      sText(svg, 300, 222, "two in, two out", { size: 13 });
+      // (c) six allowed vertices
+      sText(svg, 420, 22, "(c)", { size: 15, weight: 700, anchor: "start" });
+      const six = [["E", "W"], ["N", "S"], ["N", "E"], ["N", "W"], ["S", "W"], ["S", "E"]];
+      six.forEach((ins, i) => {
+        const x = 480 + (i % 3) * 95, y = 80 + Math.floor(i / 3) * 100;
+        iceVertex(svg, x, y, 32, ins, BLUE);
+      });
+    })();
+
+    // Figure 2: pyrochlore tetrahedra.
+    (function () {
+      const svg = document.getElementById("fig-tetra");
+      if (!svg) return;
+      const R = 62, s3 = Math.sqrt(3);
+      const V = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(v => v.map(c => c * R / s3));
+      const e1 = [1, 1, 1].map(c => c / s3);
+      const a = [1, 1, -2].map(c => c / Math.sqrt(6)), b = [1, -1, 0].map(c => c / Math.sqrt(2));
+      const phi = Math.PI / 2 + 0.2, u = a.map((c, i) => Math.cos(phi) * c + Math.sin(phi) * b[i]);
+      const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+      const w = [e1[1] * u[2] - e1[2] * u[1], e1[2] * u[0] - e1[0] * u[2], e1[0] * u[1] - e1[1] * u[0]];
+      const psi = 0.5, xs = e1.map((c, i) => Math.cos(psi) * c + Math.sin(psi) * w[i]);
+      const add = (p, q, k) => p.map((c, i) => c + (k === undefined ? 1 : k) * q[i]);
+      const c0 = [0, 0, 0], c1 = V[0].map(c => 2 * c);
+      const up = V.map(v => add(c0, v)), down = V.map(v => add(c1, v, -1));
+      const BLUE = "#0072B2", RED = "#b3261e", PLUS = "#D55E00", MINUS = "#009E73";
+
+      function panel(ox, oy, label, flipped) {
+        const P = p => [ox + dot(p, xs) - R * Math.cos(psi), oy - dot(p, u)];
+        const g = sEl("g", {}, svg);
+        for (const tet of [up, down])
+          for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
+            const [x1, y1] = P(tet[i]), [x2, y2] = P(tet[j]);
+            sEl("line", { x1, y1, x2, y2, stroke: "#aaa", "stroke-width": 1.5 }, g);
+          }
+        // spins: sign +1 means pointing out of the tetrahedron given
+        const spins = [
+          { pos: up[0], c: c0, s: flipped ? -1 : 1, shared: true },
+          { pos: up[1], c: c0, s: 1 }, { pos: up[2], c: c0, s: -1 }, { pos: up[3], c: c0, s: -1 },
+          { pos: down[1], c: c1, s: -1 }, { pos: down[2], c: c1, s: 1 }, { pos: down[3], c: c1, s: 1 }
+        ];
+        for (const sp of spins) {
+          const d = add(sp.pos, sp.c, -1).map(x => x / R);
+          const L = 0.42 * R;
+          const tail = add(sp.pos, d, -L * sp.s), tip = add(sp.pos, d, L * sp.s);
+          const [x1, y1] = P(tail), [x2, y2] = P(tip);
+          sArrow(g, x1, y1, x2, y2, sp.shared && flipped ? RED : BLUE, 3.2, 8);
+          const [vx, vy] = P(sp.pos);
+          sEl("circle", { cx: vx, cy: vy, r: 3.5, fill: "#333" }, g);
+        }
+        for (const [c, sign] of [[c0, 1], [c1, -1]]) {
+          const [x, y] = P(c);
+          if (!flipped) sEl("circle", { cx: x, cy: y, r: 4, fill: "#fff", stroke: "#777", "stroke-width": 1.5 }, g);
+          else {
+            sEl("circle", { cx: x, cy: y, r: 13, fill: sign > 0 ? PLUS : MINUS, stroke: "#fff", "stroke-width": 2 }, g);
+            sText(g, x, y + 1, sign > 0 ? "+" : "\u2212", { size: 16, weight: 700, fill: "#fff" });
+          }
+        }
+        sText(g, ox - 165, 24, label, { size: 15, weight: 700, anchor: "start" });
+        sText(g, ox, 282, flipped ? "3 in, 1 out  |  1 in, 3 out" : "2 in, 2 out  |  2 in, 2 out", { size: 13 });
+      }
+      panel(180, 150, "(a)", false);
+      panel(540, 150, "(b)", true);
+    })();
+
+    // Figure 5: artificial spin ice vertices.
+    (function () {
+      const svg = document.getElementById("fig-asi");
+      if (!svg) return;
+      const ISL = "#e6eef7", EDGE = "#7a9cc6", BLUE = "#0072B2", PLUS = "#D55E00";
+      function island(g, cx, cy, ux, uy, inward) {
+        const gap = 10, len = 46, w = 15;
+        const mx = cx + ux * (gap + len / 2), my = cy + uy * (gap + len / 2);
+        const ang = Math.atan2(uy, ux) * 180 / Math.PI;
+        sEl("rect", { x: mx - len / 2, y: my - w / 2, width: len, height: w, rx: w / 2, fill: ISL, stroke: EDGE, "stroke-width": 1.5,
+          transform: `rotate(${ang} ${mx} ${my})` }, g);
+        const a = mx - ux * len * 0.36, b = my - uy * len * 0.36, c = mx + ux * len * 0.36, d = my + uy * len * 0.36;
+        if (inward) sArrow(g, c, d, a, b, BLUE, 2.5, 5); else sArrow(g, a, b, c, d, BLUE, 2.5, 5);
+      }
+      function vertex(cx, cy, dirs, ins, title, sub, Q) {
+        const g = sEl("g", {}, svg);
+        dirs.forEach((dd, i) => island(g, cx, cy, dd[0], dd[1], ins[i]));
+        if (Q) {
+          sEl("circle", { cx, cy, r: 10, fill: PLUS }, g);
+          sText(g, cx, cy + 1, Q, { size: 10, weight: 700, fill: "#fff" });
+        } else sEl("circle", { cx, cy, r: 4, fill: "#fff", stroke: "#555", "stroke-width": 1.5 }, g);
+        sText(g, cx, 182, title, { size: 13, weight: 700 });
+        sText(g, cx, 202, sub, { size: 12 });
+      }
+      const sq = [[1, 0], [0, -1], [-1, 0], [0, 1]]; // E N W S
+      vertex(80, 90, sq, [true, false, true, false], "Type I", "\u00d72, Q = 0");
+      vertex(220, 90, sq, [true, true, false, false], "Type II", "\u00d74, Q = 0");
+      vertex(360, 90, sq, [true, true, true, false], "Type III", "\u00d78, Q = \u00b12q", "+2");
+      vertex(500, 90, sq, [true, true, true, true], "Type IV", "\u00d72, Q = \u00b14q", "+4");
+      const kg = [90, 210, 330].map(t => [Math.cos(t * Math.PI / 180), -Math.sin(t * Math.PI / 180)]);
+      sEl("line", { x1: 580, y1: 20, x2: 580, y2: 210, stroke: "#ccc", "stroke-width": 1 }, svg);
+      vertex(650, 100, kg, [true, true, false], "Kagome", "2 in, 1 out: Q = +q", "+1");
+    })();
+
+    // Figure 3: square ice with heights (a) and a Dirac string with two monopoles (b).
+    (function () {
+      const NS = "http://www.w3.org/2000/svg";
+      const ARROW = "#0072B2", STR = "#b3261e", PLUS = "#D55E00", MINUS = "#009E73";
+      function el(tag, attrs, parent) {
+        const e = document.createElementNS(NS, tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(e);
+        return e;
+      }
+      function text(parent, x, y, s, size, anchor, weight) {
+        const t = el("text", { x, y, "font-size": size || 13, fill: "currentColor", "font-family": "Inter, sans-serif",
+          "text-anchor": anchor || "middle", "dominant-baseline": "middle", "font-weight": weight || 400 }, parent);
+        t.textContent = s;
+      }
+      const svg = document.getElementById("fig-ice");
+      if (!svg) return;
+
+      // Lattice of C x R vertices, with stub edges on the border.
+      const C = 5, R = 5;
+      // H[c][r]: edge from (c,r) to (c+1,r), c = -1..C-1 ; V[c][r]: edge from (c,r) to (c,r+1), r = -1..R-1
+      const H = {}, Vt = {};
+      const key = (a, b) => a + "," + b;
+      // Type I state: plaquette (i,j) circulates ccw if (i+j) even.
+      for (let c = -1; c <= C - 1; c++) for (let r = 0; r < R; r++) H[key(c, r)] = ((c + r) % 2 + 2) % 2 === 0 ? 1 : -1;
+      for (let c = 0; c < C; c++) for (let r = -1; r <= R - 1; r++) Vt[key(c, r)] = ((c + r) % 2 + 2) % 2 === 0 ? -1 : 1;
+
+      // Deterministic RNG
+      let seed = 7;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      // Flip directed interior plaquettes.
+      for (let step = 0; step < 400; step++) {
+        const i = Math.floor(rnd() * (C - 1)), j = Math.floor(rnd() * (R - 1));
+        const b = H[key(i, j)], rr = Vt[key(i + 1, j)], t = H[key(i, j + 1)], l = Vt[key(i, j)];
+        const ccw = b === 1 && rr === 1 && t === -1 && l === -1;
+        const cw = b === -1 && rr === -1 && t === 1 && l === 1;
+        if (ccw || cw) {
+          H[key(i, j)] *= -1; Vt[key(i + 1, j)] *= -1; H[key(i, j + 1)] *= -1; Vt[key(i, j)] *= -1;
+        }
+      }
+
+      // Heights on interior plaquettes: +x crossing V: dh = -V ; +y crossing H: dh = +H
+      const h = {};
+      h[key(0, 0)] = 0;
+      for (let j = 0; j < R - 1; j++) {
+        if (j > 0) h[key(0, j)] = h[key(0, j - 1)] + H[key(0, j)];
+        for (let i = 1; i < C - 1; i++) h[key(i, j)] = h[key(i - 1, j)] - Vt[key(i, j)];
+      }
+
+      function drawPanel(ox, oy, s, Hs, Vs, opts) {
+        const X = c => ox + c * s, Y = r => oy + (R - 1 - r) * s;
+        const g = el("g", {}, svg);
+        const stub = 0.45;
+        function arrow(x1, y1, x2, y2, color, width) {
+          el("line", { x1, y1, x2, y2, stroke: color, "stroke-width": width, "stroke-linecap": "round", opacity: 0.9 }, g);
+          const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
+          const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, a = 7;
+          const tx = mx + ux * a, ty = my + uy * a;
+          const p = [[tx, ty], [mx - ux * a + uy * a * 0.8, my - uy * a - ux * a * 0.8], [mx - ux * a - uy * a * 0.8, my - uy * a + ux * a * 0.8]];
+          el("polygon", { points: p.map(q => q.join(",")).join(" "), fill: color }, g);
+        }
+        const onStr = opts.string || new Set();
+        for (let c = -1; c <= C - 1; c++) for (let r = 0; r < R; r++) {
+          const d = Hs[key(c, r)];
+          let x1 = X(c), x2 = X(c + 1);
+          if (c === -1) x1 = X(0) - stub * s;
+          if (c === C - 1) x2 = X(C - 1) + stub * s;
+          const col = onStr.has("H" + key(c, r)) ? STR : ARROW;
+          if (d === 1) arrow(x1, Y(r), x2, Y(r), col, 3); else arrow(x2, Y(r), x1, Y(r), col, 3);
+        }
+        for (let c = 0; c < C; c++) for (let r = -1; r <= R - 1; r++) {
+          const d = Vs[key(c, r)];
+          let y1 = Y(r), y2 = Y(r + 1);
+          if (r === -1) y1 = Y(0) + stub * s;
+          if (r === R - 1) y2 = Y(R - 1) - stub * s;
+          const col = onStr.has("V" + key(c, r)) ? STR : ARROW;
+          if (d === 1) arrow(X(c), y1, X(c), y2, col, 3); else arrow(X(c), y2, X(c), y1, col, 3);
+        }
+        for (let c = 0; c < C; c++) for (let r = 0; r < R; r++) {
+          const Q = (opts.charge || {})[key(c, r)] || 0;
+          if (Q === 0) el("circle", { cx: X(c), cy: Y(r), r: 5, fill: "#fff", stroke: "#555", "stroke-width": 1.5 }, g);
+          else {
+            el("circle", { cx: X(c), cy: Y(r), r: 13, fill: Q > 0 ? PLUS : MINUS, stroke: "#fff", "stroke-width": 2 }, g);
+            const t = el("text", { x: X(c), y: Y(r) + 1, "font-size": 12, fill: "#fff", "font-family": "Inter, sans-serif",
+              "text-anchor": "middle", "dominant-baseline": "middle", "font-weight": 700 }, g);
+            t.textContent = (Q > 0 ? "+" : "\u2212") + Math.abs(Q);
+          }
+        }
+        if (opts.heights) {
+          for (let i = 0; i < C - 1; i++) for (let j = 0; j < R - 1; j++)
+            text(g, X(i) + s / 2, Y(j) - s / 2, String(opts.heights[key(i, j)]), 14, "middle", 500);
+        }
+        text(g, ox - 0.45 * s, oy - 0.62 * s + 6, opts.label, 15, "start", 700);
+      }
+
+      const s = 56, oy = 52;
+      drawPanel(42, oy, s, H, Vt, { heights: h, label: "(a)" });
+
+      // Panel (b): follow outgoing arrows from a vertex for 3 steps and reverse the path.
+      const H2 = Object.assign({}, H), V2 = Object.assign({}, Vt);
+      const string = new Set();
+      let cur = [1, 1];
+      const start = cur.slice();
+      const visited = new Set([key(1, 1)]);
+      for (let k = 0; k < 3; k++) {
+        const [c, r] = cur;
+        const opts = [
+          ["H", key(c, r), H2[key(c, r)] === 1, [c + 1, r]],
+          ["H", key(c - 1, r), H2[key(c - 1, r)] === -1, [c - 1, r]],
+          ["V", key(c, r), V2[key(c, r)] === 1, [c, r + 1]],
+          ["V", key(c, r - 1), V2[key(c, r - 1)] === -1, [c, r - 1]]
+        ].filter(o => o[2] && o[3][0] >= 0 && o[3][0] < C && o[3][1] >= 0 && o[3][1] < R && !visited.has(key(o[3][0], o[3][1])));
+        if (!opts.length) break;
+        const o = opts[0];
+        string.add(o[0] + o[1]);
+        if (o[0] === "H") H2[o[1]] *= -1; else V2[o[1]] *= -1;
+        cur = o[3]; visited.add(key(cur[0], cur[1]));
+      }
+      // Charges Q = out - in (in units of the arrow), drawn at the two ends.
+      const charge = {};
+      for (let c = 0; c < C; c++) for (let r = 0; r < R; r++) {
+        const q = H2[key(c, r)] - H2[key(c - 1, r)] + V2[key(c, r)] - V2[key(c, r - 1)];
+        if (q !== 0) charge[key(c, r)] = q;
+      }
+      drawPanel(42 + 5.6 * s + 22, oy, s, H2, V2, { string, charge, label: "(b)" });
+    })();
+
+    // Figure 4: pinch points with tunable screening.
+    (function () {
+      const cv = document.getElementById("fig-pp");
+      const sl = document.getElementById("pp-xi");
+      const lab = document.getElementById("pp-xi-val");
+      if (!cv || !sl) return;
+      const ctx = cv.getContext("2d");
+      const N = cv.width;
+      // viridis-like ramp
+      const stops = [[68, 1, 84], [59, 82, 139], [33, 145, 140], [94, 201, 98], [253, 231, 37]];
+      function cmap(t) {
+        t = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+        const i = Math.min(stops.length - 2, Math.floor(t)), f = t - i;
+        return stops[i].map((a, k) => Math.round(a + f * (stops[i + 1][k] - a)));
+      }
+      function draw() {
+        const m = parseFloat(sl.value), m2 = m * m;
+        lab.textContent = m.toFixed(2);
+        const img = ctx.createImageData(N, N);
+        for (let py = 0; py < N; py++) {
+          const qy = 2 * Math.PI * (1 - 2 * (py + 0.5) / N);
+          const sy = 4 * Math.sin(qy / 2) ** 2;
+          for (let px = 0; px < N; px++) {
+            const qx = 2 * Math.PI * (2 * (px + 0.5) / N - 1);
+            const sx = 4 * Math.sin(qx / 2) ** 2;
+            const den = sx + sy + m2;
+            const S = den < 1e-12 ? 1 : (sy + m2) / den;
+            const [r, g, b] = cmap(S);
+            const o = 4 * (py * N + px);
+            img.data[o] = r; img.data[o + 1] = g; img.data[o + 2] = b; img.data[o + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+      sl.addEventListener("input", draw);
+      draw();
+    })();
+
+    async function loadSidebar() {
+      const sidebarContainer = document.getElementById("sidebar");
+
+      try {
+        const response = await fetch("../partials/sidebar.html", { cache: "no-store" });
+        const html = await response.text();
+        sidebarContainer.innerHTML = html;
+
+        const currentPath = window.location.pathname.split("/").pop();
+        const links = sidebarContainer.querySelectorAll("a");
+        links.forEach(link => {
+          if (link.getAttribute("href") === currentPath) link.classList.add("active");
+        });
+
+        if (typeof window.__renderAllMath === "function") {
+          window.__renderAllMath();
+        }
+      } catch (e) {
+        console.warn("Sidebar failed to load:", e);
+      }
+    }
+
+    loadSidebar();
+  </script>
+</body>
+</html>
