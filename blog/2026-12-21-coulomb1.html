@@ -136,7 +136,8 @@
         <p>
           I became exposed to spin ice thanks to Cristiano Nisoli, who was my mentor at Los Alamos for my first few years there,
           and who has been a collaborator and a friend ever since. In the ten years I have known him, we had never worked together on
-          memristors. This is about to change (stay tuned).
+          memristors. This is about to change (stay tuned). There are also a few experimental papers from Planckian, but I will write
+          about those separately, in an upcoming blog post.
         </p>
         <p>
           That is also the personal reason for this post. Together with Alessandro Batignani and Cristiano, we are
@@ -146,7 +147,12 @@
           original counting argument. Then we will discuss the original spin ice, in rare-earth pyrochlores and
           in arrays of nanomagnets,  how the ice rule becomes a divergence-free field, and in two dimensions a height model.
           I will then discuss the late Chris Henley's picture of the Coulomb phase and its pinch points, what the charges are, in real and artificial spin ice,
-          and (vi) a short teaser of the paper.
+          and finally how the whole story can be told on any graph.
+        </p>
+        <p>
+          In a sense, this post is a preview of the "online material" of Volume 2 that I mentioned in the
+          <a href="2026-11-22-edge_coloring.html#volume2" target="_blank">edge coloring post</a>: material that does not fit in the printed
+          book, but that I would like to be available to whoever reads it. This is an attempt to do that here.
         </p>
         <p>
           Prerequisites to read this post are not much if know about this blog: a bit of statistical mechanics (partition functions, entropy), vector calculus, and
@@ -163,8 +169,7 @@
             <li><a href="#coulomb">5. Henley's Coulomb phase and pinch points</a></li>
             <li><a href="#charges">6. What are the charges in spin ice?</a></li>
             <li><a href="#graphs">7. The same story on any graph</a></li>
-            <li><a href="#teaser">8. A Coulomb phase without spins (teaser)</a></li>
-            <li><a href="#reading">9. Further reading</a></li>
+            <li><a href="#reading">8. Further reading</a></li>
           </ul>
         </div>
 
@@ -629,34 +634,22 @@
           <a href="2026-11-15-cramer-rao-unknown-resistors.html" target="_blank">unknown resistors</a>. The spin ice chapter of <em>Practical Statistical
           Mechanics, Volume 2</em> (with Diego Dalvit) is written in this language.
         </p>
-        <div class="hr"></div>
-      </section>
-
-      <!-- ===================================================== -->
-      <section id="teaser">
-        <h4>8. A Coulomb phase without spins (teaser)</h4>
-
         <p>
-          Section 7 should make one thing suspicious: the incidence matrix, the cycle projector $\Omega$ and the effective resistance are exactly the
-          objects of circuit theory. Kirchhoff's current law is $B^{\mathsf T}\mathbf i=0$, a Gauss law with no charges. So it is natural to ask whether
-          some electrical network has a Coulomb phase of its own, with emergent charges that are <em>not</em> electric charges.
-        </p>
-        <p>
-          The answer is yes, and it is the subject of the paper with Alessandro Batignani and Cristiano Nisoli, <em>The Coulomb phase of memristive networks</em>.
-          In a network of memristive devices, the polarity of each device is an arrow on an edge, and the polarity pattern is a spin configuration, with
-          its own vertex charges and Dirac strings. The difference is that the polarities are fixed at fabrication, so the "spins" are quenched disorder
-          and the monopoles cannot be annealed away. Something else plays the role of the annealing, and the pinch points show up in an unexpected place.
-          I will tell the full story once the paper is out.
-        </p>
-        <p>
-          There are also a few experimental papers from Planckian, but I will write about those separately, in an upcoming blog post.
+          The idea of putting spin ice on a general graph is not new. Cristiano Nisoli introduced
+          <a href="https://doi.org/10.1063/5.0010079" target="_blank">spin ice graphs and a field theory for their charges</a>
+          (AIP Advances, 2020): Ising spins on the edges of an arbitrary graph, vertex charges defined by counting arrows, and an effective theory
+          for how those charges behave. Together with Michael Saccone and Cristiano, we later used the same framework to
+          <a href="https://doi.org/10.1098/rspa.2021.0108" target="_blank">estimate the degeneracy of spin ice graphs via the Bethe permanent</a>.
+          What is missing in that line of work is a formal connection to the projector operators of the graph: the cycle-space projector $\Omega$,
+          its complement $B L^+B^{\mathsf T}$, and the Hodge decomposition above, which are the objects that make the pinch point and the Coulomb
+          energy exact statements on any graph rather than lattice approximations. That connection will be in our new joint paper.
         </p>
         <div class="hr"></div>
       </section>
 
       <!-- ===================================================== -->
       <section id="reading">
-        <h4>9. Further reading</h4>
+        <h4>8. Further reading</h4>
         <ul>
           <li>L. Pauling, <a href="https://doi.org/10.1021/ja01315a102" target="_blank">J. Am. Chem. Soc. <strong>57</strong>, 2680 (1935)</a>; E. H. Lieb, <a href="https://doi.org/10.1103/PhysRev.162.162" target="_blank">Phys. Rev. <strong>162</strong>, 162 (1967)</a>.</li>
           <li>M. J. Harris <em>et al.</em>, <a href="https://doi.org/10.1103/PhysRevLett.79.2554" target="_blank">Phys. Rev. Lett. <strong>79</strong>, 2554 (1997)</a>; A. P. Ramirez <em>et al.</em>, <a href="https://doi.org/10.1038/20619" target="_blank">Nature <strong>399</strong>, 333 (1999)</a>;
