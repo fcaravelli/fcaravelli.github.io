@@ -1,0 +1,130 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["The Functional Renormalization Group", "Title"],
+
+Cell["Notebook of the online chapter O4 of Practical Statistical Mechanics, Volume 2. The sections follow the chapter: the integral with one variable, the choice of the regulator, the Wilson-Fisher fixed point, and the expansion around the minimum. The cells are meant to be evaluated from the first to the last.", "Text"],
+
+Cell["1. The Gaussian integral (Sec. O4.1)", "Section"],
+
+Cell["The integral with source j, a mass m and a regulator k^2 x^2/2. The result is Sqrt[2 Pi/(m^2+k^2)] Exp[j^2/(2 (m^2+k^2))].", "Text"],
+
+Cell[BoxData["ClearAll[\"Global`*\"];"], "Input"],
+
+Cell[BoxData["zGauss = Integrate[Exp[-(m^2 + k^2) x^2/2 + j x], {x, -Infinity, Infinity}, Assumptions -> {m > 0, k > 0, Element[j, Reals]}]"], "Input"],
+
+Cell[BoxData["wGauss = j^2/(2 (m^2 + k^2)) + Log[2 Pi/(m^2 + k^2)]/2;\nSimplify[{D[wGauss, j], D[wGauss, {j, 2}]}]"], "Input"],
+
+Cell["The derivative of W with respect to k is -k (W'' + W'^2). The following difference has to vanish.", "Text"],
+
+Cell[BoxData["Simplify[D[wGauss, k] + k (D[wGauss, {j, 2}] + D[wGauss, j]^2)]"], "Input"],
+
+Cell["Legendre transform of a function f of one variable, for the cases in which the equation f'(x) = y can be solved exactly. The result is a function.", "Text"],
+
+Cell[BoxData["legendre[f_] := Module[{x, y, sol}, sol = First[Solve[D[f[x], x] == y, x]]; Function[p, Evaluate[Simplify[(y x - f[x]) /. sol] /. y -> p]]];"], "Input"],
+
+Cell[BoxData["gammaGauss = legendre[Function[j, j^2/(2 (m^2 + k^2)) + Log[2 Pi/(m^2 + k^2)]/2]];\nSimplify[gammaGauss[phi] - k^2 phi^2/2]"], "Input"],
+
+Cell["This is m^2 phi^2/2 + Log[(m^2+k^2)/(2 Pi)]/2, the solution of the flow equation of the chapter.", "Text"],
+
+Cell["2. The flow equation of an integral", "Section"],
+
+Cell["We calculate Z, the integral of Exp[-S], with S = m^2 x^2/2 + g x^3/3 + e x^4/4. The regulator is R = b k^(2 al), and the equation is dGamma/dk = (R'/2)/(Gamma'' + R). Gamma is a polynomial of degree r in phi with coefficients a[j][k]. The flow starts at k = kin from S plus the first correction of the chapter, which contains the normalization for every b and al.", "Text"],
+
+Cell[BoxData["action[x_, {m_, g_, e_}] := m^2 x^2/2 + g x^3/3 + e x^4/4;"], "Input"],
+
+Cell[BoxData["flowEquations[r_, b_, al_] := Module[{gam, den, rhs},\n  gam = Sum[a[j][k] phi^j, {j, 0, r}];\n  den = D[gam, {phi, 2}] + b k^(2 al);\n  rhs = Normal[Series[al b k^(2 al - 1)/den, {phi, 0, r}]];\n  Table[a[j]'[k] == Coefficient[rhs, phi, j], {j, 0, r}]];"], "Input"],
+
+Cell[BoxData["flowEquations[4, 1, 1]"], "Input"],
+
+Cell[BoxData["initial[par_, r_, b_, al_, kin_] := Module[{s, start},\n  s = action[phi, par];\n  start = Normal[Series[s + Log[(D[s, {phi, 2}] + b kin^(2 al))/(2 Pi)]/2, {phi, 0, r}]];\n  Table[a[j][kin] == Coefficient[start, phi, j], {j, 0, r}]];"], "Input"],
+
+Cell[BoxData["flowIntegral[par_, r_, b_: 1, al_: 1, kin_: 100] := NDSolveValue[\n  Join[flowEquations[r, b, al], initial[par, r, b, al, kin]],\n  Table[a[j], {j, 0, r}], {k, 0, kin},\n  AccuracyGoal -> 12, PrecisionGoal -> 12, MaxSteps -> 10^6];"], "Input"],
+
+Cell["The result is a list of r+1 functions of k. Without cubic term the minimum of Gamma is at phi = 0, and Z = Exp[-a[0][0]]. With g different from zero one has to minimize the polynomial.", "Text"],
+
+Cell[BoxData["par = {1, 0, 1};\nexact = NIntegrate[Exp[-action[x, par]], {x, -Infinity, Infinity}, WorkingPrecision -> 20]"], "Input"],
+
+Cell[BoxData["table = Table[With[{f = flowIntegral[par, r]}, {r, Exp[-f[[1]][0]], 1/(2 f[[3]][0])}], {r, 2, 12, 2}];\nTableForm[table, TableHeadings -> {None, {\"power\", \"Z\", \"<x^2>\"}}]"], "Input"],
+
+Cell["Values of the chapter: Z = 2.50625, 1.95044, 1.93369, 1.93504, 1.93536, 1.93526, and the exact one is 1.93525.", "Text"],
+
+Cell[BoxData["best = flowIntegral[par, 8];\nPlot[Evaluate[Table[Sum[best[[j + 1]][q] phi^j, {j, 0, 8}] - best[[1]][q] - action[phi, par], {q, {5, 2, 1, 0}}]], {phi, -1.5, 1.5}, PlotLegends -> {\"k = 5\", \"k = 2\", \"k = 1\", \"k = 0\"}, Frame -> True, FrameLabel -> {\"phi\", \"Gamma_k - Gamma_k(0) - S\"}]"], "Input"],
+
+Cell["3. The choice of the regulator", "Section"],
+
+Cell["The integral with the regulator is Z_k = Exp[-a[0][k]]. We compare the powers al = 1, 2, 3, 4.", "Text"],
+
+Cell[BoxData["regs = Table[flowIntegral[par, 8, 1, al, If[al == 1, 100, 20]], {al, 1, 4}];\nLogLogPlot[Evaluate[Table[1 - Exp[-regs[[al]][[1]][1/s] + regs[[al]][[1]][0]], {al, 1, 4}]], {s, 0.1, 10}, PlotLegends -> {\"al = 1\", \"al = 2\", \"al = 3\", \"al = 4\"}, Frame -> True, FrameLabel -> {\"1/k\", \"1 - Z_k/Z\"}]"], "Input"],
+
+Cell["The result at k = 0 does not depend on the strength b and on the power al, up to the error of the initial condition.", "Text"],
+
+Cell[BoxData["Table[Exp[-flowIntegral[par, 8, b, al, If[al == 1, 100, 20]][[1]][0]], {b, {1/2, 1, 4}}, {al, {1, 2, 3}}] // TableForm"], "Input"],
+
+Cell["The dependence of Gamma_k(0) on k for the Gaussian integral, Log[(m^2+k^(2 al))/m^2]/2. Below the mass the flow stops.", "Text"],
+
+Cell[BoxData["LogLinearPlot[Evaluate[Table[Log[1 + k^(2 al)]/2, {al, 1, 4}]], {k, 0.1, 10}, PlotRange -> {0, 6}, PlotLegends -> {\"al = 1\", \"al = 2\", \"al = 3\", \"al = 4\"}, Frame -> True, FrameLabel -> {\"k/m\", \"Gamma_k(0) - Gamma_0(0)\"}]"], "Input"],
+
+Cell["4. The Wilson-Fisher fixed point (Sec. O4.5)", "Section"],
+
+Cell["The dimensionless potential is w = Sum[c[j] r^j], with r half of the square of the field. This is the program printed in the chapter.", "Text"],
+
+Cell[BoxData["ClearAll[c, d, n, w, rhs, beta, vars, rec, last, c1, fixed, omega, r];"], "Input"],
+
+Cell[BoxData["d = 3;  n = 2;\nw = Sum[c[j] r^j, {j, 0, n}];\nrhs = -d w + (d - 2) r D[w, r] + 1/(1 + D[w, r] + 2 r D[w, {r, 2}]);\nbeta = Table[SeriesCoefficient[rhs, {r, 0, j}], {j, 0, n}];\nvars = Table[c[j], {j, 0, n}];"], "Input"],
+
+Cell[BoxData["rec = {};\nDo[rec = Join[rec, First[Solve[(beta[[j + 1]] /. rec) == 0, c[j + 1]]]], {j, 1, n - 1}];\nlast = Numerator[Together[beta[[n + 1]] /. rec]];\nc1 = c[1] /. NSolve[last == 0, c[1], Reals, WorkingPrecision -> 60];\nc1 = Select[c1, -9/10 < # < -10^-10 &];"], "Input"],
+
+Cell[BoxData["fixed[x_] := Join[{c[0] -> 1/(d (1 + x)), c[1] -> x}, rec /. c[1] -> x];\nomega[x_] := Sort[Re[Eigenvalues[N[D[beta, {vars}] /. fixed[x], 40]]]];\nTable[{N[x], N[-1/omega[x][[2]]], N[omega[x][[3]]]}, {x, c1}]"], "Input"],
+
+Cell["The flow of the two couplings. The arrows point toward small k.", "Text"],
+
+Cell[BoxData["StreamPlot[Evaluate[-beta[[2 ;; 3]] /. {c[1] -> x, c[2] -> y}], {x, -0.35, 0.25}, {y, -0.005, 0.06}, Frame -> True, FrameLabel -> {\"c1\", \"c2\"}, AspectRatio -> 0.7, Epilog -> {Red, PointSize[0.02], Point[{0, 0}], Point[{-1/13, 48/2197}]}]"], "Input"],
+
+Cell["The same calculation as a function of the number of powers. The recursion gives c[j+1] as a polynomial in c[1], and we keep the real root that continues the one of the preceding order. Orders above twelve take some minutes.", "Text"],
+
+Cell[BoxData["couplings[n_] := Module[{w, rhs, beta, rec = {}},\n  w = Sum[c[j] r^j, {j, 0, n}];\n  rhs = -3 w + r D[w, r] + 1/(1 + D[w, r] + 2 r D[w, {r, 2}]);\n  beta = Table[Together[SeriesCoefficient[rhs, {r, 0, j}]], {j, 0, n}];\n  Do[rec = Join[rec, Simplify[First[Solve[(beta[[j + 1]] /. rec) == 0, c[j + 1]]]]], {j, 1, n - 1}];\n  {beta, rec, Numerator[Together[beta[[n + 1]] /. rec]]}];"], "Input"],
+
+Cell[BoxData["exponents[n_, guess_] := Module[{beta, rec, last, roots, x, ev, vars = Table[c[j], {j, 0, n}]},\n  {beta, rec, last} = couplings[n];\n  roots = Select[c[1] /. NSolve[last == 0, c[1], Reals, WorkingPrecision -> 60], -9/10 < # < -10^-10 &];\n  x = First[SortBy[roots, Abs[# - guess] &]];\n  ev = Sort[Re[Eigenvalues[N[D[beta, {vars}] /. Join[{c[0] -> 1/(3 (1 + x)), c[1] -> x}, rec /. c[1] -> x], 40]]]];\n  {n, N[x, 8], N[-1/ev[[2]], 8], N[ev[[3]], 6]}];"], "Input"],
+
+Cell[BoxData["wfTable = Table[exponents[n, -0.186], {n, 2, 9}];\nTableForm[wfTable, TableHeadings -> {None, {\"power\", \"c1\", \"nu\", \"omega\"}}]"], "Input"],
+
+Cell["Values of the chapter: nu = 0.54272, 0.59322, 0.63071 for the powers 2, 3, 4, then 0.65488 for 6 and 0.648617 for 9. The limit is 0.649561.", "Text"],
+
+Cell["The complete potential. The equation of the fixed point is solved as a function of the field x, with w = v(x), v'(0) = 0 and v''(0) = s. The solution ends at a finite x except for the value s = -0.186064249470 of the Wilson-Fisher point.", "Text"],
+
+Cell[BoxData["endPoint[s_?NumericQ, max_: 12] := Module[{v, x, sol, stop = max, eps = 10^-6},\n  sol = NDSolve[{v''[x] == 1/(3 v[x] - x v'[x]/2) - 1, v[eps] == 1/(3 (1 + s)) + s eps^2/2, v'[eps] == s eps, WhenEvent[3 v[x] - x v'[x]/2 < 10^-6, stop = x; \"StopIntegration\"]}, v, {x, eps, max}, AccuracyGoal -> 12, PrecisionGoal -> 12, MaxSteps -> 10^6];\n  Min[stop, (v /. First[sol])[\"Domain\"][[1, 2]]]];"], "Input"],
+
+Cell[BoxData["Quiet[Plot[endPoint[s]^2/2, {s, -0.4, 0.1}, PlotPoints -> 60, MaxRecursion -> 4, PlotRange -> {0, 60}, Frame -> True, FrameLabel -> {\"c1\", \"end of the solution\"}]]"], "Input"],
+
+Cell["The value of s is refined by maximizing the end point.", "Text"],
+
+Cell[BoxData["best1 = -0.186;\nDo[With[{h = 10.^-q}, best1 = First[SortBy[Table[best1 + i h, {i, -12, 12}], -Quiet[endPoint[#, 30]] &]]], {q, 4, 8}];\nNumberForm[best1, 8]"], "Input"],
+
+Cell["5. The two phases", "Section"],
+
+Cell["Flow of the couplings from k = 1, with t = Log[k]. At k = 1 the potential is lam/2 (r - kap)^2. We use six powers around the origin, which are sufficient for the disordered side. The mass c[1] k^2 tends to a constant.", "Text"],
+
+Cell[BoxData["nf = 6;\nwf = Sum[cc[j] r^j, {j, 0, nf}];\nbetaf = Table[SeriesCoefficient[-3 wf + r D[wf, r] + 1/(1 + D[wf, r] + 2 r D[wf, {r, 2}]), {r, 0, j}], {j, 0, nf}];"], "Input"],
+
+Cell[BoxData["flowPhase[kap_, lam_, tmin_] := Module[{rule, start},\n  rule = Table[cc[j] -> cc[j][t], {j, 0, nf}];\n  start = PadRight[{lam kap^2/2, -lam kap, lam/2}, nf + 1];\n  NDSolveValue[Join[Table[cc[j]'[t] == (betaf[[j + 1]] /. rule), {j, 0, nf}], Table[cc[j][0] == start[[j + 1]], {j, 0, nf}]], Table[cc[j], {j, 0, nf}], {t, tmin, 0}]];"], "Input"],
+
+Cell[BoxData["phase = flowPhase[0.7, 0.3, -4];\npotential[f_, t_, x_] := Exp[3 t] Sum[(f[[j + 1]][t] - If[j == 0, f[[1]][t], 0]) (x^2 Exp[-t]/2)^j, {j, 0, nf}];\nManipulate[Plot[potential[phase, t, x], {x, -1.5, 1.5}, PlotRange -> {-0.1, 0.6}, Frame -> True, FrameLabel -> {\"field\", \"u_k - u_k(0)\"}, PlotLabel -> Row[{\"k = \", NumberForm[Exp[t], 3]}]], {{t, 0, \"Log k\"}, 0, -4}]"], "Input"],
+
+Cell["6. Expansion around the minimum, dimension, components and anomalous dimension (Sec. O4.6)", "Section"],
+
+Cell["The potential is w = b[0] + Sum[b[j] (r - kap)^j]. The function criticalPoint[d, nc, n] gives kap, nu, omega and eta for nc components in d dimensions with n powers. With the option anomalous -> True (only for nc = 1) the anomalous dimension is included.", "Text"],
+
+Cell[BoxData["Options[criticalPoint] = {anomalous -> False};\ncriticalPoint[dd_, nc_, n_, OptionsPattern[]] := Module[{y, w1, w2, eta, ff, coef, pot, eqs, unknown, guess, sol, dk, betas, ev, m},\n  pot[q_] := Sum[b[j] y^j, {j, 2, q}];\n  guess = {kap -> 1.5 + 0.4 (nc - 1), b[2] -> 0.1/(1 + 0.3 (nc - 1))};\n  Do[\n   w1 = D[pot[m], y];  w2 = D[pot[m], {y, 2}];\n   eta = If[OptionValue[anomalous], 2 kap (6 b[2] + 12 kap If[m > 2, b[3], 0])^2/(1 + 4 kap b[2])^4, 0];\n   ff = -dd pot[m] + (dd - 2 + eta) (kap + y) w1 + (1 - eta/(dd + 2)) (1/(1 + w1 + 2 (kap + y) w2) + (nc - 1)/(1 + w1));\n   coef = Table[SeriesCoefficient[ff, {y, 0, j}], {j, 1, m}];\n   unknown = Prepend[Table[b[j], {j, 2, m}], kap];\n   sol = FindRoot[Map[# == 0 &, coef], Transpose[{unknown, unknown /. guess /. b[_] -> 0.}], MaxIterations -> 200];\n   guess = sol, {m, 2, n}];\n  dk = -coef[[1]]/(2 b[2]);\n  betas = Join[{dk}, Table[coef[[j]] + If[j < n, (j + 1) b[j + 1], 0] dk, {j, 2, n}]];\n  ev = Sort[Re[Eigenvalues[D[betas, {unknown}] /. sol]]];\n  {kap /. sol, -1/ev[[1]], ev[[2]], eta /. sol}];"], "Input"],
+
+Cell[BoxData["{criticalPoint[3, 1, 4], criticalPoint[3, 1, 9], criticalPoint[3, 1, 9, anomalous -> True]}"], "Input"],
+
+Cell["Values of the chapter, for nine powers: kap = 1.8149, nu = 0.6496, omega = 0.656 without the anomalous dimension, and kap = 1.8076, nu = 0.6272, omega = 0.848, eta = 0.112 with it.", "Text"],
+
+Cell[BoxData["TableForm[Table[Prepend[Most[criticalPoint[3, nc, 9]] {1/nc, 1, 1}, nc], {nc, {1, 2, 3, 4, 10}}], TableHeadings -> {None, {\"N\", \"kap/N\", \"nu\", \"omega\"}}]"], "Input"],
+
+Cell[BoxData["nuOfD = Table[{dd, criticalPoint[dd, 1, 8][[2]]}, {dd, 2.9, 3.8, 0.1}];\nShow[ListPlot[nuOfD, Joined -> True, Mesh -> All, Frame -> True, FrameLabel -> {\"d\", \"nu\"}], Plot[1/2 + (4 - x)/12, {x, 2.9, 4}, PlotStyle -> Dashed]]"], "Input"]
+},
+WindowSize->{900, 1000},
+StyleDefinitions->"Default.nb"
+]
