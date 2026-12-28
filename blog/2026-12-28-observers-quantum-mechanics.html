@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Is observer-dependence in quantum mechanics so surprising? – Francesco Caravelli</title>
+  <meta name="description" content="What changes when we change quantum reference frame? Two Ising spins, a piece of paper and the connection between entanglement, coherence and the choice of subsystems." />
+
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    p.math { margin: 1rem 0; }
+    img.hero { max-width: 100%; height: auto; border-radius: 12px; }
+    .note { font-size: 0.95rem; opacity: 0.9; }
+    .hr { height: 1px; background: rgba(0,0,0,0.12); margin: 1.25rem 0; }
+    .toc { background: rgba(0,0,0,0.03); border-radius: 12px; padding: 1rem 1.25rem; }
+    .toc a { text-decoration: none; }
+    .callout { background: rgba(0,0,0,0.04); border-left: 4px solid rgba(0,0,0,0.18); padding: 0.9rem 1rem; border-radius: 10px; }
+    .kicker { letter-spacing: .06em; text-transform: uppercase; font-size: 0.85rem; opacity: .8; }
+    code.inline { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.92em; }
+    figure.post-figure { margin: 1.5rem 0; }
+    figure.post-figure img { width: 100%; height: auto; border-radius: 12px; }
+    figure.post-figure figcaption { font-size: 0.95rem; opacity: 0.9; margin-top: 0.65rem; }
+    .equation-block { overflow-x: auto; }
+    main.content { min-width: 0; overflow-wrap: break-word; }
+    .equation-block { padding: .1rem 0; }
+    section[id] { scroll-margin-top: 1.5rem; }
+    .phase-demo { border: 1px solid rgba(0,0,0,.18); padding: 1rem 1.25rem; border-radius: 12px; }
+    .phase-demo input { display: block; width: 100%; margin: .9rem 0 .1rem; accent-color: #356b78; }
+    .phase-demo output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .phase-row, .phase-scale, .phase-demo label { display: flex; justify-content: space-between; gap: .75rem; }
+    .phase-row { margin-top: 1rem; align-items: baseline; }
+    .phase-scale { font-size: .85rem; }
+    .phase-track { background: rgba(0,0,0,.08); height: .7rem; border-radius: .2rem; margin-top: .35rem; overflow: hidden; }
+    .phase-track div { height: 100%; }
+    #ent-bar { background: #256577; width: 100%; }
+    #coh-bar { background: #a4492b; width: 0; }
+    @media (max-width: 768px) {
+      .sidebar { box-sizing: border-box; }
+      .phase-demo, .toc { padding: .8rem; }
+    }
+    @media (max-width: 440px) {
+      .equation-block { font-size: .85rem; }
+    }
+    .book-release { display: flex; align-items: flex-start; gap: 1.3rem; margin: 1.5rem 0; }
+    .volume-cover { flex: 0 0 24%; max-width: 190px; }
+    .volume-cover img { display: block; width: 100%; height: auto; }
+    .book-release p:first-child { margin-top: 0; }
+    .book-release p:last-child { margin-bottom: 0; }
+    @media (max-width: 620px), (min-width: 769px) and (max-width: 960px) {
+      .book-release { display: block; }
+      .volume-cover { display: block; width: 48%; margin: 0 auto 1.2rem; }
+    }
+  </style>
+
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6719988103594554"
+    crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script defer>
+    const KATEX_RENDER_OPTS = {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false,
+      macros: { "\\mathbbm": "\\mathbb" },
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    };
+
+    function renderKatexIn(el) {
+      if (!el) return;
+      if (typeof renderMathInElement !== "function") return;
+      renderMathInElement(el, KATEX_RENDER_OPTS);
+    }
+
+    function whenKatexReady(cb) {
+      const maxTries = 300;
+      let tries = 0;
+      const timer = setInterval(() => {
+        tries++;
+        if (typeof renderMathInElement === "function") {
+          clearInterval(timer);
+          cb();
+        } else if (tries >= maxTries) {
+          clearInterval(timer);
+          console.warn("KaTeX auto-render not available (renderMathInElement missing).");
+        }
+      }, 10);
+    }
+
+    function renderAllMath() {
+      renderKatexIn(document.querySelector("main.content"));
+    }
+
+    window.__renderAllMath = function () {
+      whenKatexReady(renderAllMath);
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      window.__renderAllMath();
+      window.addEventListener("load", () => window.__renderAllMath(), { once: true });
+    });
+  </script>
+</head>
+
+<body>
+  <div class="layout">
+    <div id="sidebar"></div>
+
+    <main class="content">
+
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-format="fluid"
+           data-ad-layout-key="-ef+6k-30-ac+ty"
+           data-ad-client="ca-pub-6719988103594554"
+           data-ad-slot="9710109684"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+
+      <section id="top">
+        <p class="kicker">quantum mechanics • observers • entanglement • statistical mechanics</p>
+        <h3>Is observer-dependence in quantum mechanics so surprising?</h3>
+        <p><em>December 28th, 2026</em></p>
+
+        <p>
+          In the <a href="2026-12-21-coulomb1.html">last post</a> I said that it was probably going to be
+          the last one before Christmas. I was right, although admittedly I did not leave myself much time
+          to be wrong. Anyway, happy holidays!
+        </p>
+        <p>
+          In that post I also mentioned, in passing, a couple of experiments we had been
+          doing at Planckian. Well, a few days ago three papers from our team appeared
+          on the arXiv, two experimental and one theoretical.
+        </p>
+        <p>
+          Suppose you want to build a quantum computer with a million superconducting
+          qubits. If you have to bring a coaxial cable down into the fridge for each
+          qubit, you might want to have a look at the fridge first. In the
+          <a href="https://arxiv.org/abs/2612.26636" target="_blank" rel="noopener noreferrer">first paper</a>
+          we drove two qubits simultaneously with a single microwave tone on a shared
+          line. The nice thing is that we could also drive them individually through
+          their own lines, on the very same chip, and compare how well the gates worked.
+          The shared line did at least as well in our tests.
+        </p>
+        <p>
+          In the <a href="https://arxiv.org/abs/2612.31012" target="_blank" rel="noopener noreferrer">second paper</a>
+          we took three superconducting qubits in a row and used the one in the middle
+          to perform a CNOT between the two at the ends, using only microwave pulses.
+          Incidentally, a CNOT will appear again further down in this post. There I will
+          manage to get one simply by changing reference frame. In the lab it took a
+          bit more work!
+        </p>
+        <p>
+          The <a href="https://arxiv.org/abs/2612.31591" target="_blank" rel="noopener noreferrer">third paper</a>,
+          with Roberto Menta and Vittorio Giovannetti, is about moving quantum information
+          around. Say I can move a logical qubit by one site and I measure how well I do
+          it. What can I tell you about how well I can move it by a hundred sites?
+          In particular, if I stop and check after every step, am I doing the same
+          experiment as when I let the qubit go all the way to the end and check only
+          then? We worked out when the single-step measurements give a lower bound on
+          the fidelity of the uninterrupted transfer.
+        </p>
+        <p>
+          I will come back to all three in January, when we have two more papers coming
+          out. At that point I will sit down and write a rather long post about all five.
+        </p>
+        <div class="book-release">
+          <a class="volume-cover" href="https://www.amazon.com/dp/1032986751?lv=shuf&amp;channelId=500&amp;plpRedirect=mhFallback&amp;th=1" target="_blank" rel="noopener noreferrer">
+            <img src="../img/PSMvol3.jpg" width="375" height="500"
+                 alt="Practical Statistical Mechanics, Solved Problems, Volume 3. View the book on Amazon." />
+          </a>
+          <div>
+            <p>
+              And a bit of news on the book front. Back in August, in the post on the
+              <a href="2026-08-30-kittel-zipper-hagedorn1.html">Kittel zipper</a>, I mentioned
+              that our third volume was available for pre-order. Well, today it comes out!
+              I wrote <a href="https://www.amazon.com/dp/1032986751?lv=shuf&amp;channelId=500&amp;plpRedirect=mhFallback&amp;th=1" target="_blank" rel="noopener noreferrer"><em>Practical Statistical Mechanics: Volume 3</em></a>
+              together with Juan Zanella Béguelin, Alioscia Hamma and Diego A. R. Dalvit.
+            </p>
+            <p>
+              This is the volume which explains why we put the word <em>Practical</em> in the
+              title. It is very easy to convince yourself that you have understood a calculation
+              while somebody else is doing it on the blackboard. Then you go home, take a
+              piece of paper and, for some mysterious reason, you get stuck at the second line.
+              Well, we have put together 268 problems, with their solutions, so that you can
+              check what happened between the first and the second line.
+            </p>
+          </div>
+        </div>
+        <p>
+          Speaking of checking what one writes, I have already found a few typos and some
+          rather stupid sentences in Volume 1. Let me give you an example, particularly
+          embarrassing given that I just wrote a whole post on
+          <a href="2026-12-21-coulomb1.html#spinice">spin ice</a>. At some point I say
+          that the <em>residual</em> entropy of spin ice is \(N k_B\log 2\). 🤦
+        </p>
+        <p>
+          Well, that is the entropy of \(N\) Ising spins at infinite temperature. There
+          are \(2^N\) configurations and I have counted all of them. Very boring. The
+          interesting question is how many of them survive at <em>zero</em> temperature!
+          For the nearest-neighbor spin ice model, imposing two spins in and two out on
+          every tetrahedron gives, in Pauling's approximation,
+          \(S_0\simeq\frac{N}{2}k_B\log(3/2)\). I managed to get the right answer at
+          the wrong end of the temperature axis.
+        </p>
+        <p>
+          Anyhow, I will put together a list of errata to go along with Volume 1.
+          I hope it will be a short one.
+        </p>
+        <p>
+          Now, the funny thing is that I can get my wrong answer even at zero temperature.
+          Take all the ice configurations with equal probability. Pick a spin. How often
+          does it point in? Half of the time, since for every configuration I can reverse
+          all the spins and get another perfectly good ice configuration. Do this for
+          each spin separately and add up the entropies. Lo and behold, \(N k_B\log 2\).
+          Where did the ice rule go?
+        </p>
+        <p>
+          It is in the correlations, which I have very conveniently left out. This does
+          very little to get me out of writing the errata, but it does bring me to the
+          topic of today's post. Suppose you and I look at exactly the same system and
+          assign different entropies to it. What did each of us actually measure? And
+          what happens in quantum mechanics when I use <em>you</em> as my reference frame?
+        </p>
+        <p>
+          Incidentally, I am writing this bit today, December 27th, and the post is going
+          up on the 28th. For once I need both dates. On the night between the 27th and
+          the 28th of December 1612, while observing Jupiter and its satellites, Galileo
+          drew a little star in his
+          <a href="https://lettre-info-lte.obspm.fr/archives/179" target="_blank" rel="noopener noreferrer">notebook</a>.
+          The little star was Neptune! This is the first known observation of the planet.
+          Galileo dated the entry December 27th, 15 hours and 46 minutes after noon,
+          which by our reckoning is 3:46 in the morning of the 28th.
+        </p>
+        <p>
+          I find it a rather nice coincidence that on the anniversary of an observation
+          by Galileo I should be writing about observers, and that in a minute I will be
+          doing a <a href="#galileo">Galilean transformation</a>. In fact, the question
+          I want to ask is what happens if Galileo's ship is itself a quantum mechanical
+          object.
+        </p>
+        <p>
+          How did I get interested in quantum reference frames? Well, in October I wrote a
+          rather lengthy post called
+          <a href="2026-10-15-observers-statistical-mechanics.html"><em>Whose entropy?</em></a>.
+          I was working on the problem of observers in statistical mechanics, at the "classical"
+          level, and at some point ResearchGate started recommending papers to me on observers
+          in quantum mechanics. Incidentally, I follow the recommendations on ResearchGate
+          much more than I follow the arXiv or anything else for that matter.
+        </p>
+        <p>
+          Then I came across an article by Anil Ananthaswamy in <em>Quanta Magazine</em>,
+          <a href="https://www.quantamagazine.org/in-the-quantum-world-even-points-of-view-are-uncertain-20241122/" target="_blank" rel="noopener noreferrer"><em>In the Quantum World, Even Points of View Are Uncertain</em></a>.
+          The article is from November 2024, so I am only two years late. Anyway, for the
+          last month or so I have been reading about quantum reference frames and I have to
+          admit that, in this particular case, ResearchGate had a point.
+        </p>
+        <p>
+          Incidentally, I met Časlav Brukner when he was on my PhD committee.
+          Together with Flaminia Giacomini and Esteban Castro-Ruiz, he wrote
+          <a href="https://arxiv.org/abs/1712.07207" target="_blank" rel="noopener noreferrer">one of the papers</a>
+          I want to discuss here.
+        </p>
+        <p>
+          Now, why did I write the post in October in the first place? Because in my experience
+          the fact that two observers following exactly the same classical dynamics can assign
+          different entropy changes to it is surprisingly little known, <em>even among people
+          who do statistical mechanics!</em> We all do coarse graining. We are a lot less
+          accustomed to asking what somebody who kept one more correlation would calculate
+          for the entropy production of the very same system.
+        </p>
+        <p>
+          In quantum mechanics I would have expected to have a much harder time surprising
+          anybody with this sort of observation. If I tell you that I have calculated the
+          entanglement entropy of a spin chain, I would imagine that before I have time to
+          tell you the answer you will have already interrupted me to ask where I cut the chain.
+          And rightly so. That the entanglement depends on how I divide the system into
+          subsystems is very well known.
+        </p>
+        <p>
+          Hence my perplexity with some of the hype. If a change of quantum reference frame
+          changes the very identification of the subsystems, why are we so surprised that
+          the entanglement changes as well? There is, however, a question I find quite
+          interesting. If I am observing you, and now I want to know what you see, where
+          do <em>I</em> end up in your wave function?
+        </p>
+        <p>
+          There is a very nice
+          <a href="https://arxiv.org/abs/2603.23598" target="_blank" rel="noopener noreferrer">paper by Anne-Catherine de la Hamette</a>
+          and an <a href="https://arxiv.org/abs/2406.19448" target="_blank" rel="noopener noreferrer">earlier one</a>
+          by Carlo Cepollaro, Ali Akil, Paweł Cieśliński, Anne-Catherine de la Hamette and Časlav Brukner
+          in which they do a bit of magic with precisely this business of one observer looking at
+          the other. I will get to the magic in a second.
+        </p>
+        <p>
+          My first reaction was, well, isn't this just a unitary change of basis?
+          The more I thought about it, the more I realized I had to be precise about
+          what I was changing. Am I choosing a different basis for the same two spins,
+          or am I changing what I call a spin?
+        </p>
+        <div class="toc">
+          <strong>Contents</strong>
+          <ul>
+            <li><a href="#ising">1. A rather small Ising model</a></li>
+            <li><a href="#trace">2. What am I tracing over?</a></li>
+            <li><a href="#frames">3. Let us change observer</a></li>
+            <li><a href="#galileo">3.1. And if you are moving?</a></li>
+            <li><a href="#paper">3.2. Back to the two spins</a></li>
+            <li><a href="#lab">3.3. In which frame did you measure X?</a></li>
+            <li><a href="#coherence">4. Where did the coherence go?</a></li>
+            <li><a href="#spring">5. A spring, three spins and a negative temperature</a></li>
+            <li><a href="#again">6. Whose entropy, again?</a></li>
+          </ul>
+        </div>
+        <div class="hr"></div>
+      </section>
+
+      <section id="ising">
+        <h4>1. A rather small Ising model</h4>
+        <p>
+          As usual, let me start with an Ising model. This one has two spins, so we should be able
+          to solve it. Take \(s_1,s_2=\pm 1\), no magnetic field, and
+        </p>
+        <div class="equation-block">\[
+          H=-J s_1s_2, \qquad J&gt;0.
+        \]</div>
+        <p>
+          I ask you what is the probability that the second spin is up. By symmetry it is one half,
+          at any temperature. Now I ask you what is the probability that the second spin is up
+          <em>with respect to the first one</em>. By this I mean that, if the first spin points down,
+          I turn the piece of paper upside down before looking at the second spin.
+        </p>
+        <p>
+          Well, I have just asked you what is the probability that the two spins are parallel. It is
+        </p>
+        <div class="equation-block">\[
+          \begin{aligned}
+          P(s_1s_2=1)&amp;=\frac{e^{\beta J}}{e^{\beta J}+e^{-\beta J}}\\
+          &amp;=\frac{1+\tanh(\beta J)}{2}.
+          \end{aligned}
+        \]</div>
+        <p>
+          At very low temperature I have no idea where the second spin points and I know
+          almost exactly where it points with respect to the first one. I can make the difference
+          between the two entropies as close to one bit as I wish. Incidentally, at infinite temperature
+          I get the same answer to the two questions, which of course does not make them the same question.
+        </p>
+        <p>
+          We do this all the time in statistical mechanics. We introduce a bond variable
+          \(\tau=s_1s_2\). If I keep \(s_1\), the transformation
+          \((s_1,s_2)\mapsto(s_1,\tau)\) is invertible, and my Hamiltonian has become
+          \(H=-J\tau\). Wonderful, I have solved an interacting system by turning the interaction into
+          a magnetic field! Try doing this on a lattice with loops and you will immediately see where
+          some of the problems are. The product of the bond variables around each loop has to be one.
+        </p>
+        <p>
+          Keep the piece of paper in mind. We will need it in a second.
+        </p>
+        <div class="hr"></div>
+      </section>
+
+      <section id="trace">
+        <h4>2. What am I tracing over?</h4>
+        <p>
+          Suppose I give you the following normalized vector in \(\mathbb C^4\), and I ask you how
+          entangled it is.
+        </p>
+        <div class="equation-block">\[
+          \psi=\frac{1}{\sqrt{2}}(1,0,0,1)^T.
+        \]</div>
+        <p>
+          I would imagine that a good fraction of the people reading this blog have already written
+          \((|00\rangle+|11\rangle)/\sqrt{2}\) in their head. I did too. Where did I tell you
+          that I had two qubits? I could have given you the state of a single spin \(3/2\).
+          And even if I did tell you that I had two qubits, who told you in which order I wrote
+          the four components?
+        </p>
+        <p>
+          Let me be a bit more precise. Having specified
+          \(\mathcal H=\mathcal H_1\otimes\mathcal H_2\), for a pure state I calculate
+          the entanglement entropy as
+        </p>
+        <div class="equation-block">\[
+          \begin{gathered}
+          E(\psi)=S(\rho_2),\quad
+          \rho_2=\operatorname{Tr}_1|\psi\rangle\langle\psi|,\\
+          S(\rho)=-\operatorname{Tr}(\rho\log_2\rho).
+          \end{gathered}
+        \]</div>
+        <p>
+          Change basis on either spin and the eigenvalues of \(\rho_2\) stay put. For that matter,
+          I can write everything in the Bell basis. A Bell state is then a vector with a single
+          nonzero entry and is still maximally entangled. If I could get rid of entanglement by
+          writing a one followed by three zeros, quantum mechanics would be considerably easier.
+        </p>
+        <p>
+          The little 1 underneath the trace is doing quite a bit of work. To specify what I mean
+          by the second spin I can give you all the observables of the form
+          \(I\otimes O\). They form an algebra \(\mathcal A_2\). I could have picked instead
+        </p>
+        <div class="equation-block">\[
+          \widetilde{\mathcal A}_2=U^\dagger\mathcal A_2 U,\qquad
+          \widetilde{\mathcal A}_1=U^\dagger\mathcal A_1 U.
+        \]</div>
+        <p>
+          The two new algebras still commute with one another, and together they generate all
+          the matrices on \(\mathbb C^4\). If I keep the state fixed, the density matrix for
+          the new second subsystem, in the coordinates I used above, is
+        </p>
+        <div class="equation-block">\[
+          \widetilde\rho_2=\operatorname{Tr}_1(U\rho U^\dagger).
+        \]</div>
+        <p>
+          There is no reason for this matrix to have the same eigenvalues as \(\rho_2\).
+          Of course if I change coordinates for both the state and the very same observables,
+          nothing whatsoever happens to any prediction. I had left out the most important
+          part of my original objection. I had changed what I meant by the second spin.
+        </p>
+        <p>
+          This discussion goes back at least to Paolo Zanardi's
+          <a href="https://arxiv.org/abs/quant-ph/0103030" target="_blank" rel="noopener noreferrer"><em>Virtual Quantum Subsystems</em></a>
+          (2001) and to a paper with Daniel Lidar and Seth Lloyd (2004) with the rather
+          self-explanatory title
+          <a href="https://arxiv.org/abs/quant-ph/0308043" target="_blank" rel="noopener noreferrer"><em>Quantum Tensor Product Structures Are Observable-Induced</em></a>.
+          In fact, if you have complete freedom in the choice of the observables,
+          <a href="https://arxiv.org/abs/1102.0955" target="_blank" rel="noopener noreferrer">Harshman and Ranade</a>
+          showed explicitly how to give a fixed pure state any Schmidt coefficients compatible
+          with the dimensions of the two subsystems.
+        </p>
+        <p>
+          Clearly, if I have two spins sitting at opposite ends of the laboratory, good luck
+          convincing the experimentalist that measuring their product is as easy as measuring
+          one of them. And this is where the physics starts coming back into the problem.
+        </p>
+        <div class="hr"></div>
+      </section>
+
+      <section id="frames">
+        <h4>3. Let us change observer</h4>
+        <p>
+          Let me forget about the spins for a second. I am sitting at the origin of a line,
+          you are at \(x\) and a particle is at \(y\). I ask you where the particle is.
+          You tell me \(y-x\). Where am I? At \(-x\). Thus, calling you \(B\), myself \(A\)
+          and the particle \(S\), all I have done is
+        </p>
+        <div class="equation-block">\[
+          \underbrace{(x,y)}_{B,S\ \mathrm{relative\ to}\ A}
+          \quad\longrightarrow\quad
+          \underbrace{(-x,y-x)}_{A,S\ \mathrm{relative\ to}\ B}.
+        \]</div>
+        <p>
+          In a mechanics course I would probably write \(y'=y-x\) and get on with my life.
+          In doing so I have been a bit cavalier about the first entry. If \(x\) is a number
+          that I give you, translating the wave function of the particle by that amount is a
+          unitary operation on the particle alone. What if I have to give you a wave function
+          for <em>your</em> position as well?
+        </p>
+        <p>
+          Suppose that in my frame the wave function factorizes, \(\psi(x,y)=f(x)g(y)\).
+          Call my position in your frame \(a\), and the position of the particle in your
+          frame \(s\). Since \(x=-a\) and \(y=s-a\), at a fixed time I get
+        </p>
+        <div class="equation-block">\[
+          \psi^{(B)}(a,s)=f(-a)\,g(s-a).
+        \]</div>
+        <p>
+          That's it. The absolute value of the Jacobian is one, so this is a perfectly good
+          unitary change of coordinates on the joint Hilbert space. Now try to factor out
+          a function of \(s\). Even if I give you two Gaussians you are in trouble, as
+          \((s-a)^2\) contains a term \(-2as\). For each possible position of the new origin
+          I have to translate the particle by a different amount, and quantum mechanics tells
+          me to do this linearly on the superposition. The resulting pure state is in general
+          entangled. I would have been very surprised had it remained a product for arbitrary
+          \(f\) and \(g\).
+        </p>
+        <p>
+          Incidentally, put two independent classical random variables in the same calculation.
+          You get \(\operatorname{Cov}(-x,y-x)=\operatorname{Var}(x)\). The fact that both
+          positions are now measured from the same uncertain origin is already enough to
+          correlate them. What is peculiar to quantum mechanics is that I did this calculation
+          with <em>amplitudes</em>. I have kept the relative phases between the different
+          positions of the origin.
+        </p>
+
+        <h4 id="galileo">3.1. And if you are moving?</h4>
+        <p>
+          Remember <a href="https://galileo.phys.virginia.edu/classes/109N/lectures/spedlite.html" target="_blank" rel="noopener noreferrer">Galileo's ship</a>?
+          Below deck, water drips from a bottle into a vessel directly underneath it.
+          By watching where the drops land I cannot tell whether the ship is at rest
+          or moving at constant velocity. From the shore, of course, the vessel has
+          moved by the time the drop gets there. So has the drop.
+        </p>
+        <p>
+          Since I have gone through the trouble of putting a free particle on a line, let me
+          do a Galilean transformation as well. You go by me at a constant velocity \(v\)
+          and we synchronize our watches so that our origins coincide at \(t=0\).
+          For a particle of mass \(m\) we have
+        </p>
+        <div class="equation-block">\[
+          y'=y-vt,\qquad p'=p-mv.
+        \]</div>
+        <p>
+          Incidentally, take the <a href="2026-10-15-observers-statistical-mechanics.html#free-particle">free particle of the October post</a>.
+          Let me put one of my two observers on a train instead of a ship and send him off at whatever
+          constant velocity I please. At any given time I have subtracted two numbers
+          from the position and the momentum. The two variances and the covariance
+          are exactly the same as before. I have accomplished absolutely nothing as
+          far as the entropy difference in that calculation is concerned.
+        </p>
+        <p>
+          Now do the same exercise in quantum mechanics. What is the wave function
+          of the particle according to you? One might be tempted to simply substitute
+          \(y=y'+vt\) in the argument of the wave function. There is a small problem
+          with this prescription. At \(t=0\) you and I would have exactly the same
+          wave function, and hence the same average momentum. We just agreed that
+          our momenta differ by \(mv\)!
+        </p>
+        <p>
+          We are missing a phase. With the convention above the answer is
+        </p>
+        <div class="equation-block">\[
+          \psi'(y',t)=
+          e^{-\frac{i}{\hbar}(mvy'+\frac12 mv^2t)}
+          \psi(y'+vt,t).
+        \]</div>
+        <p>
+          Apply \(-i\hbar\,\partial_{y'}\) to the exponential and out comes the
+          missing \(-mv\). The term proportional to \(t\) makes the free Schrödinger
+          equation come out in the same form. You can check both signs in one shot
+          by trying this on a plane wave,
+        </p>
+        <div class="equation-block">\[
+          e^{\frac{i}{\hbar}(py-\frac{p^2}{2m}t)}
+          \longrightarrow
+          e^{\frac{i}{\hbar}(p'y'-\frac{p'^2}{2m}t)}.
+        \]</div>
+        <p>
+          So far I have boosted one particle. Who on earth am I going to entangle it
+          with? Let me now make the train quantum mechanical, which is probably the
+          most expensive way of introducing a second particle. This is the example of
+          the superposition of boosts discussed by
+          <a href="https://arxiv.org/pdf/1712.07207#page=16" target="_blank" rel="noopener noreferrer">Giacomini, Castro-Ruiz and Brukner</a>.
+        </p>
+        <p>
+          Suppose that in my frame the train is in an equal superposition of going
+          to the right and to the left with speed \(v\), and the particle has momentum
+          zero. Let me use idealized velocity and momentum eigenstates to keep the
+          notation simple. At \(t=0\), in the frame of the train, what do you see?
+        </p>
+        <div class="equation-block">\[
+          \begin{aligned}
+          |\psi\rangle^{(A)}
+          &amp;=\frac{|v\rangle_B+|{-v}\rangle_B}{\sqrt 2}
+          |0\rangle_S,\\[4pt]
+          |\psi\rangle^{(B)}
+          &amp;=\frac{1}{\sqrt 2}\big(
+          |{-v}\rangle_A|{-mv}\rangle_S\\
+          &amp;\qquad\quad +|v\rangle_A|mv\rangle_S\big).
+          \end{aligned}
+        \]</div>
+        <p>
+          In the first line the velocity is yours. In the second it is mine. The other
+          ket always gives the momentum of the particle. If the train goes to the right, both
+          the particle and I go to the left as seen from the train, and vice versa.
+          If I had tossed a coin to decide which way to send the train, I would have
+          obtained the very same momentum correlations. What gives me entanglement here
+          is that I have to add the two amplitudes coherently. What I find particularly
+          amusing is that we did
+          the whole calculation at \(t=0\), precisely when the substitution
+          \(y'=y-vt\) by itself would have done absolutely nothing.
+        </p>
+        <p>
+          Take two very narrow velocity packets for the train and a Gaussian momentum
+          packet for the particle, centered at zero. If the
+          momentum spread of the particle is very large compared to \(2mv\), the two
+          shifted copies of the Gaussian almost coincide. If the spread
+          is small, you can practically tell which way I am moving by measuring the
+          momentum of the particle alone.
+        </p>
+
+        <h4 id="paper">3.2. Back to the two spins</h4>
+        <p>
+          Anyway, back to our piece of paper. Call its orientation \(A\), the first spin \(B\)
+          and the second spin \(S\). For the purposes of this calculation my piece of paper is a qubit.
+          I hope you will allow me this rather drastic approximation.
+          Let me use 0 and 1 for up and down, so that multiplying two Ising spins corresponds
+          to adding two bits modulo two. In the reference frame of the paper, I write
+          \(|b,s\rangle\). In the reference frame of the first spin, where does the paper
+          point? And where does the second spin point?
+        </p>
+        <div class="equation-block">\[
+          |b\rangle_{B|A}|s\rangle_{S|A}
+          \quad\longrightarrow\quad
+          |b\rangle_{A|B}|s\oplus b\rangle_{S|B}.
+        \]</div>
+        <p>
+          If the first spin was up, I do nothing. If it was down, I turn the paper upside down.
+          This is the change of quantum reference frame for the simplest possible nontrivial
+          group, \(\mathbb Z_2\), with ideal frames. It also goes under the name of
+          <strong>controlled NOT</strong>, or CNOT. In particular I have very little freedom
+          in choosing the unitary, once I have told you what I mean by up and down relative to
+          each of the two objects.
+        </p>
+        <p>
+          Now comes the quantum mechanics. Prepare the first spin in a superposition and the
+          second one up relative to the paper. By linearity,
+        </p>
+        <div class="equation-block">\[
+          \frac{|0\rangle_{B|A}+|1\rangle_{B|A}}{\sqrt{2}}
+          |0\rangle_{S|A}
+          \ \longrightarrow\
+          \frac{|00\rangle+|11\rangle}{\sqrt{2}}.
+        \]</div>
+        <p>
+          On the right hand side the two qubits are the paper and the second spin, in that order.
+          The entropy assigned to the second qubit went from zero to one bit. Who entangled the paper
+          with the second spin? Nobody went into the laboratory and applied a CNOT. We used
+          the matrix of a CNOT to translate between the two descriptions of the preparation.
+          Had I actually measured the first spin in the up-down basis to decide whether to turn
+          the paper, and thrown away the outcome, I would have lost the off-diagonal terms
+          between \(|00\rangle\) and \(|11\rangle\). I would have gotten the same one bit
+          for the second spin, and no entanglement whatsoever in the resulting mixture.
+        </p>
+        <p>
+          There is a very quick way of checking whether the observers disagree about
+          anything they can both measure. Write \(Z\) for the Pauli matrix with eigenvalues
+          \(+1,-1\). Since the CNOT is its own inverse,
+        </p>
+        <div class="equation-block">\[
+          \begin{aligned}
+          U^\dagger(I\otimes Z)U&amp;=Z\otimes Z,\\
+          U^\dagger(Z\otimes Z)U&amp;=I\otimes Z.
+          \end{aligned}
+        \]</div>
+        <p>
+          I particularly like the second equation. Ask the observer sitting on the first spin
+          to check my claim that the second spin was up with respect to the paper. He has to
+          measure a correlation between the paper and the second spin. He will tell me that I was
+          right, with probability one. In the very same Bell state in which his second spin is
+          maximally mixed! There is the bond variable of the Ising model again.
+        </p>
+        <p>
+          Now let me ask a slightly more impertinent question. I say that <em>you</em> were in
+          a coherent superposition of up and down. You say that <em>I</em> am in the state
+          \(I/2\). How do you check what I said about you? In your frame you cannot very well
+          measure the orientation of the first spin with respect to itself. In my frame I can
+          check the plus sign by measuring the spin flip operator \(X_B\). In yours the same
+          measurement gives
+        </p>
+        <div class="equation-block">\[
+          \langle X_B\rangle_{\!A}
+          =\langle X_A X_S\rangle_{\!B}=1.
+        \]</div>
+        <p>
+          You have to measure a correlation involving me and the
+          second spin. Change the plus sign in my superposition to a minus sign. Your density
+          matrix for me is still \(I/2\), the one for the second spin is still \(I/2\), and yet
+          the answer to the last measurement is now \(-1\). You can tell the two preparations apart with certainty, even though neither of
+          your two reduced density matrices has changed by an iota.
+        </p>
+        <p>
+          For a discussion of how the subsystems arise in the presence of a symmetry constraint
+          see <a href="https://arxiv.org/abs/2103.01232" target="_blank" rel="noopener noreferrer">Ahmad et al.</a>
+          and, for the connection to thermodynamics,
+          <a href="https://arxiv.org/abs/2308.09131" target="_blank" rel="noopener noreferrer">Höhn, Kotecha and Mele</a>.
+          Incidentally, the latter cite both papers by Zanardi right at the beginning. I am
+          obviously very late in making this connection.
+        </p>
+
+        <h4 id="lab">3.3. In which frame did you measure X?</h4>
+        <p>
+          Incidentally, we have to specify the reference frame all the time when working
+          with superconducting qubits. Suppose I tell you that we prepared a qubit along
+          \(X\), waited a little bit and measured \(X\) again. Fair enough. Which \(X\)?
+          In the lab frame or in the frame rotating with the microwave drive?
+        </p>
+        <p>
+          Let me turn off the drive during the waiting time and neglect decoherence.
+          Say the qubit precesses at \(\omega_q\) and my reference oscillator runs at
+          \(\omega_d\). Choose the two sets of axes to coincide at time zero. With
+          one choice of sign for the sense of rotation I get
+        </p>
+        <div class="equation-block">\[
+          \begin{aligned}
+          \langle X_{\rm lab}\rangle_t &amp;=\cos(\omega_q t),\\
+          \langle X_{\rm rot}\rangle_t &amp;=\cos[(\omega_q-\omega_d)t].
+          \end{aligned}
+        \]</div>
+        <p>
+          On resonance one of these numbers is always one, while the other can go
+          through a few billion oscillations per second. How do I tell you which one
+          I measured? I tell you what I did with the phase of the last pulse.
+        </p>
+        <p>
+          In the usual dispersive readout we distinguish the populations of the two
+          levels. To measure a transverse component we first apply a \(\pi/2\) pulse
+          to rotate that component onto \(Z\). The phase of this pulse determines
+          which component we pick out. Keeping its phase fixed relative to the
+          oscillator gives us the rotating axis. This is what makes a Ramsey
+          experiment so convenient. The fringes give us the detuning. The same
+          control over the phase is behind
+          <a href="https://arxiv.org/abs/1612.00858" target="_blank" rel="noopener noreferrer">virtual \(Z\) gates</a>.
+        </p>
+        <p>
+          Now, I can calculate the outcome of that very same pulse sequence in the lab
+          frame. I simply have to remember that the axis I called \(X\) is turning.
+          Changing the phase of the last pulse relative to the first is something I
+          actually do to the experiment. Changing the frame in my calculation costs
+          me a few lines of algebra and leaves the counts alone.
+        </p>
+        <p>
+          There is a useful distinction here. I can go to a different rotating frame
+          for each of two qubits. The change of basis is then \(U_1(t)\otimes U_2(t)\)
+          and the entanglement cannot change. I can turn \(X\) into \(Y\) on the
+          second qubit this way. Try turning \(I\otimes Z\) into \(Z\otimes Z\).
+          That is what we managed to do with the piece of paper.
+        </p>
+        <div class="hr"></div>
+      </section>
+
+      <section id="coherence">
+        <h4>4. Where did the coherence go?</h4>
+        <p>
+          Let me complicate the example ever so slightly. I leave the first spin in
+          \(|+\rangle=(|0\rangle+|1\rangle)/\sqrt{2}\) and prepare the second one in
+        </p>
+        <div class="equation-block">\[
+          |\phi\rangle=\frac{|0\rangle+e^{i\phi}|1\rangle}{\sqrt{2}}.
+        \]</div>
+        <p>
+          If you measure up and down, all four configurations have probability \(1/4\),
+          independently of \(\phi\), in either frame. As far as our Ising spins are concerned
+          this is going to be a very boring experiment. Let us see what happens to the
+          entanglement. In the frame of the first spin the state is
+        </p>
+        <div class="equation-block">\[
+          |\psi\rangle^{(B)}=\frac{1}{\sqrt{2}}
+          \left(|0\rangle_A|\phi\rangle_S+
+          |1\rangle_A X|\phi\rangle_S\right),
+        \]</div>
+        <p>
+          where \(X\) flips the spin. Trace out \(S\). Since
+          \(\langle\phi|X|\phi\rangle=\cos\phi\), the density matrix of the paper and
+          its eigenvalues are
+        </p>
+        <div class="equation-block">\[
+          \begin{gathered}
+          \rho_{A|B}=\frac{1}{2}
+          \begin{pmatrix}1&amp;\cos\phi\\ \cos\phi&amp;1\end{pmatrix},\\
+          \lambda_\pm=\frac{1\pm\cos\phi}{2}.
+          \end{gathered}
+        \]</div>
+        <p>
+          Try changing the phase below. At \(\phi=0\) flipping the second spin does absolutely
+          nothing to its state. At \(\pi/2\) the two conditional states of the second spin are
+          orthogonal. By the time you get to \(\pi\) they are again the same state up to a sign.
+          If you wonder where the minus sign went, look at the off-diagonal element of the
+          density matrix of the paper.
+        </p>
+
+        <figure class="post-figure">
+          <div class="phase-demo">
+            <label for="phase">Phase of the second spin <output id="angle" for="phase">90°</output></label>
+            <input id="phase" type="range" min="0" max="180" value="90" step="1" aria-describedby="phase-caption" />
+            <div class="phase-scale" aria-hidden="true"><span>0</span><span>π/2</span><span>π</span></div>
+            <div class="phase-row"><span>Entanglement</span><output id="ent" for="phase">1.000 bit</output></div>
+            <div class="phase-track"><div id="ent-bar"></div></div>
+            <div class="phase-row"><span>Coherence of the paper</span><output id="coh" for="phase">0.000 bits</output></div>
+            <div class="phase-track"><div id="coh-bar"></div></div>
+            <div class="phase-row"><span>Off-diagonal element</span><output id="off" for="phase">0.000</output></div>
+          </div>
+          <figcaption id="phase-caption">
+            <strong>Figure 1.</strong> Everything here is calculated relative to the first spin.
+            The slider changes the preparation. For each value of the phase, in the frame of the
+            paper the two spins are in a product state and the first spin has one bit of coherence.
+          </figcaption>
+        </figure>
+
+        <p>
+          Why do the lengths of the two bars in the figure add up to one bit? Let \(\Delta\) eliminate
+          the off-diagonal elements in the up-down basis. One measure of coherence, the
+          relative entropy of coherence, is \(C(\rho)=S(\Delta\rho)-S(\rho)\).
+          In our case
+        </p>
+        <div class="equation-block">\[
+          \begin{gathered}
+          \Delta\rho_{A|B}=\Delta\rho_{B|A}=\frac{I}{2},\\
+          E+C=S(\Delta\rho)=1.
+          \end{gathered}
+        \]</div>
+        <p>
+          You might object, quite correctly, that I have defined \(C\) in such a way that
+          adding back the entropy gives me the entropy of the diagonal. What I have to show
+          you is why the <em>diagonal</em> has the same entropy when I change observer. And
+          here you can see it without calculating a single eigenvalue. Write an arbitrary
+          pure state in the frame of the paper as
+        </p>
+        <div class="equation-block">\[
+          |0\rangle|u\rangle+|1\rangle|v\rangle
+          \ \longrightarrow\
+          |0\rangle|u\rangle+|1\rangle X|v\rangle,
+        \]</div>
+        <p>
+          where I have absorbed the amplitudes in \(u\) and \(v\). The diagonal elements
+          are \(\|u\|^2\) and \(\|v\|^2\). Flipping \(v\) preserves its norm, but
+          can change its overlap with \(u\). That is all there is to the proof in this case.
+          Try the same argument with an arbitrary unitary on the two qubits and it falls apart.
+        </p>
+        <p>
+          Now comes the bit of magic I was referring to. For a pure state of the two remaining
+          objects, the entropy I assign to you is the entropy I assign to the particle. The same
+          is true for you, with me in your place. Subtract the two expressions for the entropy
+          of the diagonal and you get
+        </p>
+        <div class="equation-block">\[
+          \begin{gathered}
+          S(\rho_{S|B})-S(\rho_{S|A})\\
+          {}=C(\rho_{B|A})-C(\rho_{A|B}).
+          \end{gathered}
+        \]</div>
+        <p>
+          Read this equation from left to right. On the left we are both looking at the particle.
+          On the right I am looking at you and you are looking at me. The particle has disappeared
+          from the right hand side! Of course its correlations with us enter the two reduced
+          density matrices. Still, I find this a much prettier statement than the observation
+          that the left hand side can be different from zero. This is the two-frame trade-off
+          of Cepollaro et al., written in a way which I particularly like.
+        </p>
+        <p>
+          In her more recent paper de la Hamette considers several frames, identifies a family
+          of diagonal Rényi entropies which are invariant for the corresponding subsystems
+          containing a frame, and also obtains bounds for imperfect frames. Notice that I have
+          been quite careful to follow the density matrix of the <em>other frame</em>.
+          If I had used the diagonal of the second spin in the original CNOT example, it
+          would have gone from \((1,0)\) to \((1/2,1/2)\). Same entanglement entropy
+          on the two sides of a pure state, quite different coherences.
+        </p>
+        <div class="hr"></div>
+      </section>
+
+      <section id="spring">
+        <h4>5. A spring, three spins and a negative temperature</h4>
+        <p>
+          There is a statement in the <a href="https://arxiv.org/abs/2308.09131" target="_blank" rel="noopener noreferrer">paper by Höhn, Kotecha and Mele</a>
+          which, being a statistical mechanician, I could hardly let go by. They
+          show, among other things, that a subsystem at positive temperature in one
+          frame can be at negative temperature in another. Let me see how far I can
+          get with this business of partitioning a system without using any quantum
+          mechanics whatsoever.
+        </p>
+        <h5>5.1. Can I solve my equation of motion?</h5>
+        <p>
+          Take three equal masses \(A,B,S\) on a line. Connect \(A\) and \(S\) with
+          a spring of constant \(k\) and zero rest length. Leave \(B\) alone.
+          Sitting on \(A\), I follow the extension \(u=x_S-x_A\). Newton tells me
+        </p>
+        <div class="equation-block">\[
+          m\ddot u=-2ku.
+        \]</div>
+        <p>
+          The factor two is there because the other end of the spring moves too.
+          Give me \(u\) and \(\dot u\) at time zero and I can go home and tell you
+          where \(S\) will be relative to me at any later time.
+        </p>
+        <p>
+          You sit on \(B\). Call the position of \(S\) relative to you \(v=x_S-x_B\),
+          and mine \(w=x_A-x_B\). Your equation is
+        </p>
+        <div class="equation-block">\[
+          m\ddot v=-k(v-w).
+        \]</div>
+        <p>
+          I give you \(v\) and \(\dot v\) at time zero. Can you do the same calculation?
+          You cannot even tell me the initial acceleration. I can move the other end
+          of the spring without changing either of the numbers I gave you.
+        </p>
+        <p>
+          Of course you can subtract your two equations and obtain mine, since
+          \(u=v-w\). We agree on the motion of the spring down to the last decimal
+          place. What I can follow with a single relative coordinate requires two of
+          yours. This is a very elementary example of what it means for the reduced
+          equations to close in one description and fail to close in another.
+          Nobody has attached a heat bath to the spring. And since \(A\) accelerates,
+          this is a change of internal origin, quite distinct from the constant
+          velocity boost of Section 3.1.
+        </p>
+
+        <h5>5.2. Can I get a negative temperature with three classical spins?</h5>
+        <p>
+          Back to the Ising model. Let me add one spin to the two I started with.
+          Call them \(A,B,S=\pm1\), and take \(J&gt;0\). I want both \(B\) and \(S\)
+          to align with \(A\), and I give them a weaker incentive to disagree with
+          each other,
+        </p>
+        <div class="equation-block">\[
+          H=-2JAB-2JAS+JBS.
+        \]</div>
+        <p>
+          Put the whole triangle in a heat bath at inverse temperature
+          \(\beta=1/(k_BT)&gt;0\). Now let me use \(A\) as my reference spin and
+          you use \(B\). We both keep \(b=AB\). I call the orientation of the
+          third spin \(s=AS\) and you call it \(r=BS=bs\).
+        </p>
+        <div class="equation-block">\[
+          \begin{aligned}
+          H_A(b,s)&amp;=-2Jb-2Js+Jbs,\\
+          H_B(b,r)&amp;=-2Jb+Jr-2Jbr.
+          \end{aligned}
+        \]</div>
+        <p>
+          Where is the partition? Label the four relative configurations by
+          \((b,s)\), having dropped the common global flip. When I say that my
+          spin is up I group \((+,+)\) with \((-,+)\). When you say that yours is
+          up you group \((+,+)\) with \((-,-)\). We have the same four configurations
+          and have drawn different lines through them. Also, what was my interaction
+          energy has become your one-spin energy, and vice versa.
+        </p>
+        <p>
+          Let us do the sum. In the order \((+,+),(+,-),(-,+),(-,-)\) the four
+          energies in units of \(J\) are \(-3,-1,-1,5\). Putting \(x=\beta J\),
+          I get
+        </p>
+        <div class="equation-block">\[
+          \begin{aligned}
+          \frac{P(s=+1)}{P(s=-1)}
+          &amp;=\frac{e^{3x}+e^x}{e^x+e^{-5x}},\\[5pt]
+          \frac{P(r=+1)}{P(r=-1)}
+          &amp;=\frac{e^{3x}+e^{-5x}}{2e^x}\\
+          &amp;=e^{-2x}\cosh(4x).
+          \end{aligned}
+        \]</div>
+        <p>
+          I have to tell you what I mean by temperature here. Fit each marginal to a
+          Gibbs distribution using the term in its Hamiltonian involving that spin
+          alone. For me this is \(-2Js\), for you it is \(+Jr\). Thus the first
+          ratio is \(e^{4J\beta_A}\) and the second is \(e^{-2J\beta_B}\).
+          Take \(\beta J=1/2\). My ratio is larger than one, and so is yours,
+          since \(\cosh(2)/e\simeq1.38\). Hence
+        </p>
+        <div class="equation-block">\[
+          \beta_A&gt;0,\qquad \beta_B&lt;0.
+        \]</div>
+        <p>
+          What happened? At low temperatures the two strong bonds tend to align
+          all three spins. The weak antiferromagnetic bond is then very often in
+          its <em>higher</em> energy state. You have chosen precisely that bond
+          as your subsystem. There is your population inversion.
+        </p>
+        <p>
+          Did I just manufacture a negative temperature heat bath with three Ising
+          spins? I wish. A two-level population ratio will always allow me to fit
+          an inverse temperature for a given nonzero gap. The spin is coupled to
+          the rest of the triangle, and flipping it also changes the interaction
+          energy. If you ask for the free energy at fixed \(r\), you get, up to
+          an additive constant,
+        </p>
+        <div class="equation-block">\[
+          F(r)=Jr-\frac{1}{\beta}
+          \log[2\cosh(2\beta J(1+r))].
+        \]</div>
+        <p>
+          Now \(P(r)\) is proportional to \(e^{-\beta F(r)}\) with the original
+          <em>positive</em> \(\beta\). The extra term is the one I lost when I
+          read off the temperature from the bare bond energy. The whole triangle
+          has been in equilibrium with the same bath throughout.
+        </p>
+        <p>
+          This little triangle is my classical variation on
+          <a href="https://arxiv.org/pdf/2308.09131#page=36" target="_blank" rel="noopener noreferrer">Example 12 of Höhn, Kotecha and Mele</a>.
+          Their preparation is different. What I borrowed is the exchange of roles
+          between a local energy and an interaction. The two frames give equivalent
+          descriptions of the whole system. There is no reason for the two ways of
+          partitioning it to give equivalent subsystems.
+        </p>
+        <div class="hr"></div>
+      </section>
+
+      <section id="again">
+        <h4>6. Whose entropy, again?</h4>
+        <p>
+          Let me go back to the <a href="2026-10-15-observers-statistical-mechanics.html#free-particle">free particle</a>
+          of the October post. The particle was happily moving along a straight line,
+          \(q_t=q_0+p_0t/m\), and one of my observers was producing entropy at a rather
+          respectable rate for a problem in which absolutely nothing was happening to the
+          momentum. What had I done? I had given both observers the variances of the position
+          and the momentum, and only one of them the correlation \(\langle qp\rangle\).
+          For the Gaussian example the whole difference in their entropies was the mutual
+          information between \(q\) and \(p\), in units of \(k_B\).
+        </p>
+        <p>
+          In fact, a good chunk of what I wanted to do in that "classical" work was to get
+          the microscopic density out of the comparison between the two observers. Let me
+          <a href="2026-10-15-observers-statistical-mechanics.html#two-observers">borrow an equation from that post</a>.
+          If \(a\) keeps all the averages that \(b\) keeps and a few more, and both use maximum
+          entropy with the same reference measure, at a given time
+        </p>
+        <div class="equation-block">\[
+          \frac{S^{(b)}-S^{(a)}}{k_B}
+          =D\!\left(\bar\rho^{(a)}\middle\|\bar\rho^{(b)}\right).
+        \]</div>
+        <p>
+          Here \(D\) is the relative entropy, in nats. Give me the two reconstructions and I
+          can calculate the difference. I do not have to go and ask a third, very well informed
+          individual for the exact microscopic distribution. In fact \(a\) can work out what
+          \(b\) would reconstruct by simply ignoring the extra averages. Now try asking \(b\) to work out
+          the missing covariance from the two variances alone.
+        </p>
+        <p>
+          This was the reason the equation with the two coherences caught my attention.
+          In my calculation the two observers could be two different lists of numbers in the
+          same computer. Here one of the observers actually turns up as a degree of freedom
+          in the description of the other. And there is no finer observer in our example.
+          I can give both of them the <em>entire wave function</em> and in the first CNOT example they
+          will still get zero and one bit respectively.
+        </p>
+        <p>
+          So let me be a bit more precise about my perplexity with the hype. Had I written
+          \(f(x)g(y)\) and \(f(-a)g(s-a)\) on the blackboard and asked at which step I had
+          lost the factorization, I doubt anybody would have found the answer particularly
+          surprising. If I now tell you that \(x\) was the position of an observer, why
+          should the very same calculation acquire such an air of mystery?
+        </p>
+        <p>
+          Let me go back to the spin chain. Moving the cut by one site is easy enough to
+          visualize. Here I have done something a bit more peculiar. I have kept calling
+          something the second spin throughout the calculation, and in the meantime one
+          of its observables has become a bond variable. I think it is well worth explaining
+          how a change of reference frame manages to do this. Once you have shown me that,
+          I am quite happy to believe that the entanglement can change.
+        </p>
+        <p>
+          What I would have had a much harder time guessing is that I could quantify our
+          disagreement about the entropy of a third system by asking you what you see
+          when you look at me, and vice versa. If I had to advertise a result of these
+          papers, I would probably advertise this one.
+        </p>
+        <p>
+          There is also a question I would like to ask, being interested in statistical mechanics.
+          Suppose I put a thermometer in contact with my second spin. Say the coupling to a
+          degree of freedom \(Q\) of the thermometer is \(gQ Z_S\) in the frame of the paper.
+          In the other frame, leaving \(Q\) alone, I have to write \(gQ Z_A Z_S\).
+          If instead I insist on writing \(gQ Z_S\) in both frames, I have quietly gone
+          back into the laboratory and changed the experiment.
+        </p>
+        <p>
+          I would be very curious to know, in a many-body system, how many of these changes of
+          subsystem leave me with a thermometer which I can still build with local interactions.
+          It took me all of two qubits to run into this problem.
+        </p>
+        <div class="hr"></div>
+      </section>
+
+      <p><a href="../blog.html">← Back to Blog</a></p>
+
+      <div class="hr"></div>
+
+      <ins class="adsbygoogle"
+           style="display:block; text-align:center;"
+           data-ad-layout="in-article"
+           data-ad-format="fluid"
+           data-ad-client="ca-pub-6719988103594554"
+           data-ad-slot="2406334732"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const phase = document.getElementById("phase");
+      const show = (name, value) => {
+        document.getElementById(name).textContent = value.toFixed(3) + (value.toFixed(3) === "1.000" ? " bit" : " bits");
+        document.getElementById(name + "-bar").style.width = (100 * value) + "%";
+      };
+      const term = p => p > 0 ? -p * Math.log2(p) : 0;
+      function updatePhase() {
+        const angle = Number(phase.value);
+        const overlap = angle === 90 ? 0 : Math.cos(Math.PI * angle / 180);
+        const p = (1 + overlap) / 2;
+        const entropy = term(p) + term(1 - p);
+        document.getElementById("angle").textContent = angle + "°";
+        document.getElementById("off").textContent = (overlap / 2).toFixed(3);
+        show("ent", entropy);
+        show("coh", 1 - entropy);
+      }
+      phase.addEventListener("input", updatePhase);
+      updatePhase();
+    })();
+
+    async function loadSidebar() {
+      const sidebarContainer = document.getElementById("sidebar");
+
+      try {
+        const response = await fetch("../partials/sidebar.html", { cache: "no-store" });
+        const html = await response.text();
+        sidebarContainer.innerHTML = html;
+
+        const currentPath = window.location.pathname.split("/").pop();
+        const links = sidebarContainer.querySelectorAll("a");
+        links.forEach(link => {
+          if (link.getAttribute("href") === currentPath) link.classList.add("active");
+        });
+
+        if (typeof window.__renderAllMath === "function") {
+          window.__renderAllMath();
+        }
+      } catch (e) {
+        console.warn("Sidebar failed to load:", e);
+      }
+    }
+
+    loadSidebar();
+  </script>
+</body>
+</html>
