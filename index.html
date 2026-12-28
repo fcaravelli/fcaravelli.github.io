@@ -19,6 +19,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://fcaravelli.github.io/" />
 
+  <style>
+    .psm-alert { margin: 2rem 0; padding: 1rem 1.2rem; border: 2px solid #b3202a; border-radius: 6px; background: #fbe9e7; }
+    .psm-alert h3 { margin-top: 0; font-family: 'Merriweather', serif; color: #b3202a; }
+    .psm-alert p:last-child { margin-bottom: 0.4rem; }
+    .psm-alert .series-covers { display: flex; flex-wrap: wrap; gap: 16px; color: #333; text-decoration: none; text-align: center; font-size: 0.9rem; }
+    .psm-alert .series-covers > span { width: 135px; }
+    .psm-alert img, .psm-alert .upcoming { width: 135px; height: 180px; box-sizing: border-box; display: block; margin-bottom: 0.4em; }
+    .psm-alert .upcoming { border: 1px solid #333; background: #bde5d7; padding: 40px 8px 0; font-family: 'Merriweather', serif; }
+    .psm-alert .alert-button { display: inline-block; padding: 0.55rem 0.8rem; border-radius: 4px; background: #b3202a; color: #fff; font-weight: 700; text-decoration: none; }
+    .psm-alert .alert-button:hover { background: #8c1620; }
+    @media (max-width: 520px) {
+      .psm-alert .series-covers { gap: 8px; flex-wrap: nowrap; font-size: 0.75rem; }
+      .psm-alert .series-covers > span { width: auto; flex: 1 1 0; }
+      .psm-alert img, .psm-alert .upcoming { width: 100%; height: auto; aspect-ratio: 3 / 4; }
+      .psm-alert .upcoming { padding: 12px 4px 0; font-size: 0.65rem; }
+    }
+  </style>
 </head>
 
 <body>
@@ -48,6 +65,21 @@
             <a href="https://github.com/fcaravelli" target="_blank">GitHub</a>
           </div>
         </div>
+      </section>
+
+      <!-- Alert: online material of the book series -->
+      <section class="psm-alert">
+        <h3>Practical Statistical Mechanics: online material</h3>
+        <a class="series-covers" href="practical-statistical-mechanics.html#online">
+          <span><img src="img/PSMvol1.png" alt="Cover of Practical Statistical Mechanics, Volume 1">Volume 1</span>
+          <span><span class="upcoming">Practical Statistical Mechanics<br><br>Advanced Concepts</span>Volume 2 (upcoming)</span>
+          <span><img src="img/PSMvol3.jpg" alt="Cover of Practical Statistical Mechanics, Volume 3">Volume 3</span>
+        </a>
+        <p>
+          The online material for Volume 2 is available: 31 chapters with complete derivations, further methods and applications.
+          The same page has the links to the books, the related posts of the blog and the errata for Volume 1.
+        </p>
+        <p><a class="alert-button" href="practical-statistical-mechanics.html#online">Go to the online material</a></p>
       </section>
 
       <!-- Scribo -->
