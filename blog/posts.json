@@ -7,14 +7,15 @@
       "quantum mechanics",
       "observers",
       "entanglement",
-      "quantum reference frames"
+      "quantum reference frames",
+      "statistical mechanics"
     ]
   },
       {
    "title": "Coulomb phases: ice, heights, monopoles and pinch points",
     "date": "2026-12-21",
    "file": "2026-12-21-coulomb1.html",
-    "tags": ["spin ice", "Coulomb phase", "height models", "monopoles"]
+    "tags": ["spin ice", "Coulomb phase", "height models", "monopoles", "statistical mechanics", "lattice models"]
     },
       {
    "title": "Cut out the noise",
@@ -26,7 +27,7 @@
    "title": "Edge coloring as a Potts model: dimers, trees and message passing",
     "date": "2026-11-22",
    "file": "2026-11-22-edge_coloring.html",
-    "tags": ["graph", "message passing", "dimers", "edge coloring"]
+    "tags": ["graph", "message passing", "dimers", "edge coloring", "statistical mechanics", "lattice models"]
     },      
       {
         
@@ -40,19 +41,19 @@
    "title": "Whose entropy? Observers, coarse graining, and integral fluctuation theorems",
     "date": "2026-10-15",
    "file": "2026-10-15-observers-statistical-mechanics.html",
-    "tags": ["Entropy", "Observers", "fluctuation theorems", "coarse graining"]
+    "tags": ["Entropy", "Observers", "fluctuation theorems", "coarse graining", "statistical mechanics", "nonequilibrium"]
     },  
     {
    "title": "Blog Post: Koopman, Lotka-Volterra, and counting walks",
     "date": "2026-09-15",
    "file": "2026-09-15-lotka-volterra.html",
-    "tags": ["Koopman", "Lotka-Volterra", "counting walks"]
+    "tags": ["Koopman", "Lotka-Volterra", "counting walks", "statistical mechanics", "nonequilibrium"]
     },  
        {
    "title": "Blog Post: Why water stops getting hotter at the boiling point?",
     "date": "2026-08-30",
    "file": "2026-08-30-kittel-zipper-hagedorn1.html",
-    "tags": ["boiling", "Kittel model","Hagedorn temperature"]
+    "tags": ["boiling", "Kittel model","Hagedorn temperature", "statistical mechanics", "phase transitions"]
     },  
      {
    "title": "Blog Post: de Montaigne, Peter Thiel and the Red Queen effect",
@@ -70,7 +71,7 @@
     "title": "From Franco Baresi to the Fokker-Planck equation, and back",
     "date": "2026-08-08",
     "file": "2026-08-08-baresi1.html",
-    "tags": ["Baresi", "Fokker-Planck", "NESS", "periodic control", "stochastic processes"]
+    "tags": ["Baresi", "Fokker-Planck", "NESS", "periodic control", "stochastic processes", "statistical mechanics", "nonequilibrium"]
    }  ,   
       {
     "title": "The glorified scientist and the machine",
@@ -118,25 +119,25 @@
     "title": "Your computer is a heater",
     "date": "2026-04-19",
     "file": "2026-04-19-computerheat1.html",
-    "tags": ["statistical mechanics", "computing", "nonequilibrium"]
+    "tags": ["statistical mechanics", "computing", "nonequilibrium", "computation"]
    }  ,  
     {
     "title": "A classical topological model in Statistical Mechanics",
     "date": "2026-04-13",
     "file": "2026-04-13-dimer1.html",
-    "tags": ["statistical mechanics", "topology", "gauge theory","2D gravity"]
+    "tags": ["statistical mechanics", "topology", "gauge theory","2D gravity", "lattice models"]
    }  ,  
     {
     "title": "The second law, statistically speaking",
     "date": "2026-04-05",
     "file": "2026-04-05-entropy1.html",
-    "tags": ["statistical mechanics", "thermodynamics", "second law", "Jarzynski"]
+    "tags": ["statistical mechanics", "thermodynamics", "second law", "Jarzynski", "nonequilibrium"]
   }  ,  
   {
     "title": "Critical Casimir forces in spin systems",
     "date": "2026-03-29",
     "file": "2026-03-29-Casimirising1.html",
-    "tags": ["Ising", "Casimir, critical", "statistical mechanics"]
+    "tags": ["Ising", "Casimir, critical", "statistical mechanics", "lattice models", "phase transitions"]
   }  ,  
   {
     "title": "From Dobble to projective spaces to the octonions",
@@ -172,7 +173,7 @@
     "title": "Gibbs sampling using quantum computers",
     "date": "2026-01-27",
     "file": "2026-1-27-onceuponatime.html",
-    "tags": ["annealers", "dimer models", "PUD model", "statistical mechanics"]
+    "tags": ["annealers", "dimer models", "PUD model", "statistical mechanics", "quantum mechanics", "lattice models", "computation"]
   }  , 
     {
     "title": "Dynamical Rydberg blockade in capacitively coupled transmon qubits",
@@ -190,7 +191,7 @@
     "title": "A wave of thermodynamic computing companies",
     "date": "2025-12-23",
     "file": "2025-12-23-normalextropic1.html",
-    "tags": ["Thermodynamic computing", "Landauer bounds", "normal", "extropic"]
+    "tags": ["Thermodynamic computing", "Landauer bounds", "normal", "extropic", "statistical mechanics", "nonequilibrium", "computation"]
   }  , 
   {
     "title": "Neuromorphic computing and Izhikevic neurons",
@@ -202,13 +203,13 @@
     "title": "Turing instabilities and the Brusselator model",
     "date": "2025-11-28",
     "file": "2025-11-28-turing.html",
-    "tags": ["Turing", "instabilities", "Brusselator", "reaction-diffusion"]
+    "tags": ["Turing", "instabilities", "Brusselator", "reaction-diffusion", "statistical mechanics", "nonequilibrium"]
   }  , 
   {
     "title": "Condensation via conservation laws in a two dimensional gas",
     "date": "2025-11-18",
     "file": "2025-11-18-ggecircle.html",
-    "tags": ["statistical mechanics", "Generalized Gibbs", "hard-disks", "condensation"]
+    "tags": ["statistical mechanics", "Generalized Gibbs", "hard-disks", "condensation", "nonequilibrium"]
   }  ,  
   {
     "title": "Karinthy's six degrees of separation",
@@ -220,13 +221,13 @@
     "title": "Caianello's learning theory",
     "date": "2025-11-08",
     "file": "2025-11-8-caianello1.html",
-    "tags": ["statistical mechanics", "learning theory", "dynamical systems","AI"]
+    "tags": ["statistical mechanics", "learning theory", "dynamical systems","AI", "computation"]
   }    ,
     {
     "title": "The Blume-Capel model in one dimension",
     "date": "2025-11-4",
     "file": "2025-11-4-blume-capel1.html",
-    "tags": ["statistical mechanics", "Blume-Capel", "1d"]
+    "tags": ["statistical mechanics", "Blume-Capel", "1d", "lattice models", "phase transitions"]
   }    ,
   {
     "title": "Global control and disorder",

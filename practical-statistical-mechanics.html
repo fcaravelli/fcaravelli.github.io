@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practical Statistical Mechanics – Francesco Caravelli</title>
+  <meta name="description" content="Practical Statistical Mechanics, a series in three volumes published by CRC Press: links to the books, online material for Volume 2, and errata for Volume 1." />
+  <link rel="canonical" href="https://fcaravelli.github.io/practical-statistical-mechanics.html" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    .content { line-height: 1.5; }
+    .content h2, .content h3 { font-family: 'Merriweather', serif; }
+    .content section { padding-top: 1rem; margin-top: 2rem; border-top: 1px solid rgba(0, 0, 0, 0.18); }
+    .content section h3 { margin-top: 0; }
+    .volume { display: flex; gap: 24px; margin: 1.5rem 0 2.2rem; }
+    .volume .cover { flex: 0 0 150px; }
+    .volume .cover img { width: 150px; height: auto; display: block; }
+    .volume h4 { margin: 0 0 0.5em; font-size: 1.05rem; }
+    .volume p { margin: 0 0 0.7em; }
+    .no-cover { width: 150px; height: 200px; box-sizing: border-box; border: 1px solid #333; background: #bde5d7;
+                display: flex; align-items: center; justify-content: center; text-align: center; }
+    .chapters { list-style: none; padding: 0; }
+    .chapters li { margin: 0.35em 0; padding-left: 2.8em; text-indent: -2.8em; }
+    .chapters .num { display: inline-block; width: 2.8em; text-indent: 0; }
+    .pp { font-size: 0.85em; color: #555; white-space: nowrap; }
+    #posts summary { cursor: pointer; }
+    #psm-tags { margin: 1.2em 0; }
+    #posts .tag { border: 1px solid transparent; font-family: inherit; cursor: pointer; margin-bottom: 4px; }
+    #posts .tag:hover, #posts .tag.active { border-color: #0056a1; }
+    #posts .tag.active { background: #0056a1; color: #fff; }
+    @media (max-width: 520px) { .volume { flex-direction: column; gap: 12px; } }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <!-- Sidebar (loaded dynamically) -->
+    <div id="sidebar"></div>
+
+    <!-- Main Content -->
+    <main class="content">
+      <h2>Practical Statistical Mechanics</h2>
+      <p>
+        <em>Practical Statistical Mechanics</em> is a series in three volumes, published by CRC Press (Taylor &amp; Francis),
+        for undergraduate and graduate students and for researchers. The first two volumes present the theory, with the
+        intermediate steps of the calculations. The third is a collection of solved problems.
+      </p>
+      <p>
+        <a href="#books">The books</a> |
+        <a href="#online">Online material for Volume 2</a> |
+        <a href="#posts">Posts from the blog</a> |
+        <a href="#errata">Errata for Volume 1</a>
+      </p>
+
+      <section id="books">
+        <h3>The books</h3>
+
+        <div class="volume">
+          <div class="cover"><img src="img/PSMvol1.png" alt="Cover of Practical Statistical Mechanics, Volume 1" /></div>
+          <div>
+            <h4>Volume 1: Thermodynamics and Statistical Mechanics</h4>
+            <p>Francesco Caravelli and Diego A. R. Dalvit<br>CRC Press, 2026. ISBN 9781032982045</p>
+            <p>
+              Thermodynamics, kinetic theory, the ensembles, classical and quantum gases, ferromagnets and the Ising model,
+              Landau theory, the renormalization group and critical exponents.
+            </p>
+            <p>
+              <a href="https://www.routledge.com/Practical-Statistical-Mechanics-Thermodynamics-and-Statistical-Mechanics-Volume-1/Caravelli-Dalvit/p/book/9781032982045" target="_blank">Publisher</a> |
+              <a href="https://www.taylorfrancis.com/books/mono/10.1201/9781003603528/practical-statistical-mechanics-francesco-caravelli-diego-dalvit" target="_blank">eBook</a> |
+              <a href="https://www.amazon.com/dp/1032982047" target="_blank">Amazon</a> |
+              <a href="#errata">Errata</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="volume">
+          <div class="cover"><div class="no-cover">Volume 2<br>forthcoming</div></div>
+          <div>
+            <h4>Volume 2: Advanced Concepts <span class="pp">(forthcoming)</span></h4>
+            <p>Francesco Caravelli, Juan Zanella Béguelin and Diego A. R. Dalvit</p>
+            <p>
+              Exact solutions of two-dimensional models, frustration and disorder, nonequilibrium statistical mechanics,
+              information theory, and quantum many-body systems.
+            </p>
+            <p><a href="#online">Online material</a></p>
+          </div>
+        </div>
+
+        <div class="volume">
+          <div class="cover"><img src="img/PSMvol3.jpg" alt="Cover of Practical Statistical Mechanics, Volume 3" /></div>
+          <div>
+            <h4>Volume 3: Solved Problems</h4>
+            <p>Francesco Caravelli, Juan Zanella Béguelin, Alioscia Hamma and Diego A. R. Dalvit<br>CRC Press, 2026. ISBN 9781032993317</p>
+            <p>
+              268 problems with their solutions, from thermodynamics and the equilibrium ensembles to strongly
+              interacting systems and nonequilibrium processes.
+            </p>
+            <p>
+              <a href="https://www.routledge.com/Practical-Statistical-Mechanics-Solved-Problems-Volume-3/Caravelli-ZanellaBeguelin-Hamma-Dalvit/p/book/9781032993317" target="_blank">Publisher</a> |
+              <a href="https://www.taylorfrancis.com/books/mono/10.1201/9781003603559/practical-statistical-mechanics-francesco-caravelli-alioscia-hamma-diego-dalvit-juan-zanella-b%C3%A9guelin" target="_blank">eBook</a> |
+              <a href="https://www.amazon.it/dp/1032986751" target="_blank">Amazon</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="online">
+        <h3>Online material for Volume 2</h3>
+        <p>
+          These chapters accompany the printed volume. They contain complete derivations, further methods and applications
+          for which there was no space in the book, and they can be read independently of each other. They are grouped
+          under the same five Parts as in the book, where they are cited as Chapter O1, Chapter O2, and so on.
+        </p>
+        <p><a class="button-link" href="psm/PSM-Volume2-Online-Material.pdf" target="_blank">All the chapters in one PDF (318 pages, 4.7 MB)</a></p>
+        <p>The single chapters are listed below. The bibliography and the index are in the complete PDF.</p>
+      <h4>Part I: Ising-like Models</h4>
+      <ul class="chapters">
+        <li><span class="num">O1</span> <a href="psm/online/O01-dimers-height-models-and-the-ising-model.pdf" target="_blank">Dimers, Height Models and the Ising Model</a> <span class="pp">(22 pp.)</span></li>
+        <li><span class="num">O2</span> <a href="psm/online/O02-the-complete-spectrum-of-onsagers-transfer-matrix.pdf" target="_blank">The Complete Spectrum of Onsager's Transfer Matrix</a> <span class="pp">(10 pp.)</span></li>
+        <li><span class="num">O3</span> <a href="psm/online/O03-the-transverse-field-ising-chain-the-solution-of-lieb-schultz-and-mattis.pdf" target="_blank">The Transverse-Field Ising Chain: the Solution of Lieb, Schultz and Mattis</a> <span class="pp">(9 pp.)</span></li>
+      </ul>
+      <h4>Part II: Frustration and Disorder</h4>
+      <ul class="chapters">
+        <li><span class="num">O4</span> <a href="psm/online/O04-the-mode-coupling-theory-of-the-glass-transition.pdf" target="_blank">The Mode-Coupling Theory of the Glass Transition</a> <span class="pp">(8 pp.)</span></li>
+      </ul>
+      <h4>Part III: Nonequilibrium Statistical Mechanics</h4>
+      <ul class="chapters">
+        <li><span class="num">O5</span> <a href="psm/online/O05-random-events-pulses-and-shot-noise.pdf" target="_blank">Random Events, Pulses and Shot Noise</a> <span class="pp">(5 pp.)</span></li>
+        <li><span class="num">O6</span> <a href="psm/online/O06-the-fokker-planck-equation-from-the-liouville-equation.pdf" target="_blank">The Fokker-Planck Equation from the Liouville Equation</a> <span class="pp">(7 pp.)</span></li>
+        <li><span class="num">O7</span> <a href="psm/online/O07-microscopic-models-of-brownian-motion.pdf" target="_blank">Microscopic Models of Brownian Motion</a> <span class="pp">(7 pp.)</span></li>
+        <li><span class="num">O8</span> <a href="psm/online/O08-beyond-simple-noise.pdf" target="_blank">Beyond Simple Noise</a> <span class="pp">(3 pp.)</span></li>
+        <li><span class="num">O9</span> <a href="psm/online/O09-nonequilibrium-and-memory.pdf" target="_blank">Nonequilibrium and Memory</a> <span class="pp">(6 pp.)</span></li>
+        <li><span class="num">O10</span> <a href="psm/online/O10-irreversible-thermodynamics.pdf" target="_blank">Irreversible Thermodynamics</a> <span class="pp">(24 pp.)</span></li>
+        <li><span class="num">O11</span> <a href="psm/online/O11-properties-of-the-fokker-planck-equation.pdf" target="_blank">Properties of the Fokker-Planck Equation</a> <span class="pp">(11 pp.)</span></li>
+        <li><span class="num">O12</span> <a href="psm/online/O12-expansions-of-the-master-equation-and-reaction-networks.pdf" target="_blank">Expansions of the Master Equation and Reaction Networks</a> <span class="pp">(12 pp.)</span></li>
+        <li><span class="num">O13</span> <a href="psm/online/O13-kinetics-of-reactions-and-of-phase-transformations.pdf" target="_blank">Kinetics of Reactions and of Phase Transformations</a> <span class="pp">(8 pp.)</span></li>
+        <li><span class="num">O14</span> <a href="psm/online/O14-linear-response-theory-statics.pdf" target="_blank">Linear Response Theory: Statics</a> <span class="pp">(11 pp.)</span></li>
+        <li><span class="num">O15</span> <a href="psm/online/O15-linear-response-theory-dynamics.pdf" target="_blank">Linear Response Theory: Dynamics</a> <span class="pp">(11 pp.)</span></li>
+        <li><span class="num">O16</span> <a href="psm/online/O16-applications-of-linear-response-theory.pdf" target="_blank">Applications of Linear Response Theory</a> <span class="pp">(5 pp.)</span></li>
+        <li><span class="num">O17</span> <a href="psm/online/O17-dissipative-structures.pdf" target="_blank">Dissipative Structures</a> <span class="pp">(3 pp.)</span></li>
+        <li><span class="num">O18</span> <a href="psm/online/O18-principles-of-fluid-dynamics.pdf" target="_blank">Principles of Fluid Dynamics</a> <span class="pp">(4 pp.)</span></li>
+        <li><span class="num">O19</span> <a href="psm/online/O19-methods-for-classical-and-quantum-non-equilibrium.pdf" target="_blank">Methods for Classical and Quantum Non-Equilibrium</a> <span class="pp">(7 pp.)</span></li>
+        <li><span class="num">O20</span> <a href="psm/online/O20-monte-carlo-as-a-stochastic-dynamics.pdf" target="_blank">Monte Carlo as a Stochastic Dynamics</a> <span class="pp">(9 pp.)</span></li>
+        <li><span class="num">O21</span> <a href="psm/online/O21-monte-carlo-without-detailed-balance.pdf" target="_blank">Monte Carlo Without Detailed Balance</a> <span class="pp">(3 pp.)</span></li>
+      </ul>
+      <h4>Part IV: Information Theory and the Mathematics of Statistical Mechanics</h4>
+      <ul class="chapters">
+        <li><span class="num">O22</span> <a href="psm/online/O22-stochastic-calculus.pdf" target="_blank">Stochastic Calculus</a> <span class="pp">(10 pp.)</span></li>
+      </ul>
+      <h4>Part V: Quantum Many-Body Systems</h4>
+      <ul class="chapters">
+        <li><span class="num">O23</span> <a href="psm/online/O23-second-quantization.pdf" target="_blank">Second Quantization</a> <span class="pp">(8 pp.)</span></li>
+        <li><span class="num">O24</span> <a href="psm/online/O24-from-tight-binding-to-the-hubbard-hamiltonian.pdf" target="_blank">From Tight Binding to the Hubbard Hamiltonian</a> <span class="pp">(10 pp.)</span></li>
+        <li><span class="num">O25</span> <a href="psm/online/O25-spin-wave-theory.pdf" target="_blank">Spin Wave Theory</a> <span class="pp">(14 pp.)</span></li>
+        <li><span class="num">O26</span> <a href="psm/online/O26-exactly-solvable-quantum-spin-chains.pdf" target="_blank">Exactly Solvable Quantum Spin Chains</a> <span class="pp">(13 pp.)</span></li>
+        <li><span class="num">O27</span> <a href="psm/online/O27-the-correspondence-between-classical-and-quantum-models.pdf" target="_blank">The Correspondence between Classical and Quantum Models</a> <span class="pp">(7 pp.)</span></li>
+        <li><span class="num">O28</span> <a href="psm/online/O28-more-on-quantum-engines-and-quantum-batteries.pdf" target="_blank">More on Quantum Engines and Quantum Batteries</a> <span class="pp">(4 pp.)</span></li>
+        <li><span class="num">O29</span> <a href="psm/online/O29-programming-a-quantum-annealer.pdf" target="_blank">Programming a Quantum Annealer</a> <span class="pp">(4 pp.)</span></li>
+        <li><span class="num">O30</span> <a href="psm/online/O30-quantum-correlations-geometry-and-entanglement.pdf" target="_blank">Quantum Correlations, Geometry, and Entanglement</a> <span class="pp">(8 pp.)</span></li>
+        <li><span class="num">O31</span> <a href="psm/online/O31-locality-light-cones-and-the-structure-of-gapped-phases.pdf" target="_blank">Locality, Light Cones, and the Structure of Gapped Phases</a> <span class="pp">(7 pp.)</span></li>
+      </ul>
+      </section>
+
+      <!-- Filled from blog/posts.json: a post appears here when it has the tag "statistical mechanics" -->
+      <section id="posts">
+        <h3>Posts from the blog</h3>
+        <p>
+          Some posts of the <a href="blog.html">blog</a> discuss models and results of statistical mechanics that are related to the books.
+          They are collected here, and the list grows with the blog. A click on a tag shows only the posts with that tag.
+        </p>
+        <details id="psm-posts">
+          <summary class="button-link">Show the related posts <span id="psm-count"></span></summary>
+          <div id="psm-tags"></div>
+          <div id="psm-list"></div>
+        </details>
+      </section>
+
+      <section id="errata">
+        <h3>Errata for Volume 1</h3>
+        <p>
+          The list contains the corrections that affect a result or a physical statement, ordered by chapter and page.
+          An asterisk marks those that change a physical conclusion.
+          Further corrections are welcome (<a href="ecv.html">contact</a>).
+        </p>
+        <p><a class="button-link" href="psm/PSM-Volume1-Errata.pdf" target="_blank">Errata for Volume 1 (PDF, 6 pages)</a></p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Sidebar Loader -->
+  <script>
+    async function loadSidebar() {
+      try {
+        const sidebarContainer = document.getElementById('sidebar');
+        const response = await fetch('partials/sidebar.html');
+        if (!response.ok) throw new Error(`Failed to load sidebar: ${response.status}`);
+        sidebarContainer.innerHTML = await response.text();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    loadSidebar();
+  </script>
+
+  <!-- Related blog posts -->
+  <script>
+    // A post of blog/posts.json is shown here when it has this tag.
+    const SERIES_TAG = 'statistical mechanics';
+
+    // Dates in posts.json can be written as 2025-11-4 or 2025-11-04
+    function postDate(post) {
+      const [y, m, d] = post.date.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    async function loadPosts() {
+      const list = document.getElementById('psm-list');
+      const tagRow = document.getElementById('psm-tags');
+      try {
+        const response = await fetch('blog/posts.json');
+        if (!response.ok) throw new Error(`Failed to load posts: ${response.status}`);
+        const posts = (await response.json())
+          .filter(p => (p.tags || []).includes(SERIES_TAG))
+          .sort((a, b) => postDate(b) - postDate(a));
+        document.getElementById('psm-count').textContent = `(${posts.length})`;
+
+        // selected = null shows all the posts
+        function show(selected) {
+          document.querySelectorAll('#posts .tag').forEach(b => b.classList.toggle('active', b.dataset.tag === (selected || '')));
+          list.querySelectorAll('.blog-entry').forEach((entry, i) => {
+            entry.style.display = !selected || posts[i].tags.includes(selected) ? '' : 'none';
+          });
+        }
+
+        function tagButton(tag, label) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'tag';
+          button.dataset.tag = tag;
+          button.textContent = label;
+          button.addEventListener('click', () => show(button.classList.contains('active') ? null : tag));
+          return button;
+        }
+
+        // the row at the top has the tags shared by at least two posts
+        const count = {};
+        posts.forEach(p => new Set(p.tags).forEach(t => { count[t] = (count[t] || 0) + 1; }));
+        tagRow.append(tagButton('', `all (${posts.length})`));
+        Object.keys(count).filter(t => t !== SERIES_TAG && count[t] > 1).sort()
+          .forEach(t => tagRow.append(' ', tagButton(t, `${t} (${count[t]})`)));
+
+        posts.forEach(post => {
+          const entry = document.createElement('div');
+          entry.className = 'blog-entry';
+          const a = document.createElement('a');
+          a.href = 'blog/' + post.file;
+          a.textContent = post.title.replace(/^Blog Post:\s*/i, '');
+          const date = document.createElement('span');
+          date.className = 'pp';
+          date.textContent = ' (' + postDate(post).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) + ')';
+          const tags = document.createElement('div');
+          tags.className = 'tags';
+          post.tags.filter(t => t !== SERIES_TAG).forEach(t => tags.append(tagButton(t, t), ' '));
+          entry.append(a, date, tags);
+          list.appendChild(entry);
+        });
+        show(null);
+      } catch (err) {
+        console.error(err);
+        list.innerHTML = '<p>The list could not be loaded. All the posts are in the <a href="blog.html">blog</a>.</p>';
+      }
+    }
+
+    loadPosts();
+  </script>
+</body>
+</html>
